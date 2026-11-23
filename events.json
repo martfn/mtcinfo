@@ -585,21 +585,6 @@
     "display": null
   },
   {
-    "subject": "Sonorização (SMM)",
-    "label": "Nada",
-    "date": null,
-    "time": null,
-    "pct": null,
-    "type": "Individual",
-    "section": null,
-    "link": null,
-    "note": "por enquanto.",
-    "porMarcar": true,
-    "unconfirmed": false,
-    "recursoOnly": false,
-    "display": null
-  },
-  {
     "subject": "Geral",
     "display": "info",
     "label": "Início do 1º Semestre / Ano Letivo",
