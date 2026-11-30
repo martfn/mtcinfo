@@ -710,6 +710,13 @@
     "label": "(LM3) Laboratório Multimédia 3 - Resumo 1º Teste Teórico",
     "link": "https://martfn.github.io/mtcinfo/lab3_teorico.html",
     "author": null,
+    "pinned": false
+  },
+  {
+    "display": "resumo",
+    "label": "(MAC) Resumo MAC",
+    "link": "https://martfn.github.io/mtcinfo/mac.html",
+    "author": null,
     "pinned": true
   }
 ]
