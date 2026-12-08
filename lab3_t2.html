@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LabMM3 · Teste 2 · Matéria e treino</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300..700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f7f6f2;--sf:#fbfaf7;--of:#efece6;--bd:#dedad2;--tx:#1e1c17;--mu:#625f5a;--pr:#01696f;--ph:#d6e8e5;--wn:#964219;--ok:#437a22;--gd:#a8730a;--sd:0 1px 3px rgba(30,28,23,.07),0 10px 28px -14px rgba(30,28,23,.14);--r:14px;--fd:'Instrument Serif',Georgia,serif;--fb:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light}
+:root[data-theme="dark"]{--bg:#141310;--sf:#1b1a18;--of:#252421;--bd:#34332f;--tx:#e2e0db;--mu:#a09e99;--pr:#59a5b0;--ph:#1e3033;--wn:#e0804f;--ok:#7bbc52;--gd:#e8af34;--sd:0 1px 3px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.6);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141310;--sf:#1b1a18;--of:#252421;--bd:#34332f;--tx:#e2e0db;--mu:#a09e99;--pr:#59a5b0;--ph:#1e3033;--wn:#e0804f;--ok:#7bbc52;--gd:#e8af34;--sd:0 1px 3px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.6);color-scheme:dark}}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 var(--fb)}
+h1,h2,h3{font-family:var(--fd);font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+button,select,input,textarea{font:inherit;color:inherit}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.lg{font-family:var(--fd);font-size:1.25rem;margin-right:6px}
+.tabs{display:flex;gap:4px;flex:1}
+.tabs button,.btn{border:1px solid var(--bd);background:var(--sf);color:var(--mu);padding:7px 14px;border-radius:99px;cursor:pointer;font-size:.88rem;transition:background .2s,color .2s}
+.tabs button:hover,.btn:hover{background:var(--of);color:var(--tx)}
+.tabs button.on{background:var(--ph);color:var(--pr);border-color:var(--pr);font-weight:600}
+.btn.pr{background:var(--pr);color:#fff;border-color:var(--pr)}.btn.pr:hover{filter:brightness(1.1);color:#fff;background:var(--pr)}
+.btn.sm{padding:4px 12px;font-size:.82rem}
+.gp{font-size:.82rem;color:var(--mu);white-space:nowrap}
+.pgb{position:absolute;left:0;bottom:-1px;height:3px;background:var(--ok);width:0;transition:width .4s}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+.hero{padding:44px 0 18px;text-align:center}
+.eb{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--pr);background:var(--ph);padding:5px 14px;border-radius:99px;margin-bottom:14px}
+.hero h1{font-size:clamp(2rem,1rem + 4vw,3.4rem)}.hero h1 em{color:var(--pr)}
+.hero p{color:var(--mu);max-width:62ch;margin:12px auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font-size:.8rem;padding:4px 12px;border:1px solid var(--bd);border-radius:99px;color:var(--mu);background:var(--sf)}
+.how{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px 20px;margin:20px 0;box-shadow:var(--sd)}
+.how h3{font-size:1.35rem;color:var(--pr);margin-bottom:8px}
+.how ol{margin:6px 0;padding-left:22px;color:var(--mu)}.how b{color:var(--tx)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0;position:sticky;top:57px;z-index:10;background:var(--bg);padding:8px 0}
+.bar input[type=search]{flex:1;min-width:180px;padding:8px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--sf)}
+.fl button{border:1px solid var(--bd);background:var(--sf);padding:6px 12px;border-radius:99px;cursor:pointer;font-size:.82rem;color:var(--mu)}
+.fl button.on{background:var(--ph);color:var(--pr);border-color:var(--pr);font-weight:600}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:12px 0 4px}
+.tc{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--sf);border:1px solid var(--bd);border-radius:12px;text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
+.tc:hover{transform:translateY(-2px);border-color:var(--a)}
+.tc b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;background:color-mix(in srgb,var(--a) 16%,transparent);color:var(--a)}
+.tc span{font-size:.86rem;font-weight:500;line-height:1.25}.tc small{display:block;color:var(--mu);font-weight:400;font-size:.74rem}
+.sec{padding:30px 0 4px;border-top:1px solid var(--bd);margin-top:22px}
+.sec:nth-of-type(4n+1){--a:var(--pr)}.sec:nth-of-type(4n+2){--a:var(--wn)}.sec:nth-of-type(4n+3){--a:var(--ok)}.sec:nth-of-type(4n){--a:var(--gd)}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.sn{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-family:var(--fd);font-size:1.3rem;background:color-mix(in srgb,var(--a) 15%,transparent);color:var(--a)}
+.sec h2{font-size:clamp(1.5rem,1rem + 1.6vw,2.1rem)}
+.src{font-size:.75rem;color:var(--mu);border:1px solid var(--bd);border-radius:99px;padding:2px 10px}
+.nv{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--a);border-radius:99px;padding:2px 9px}
+.sp{margin-left:auto;font-size:.8rem;color:var(--mu);display:flex;align-items:center;gap:8px}
+.sp i{display:block;width:90px;height:6px;border-radius:9px;background:var(--of);overflow:hidden}.sp i u{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.mu{color:var(--mu);font-size:.9rem}
+.teo{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);margin:12px 0;box-shadow:var(--sd)}
+.teo>summary{cursor:pointer;list-style:none;padding:12px 18px;font-weight:700;display:flex;gap:10px;align-items:center;color:var(--a)}
+.teo>summary::-webkit-details-marker{display:none}
+.teo>summary::after{content:"▸";margin-left:auto;transition:transform .2s}
+.teo[open]>summary::after{transform:rotate(90deg)}
+.lida{font-size:.78rem;font-weight:500;color:var(--mu);display:flex;gap:5px;align-items:center;margin-left:auto;margin-right:8px;cursor:pointer}
+.tb{padding:2px 22px 18px;color:var(--mu)}
+.tb h3{font-size:1.5rem;color:var(--tx);margin:22px 0 6px}
+.tb h4{font:600 .95rem var(--fb);color:var(--a);margin:14px 0 4px}
+.tb p,.tb li{font-size:.97rem}.tb b{color:var(--tx)}
+.tb ul,.tb ol{padding-left:22px;margin:6px 0}.tb p{margin:8px 0}
+.k{border-left:3px solid var(--a);background:color-mix(in srgb,var(--a) 10%,var(--sf));padding:10px 16px;border-radius:0 12px 12px 0;margin:12px 0;font-size:.94rem}
+.k.w{--a:var(--wn)}
+.qh{font-size:1.35rem;margin:24px 0 6px;color:var(--tx)}
+.t{overflow-x:auto;border:1px solid var(--bd);border-radius:var(--r);margin:12px 0;background:var(--sf)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{background:var(--of);font:600 .72rem var(--fb);text-transform:uppercase;letter-spacing:.07em;text-align:left;padding:9px 12px;color:var(--tx)}
+td{padding:9px 12px;border-top:1px solid var(--bd);color:var(--mu);vertical-align:top}
+td b{color:var(--tx)}
+code{font:.86em ui-monospace,Menlo,Consolas,monospace;background:var(--of);padding:1px 6px;border-radius:6px;color:var(--tx)}
+pre{font:.84rem/1.55 ui-monospace,Menlo,Consolas,monospace;background:var(--of);border:1px solid var(--bd);padding:12px 14px;border-radius:12px;overflow-x:auto;margin:10px 0;color:var(--tx);white-space:pre}
+details.it{background:var(--sf);border:1px solid var(--bd);border-radius:12px;margin:8px 0;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+details.it[open]{border-color:var(--a);box-shadow:var(--sd)}
+details.it>summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:600;display:flex;gap:10px;align-items:center}
+details.it>summary::-webkit-details-marker{display:none}
+details.it>summary::after{content:"▸";margin-left:auto;color:var(--a);transition:transform .2s;flex:none}
+details.it[open]>summary::after{transform:rotate(90deg)}
+.dot{flex:none;width:11px;height:11px;border-radius:50%;border:2px solid var(--bd)}
+.it.ok .dot{background:var(--ok);border-color:var(--ok)}.it.rev .dot{background:var(--wn);border-color:var(--wn)}
+.bd{flex:none;font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:99px;padding:1px 8px;border:1px solid var(--bd);color:var(--mu)}
+.bd.x{color:var(--gd);border-color:var(--gd)}.bd.tr{color:var(--pr);border-color:var(--pr)}
+.body{padding:0 18px 14px;color:var(--mu);font-size:.95rem;animation:dr .25s ease both}
+@keyframes dr{from{opacity:0;transform:translateY(-5px)}}
+.body b,.body strong{color:var(--tx)}
+.more{margin-top:8px;padding:8px 12px;border-left:3px solid var(--gd);background:color-mix(in srgb,var(--gd) 9%,var(--sf));border-radius:0 8px 8px 0;font-size:.9rem}
+.mk{display:flex;gap:8px;margin-top:12px}
+.mk button{border:1px solid var(--bd);background:var(--sf);border-radius:99px;padding:5px 14px;cursor:pointer;font-size:.82rem}
+.mk .a:hover,.it.ok .mk .a{background:var(--ok);color:#fff;border-color:var(--ok)}
+.mk .b:hover,.it.rev .mk .b{background:var(--wn);color:#fff;border-color:var(--wn)}
+details.sub{border:1px dashed var(--bd);border-radius:10px;margin:8px 0;padding:8px 12px}details.sub>summary{cursor:pointer;color:var(--pr);font-weight:600;font-size:.9rem}
+#secs.m-teo .it,#secs.m-teo .qh{display:none}#secs.m-q .teo{display:none}
+.view{display:none}.view.on{display:block}
+.card{max-width:680px;margin:20px auto}
+.cf{min-height:260px;background:var(--sf);border:1px solid var(--bd);border-radius:20px;padding:28px 30px;box-shadow:var(--sd);cursor:pointer;display:flex;flex-direction:column;justify-content:center;transition:border-color .2s;color:var(--mu)}
+.cf:hover{border-color:var(--pr)}
+.cf .lab{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--pr);font-weight:700;margin-bottom:10px}
+.cf .qq{font-family:var(--fd);font-size:1.7rem;line-height:1.25;color:var(--tx)}
+.cf .aa b{color:var(--tx)}
+.ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.dk{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+.dk select{padding:7px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--sf)}
+.panel{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:20px 24px;box-shadow:var(--sd);margin:18px auto;max-width:760px}
+.panel h3{font-size:1.5rem;margin-bottom:10px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0}.row label{color:var(--mu);font-size:.9rem;display:flex;gap:6px;align-items:center}
+.row select{padding:6px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg)}
+textarea{width:100%;min-height:120px;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);resize:vertical}
+.simq{font-family:var(--fd);font-size:1.6rem;margin:8px 0 12px}
+.simh{display:flex;justify-content:space-between;color:var(--mu);font-size:.86rem}
+.res{font-family:var(--fd);font-size:3rem;color:var(--pr)}
+.g3{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.g3 button{padding:7px 16px;border-radius:99px;border:1px solid var(--bd);background:var(--sf);cursor:pointer}
+.g3 .c1:hover{background:var(--ok);color:#fff}.g3 .c2:hover{background:var(--gd);color:#fff}.g3 .c3:hover{background:var(--wn);color:#fff}
+.wl li{margin:4px 0;color:var(--mu)}
+footer{text-align:center;color:var(--mu);font-size:.8rem;padding:24px 20px 40px;border-top:1px solid var(--bd);margin-top:36px}
+.hide{display:none!important}
+@media print{nav,.bar,.mk,.toc,.ctrl,.hero .chips,.lida{display:none!important}.view{display:none!important}#v-estudar{display:block!important}body{background:#fff}details.it,.teo{break-inside:avoid;box-shadow:none}#secs.m-teo .it,#secs.m-q .teo{display:block}}
+@media (max-width:560px){.lg span{display:none}.cf .qq{font-size:1.35rem}.cf{padding:20px}.tb{padding:2px 14px 14px}}
+</style></head><body>
+<nav><span class="lg">📘 <span>LabMM3 · T2</span></span>
+<div class="tabs"><button data-v="estudar" class="on">Estudar</button><button data-v="cartoes">Cartões</button><button data-v="simulador">Simulador</button></div>
+<span class="gp" id="gp"></span><button class="btn sm" id="prt" title="Imprimir / guardar PDF">🖨</button><button class="btn sm" id="tt" aria-label="Tema"></button><i class="pgb" id="pgb"></i></nav>
+<div class="wrap">
+<header class="hero"><span class="eb">LabMM3 · Teste 2 · aulas T1–T23</span>
+<h1>Primeiro a matéria,<br><em>depois o treino.</em></h1>
+<p>Cada secção começa pela explicação do tema, do zero e em linguagem simples, com os exemplos dos slides. Só depois vêm o quadro-resumo e as perguntas de treino no formato do teste.</p>
+<div class="chips"><span>11 secções com matéria</span><span><b id="cntAll"></b> perguntas de treino</span><span><b id="cntNew"></b> nos focos (T20–T23 + receitas)</span><span>Progresso guardado neste browser</span></div></header>
+<div id="v-estudar" class="view on">
+<div class="how"><h3>Como usar</h3>
+<ol><li>Começa pela secção <b>0</b> (mapa e glossário) e depois lê a <b>Matéria</b> de cada secção. Marca "Já li".</li><li>Passa às <b>perguntas de treino</b>: responde de cabeça ou por escrito, abre a resposta e marca <b>✔ Já sei</b> ou <b>↻ Rever</b>.</li><li>Nas perguntas, <b>define → explica como funciona → dá o cuidado ou o exemplo</b>.</li><li>No fim, usa os <b>Cartões</b> e o <b>Simulador</b>.</li></ol>
+<p class="mu" style="margin:6px 0 0">Os itens com <span class="bd x">extra</span> não vêm literalmente nos slides, mas ajudam a responder.</p></div>
+<div class="toc" id="toc"></div>
+<div class="bar"><input type="search" id="q" placeholder="Pesquisar (ex.: parseInt, cookie, break…)">
+<div class="fl"><button data-m="all" class="on">Matéria + perguntas</button> <button data-m="teo">Só matéria</button> <button data-m="q">Só perguntas</button></div>
+<div class="fl"><button data-f="all" class="on">Todas</button> <button data-f="nova">Focos</button> <button data-f="todo">Por responder</button> <button data-f="rev">A rever</button> <button data-f="ok">Dominadas</button></div>
+<button class="btn sm" id="openall">Abrir</button><button class="btn sm" id="closeall">Fechar</button><button class="btn sm" id="reset">Limpar progresso</button></div>
+<div id="secs"></div></div>
+<div id="v-cartoes" class="view"><div class="dk"><select id="deckSel"></select><label class="mu"><input type="checkbox" id="deckShuf" checked> Aleatório</label><span class="mu" id="cnt"></span></div>
+<div class="card" id="cardBox"></div>
+<div class="ctrl"><button class="btn" id="prev">← Anterior</button><button class="btn" id="frev">↻ Rever (2)</button><button class="btn pr" id="fok">✔ Já sei (1)</button><button class="btn" id="next">Seguinte →</button></div>
+<p class="mu" style="text-align:center">Clica no cartão ou carrega em espaço para virar. Setas para navegar.</p></div>
+<div id="v-simulador" class="view">
+<div class="panel" id="simSetup"><h3>Simulador de teste</h3><p class="mu">Responde por escrito, como no teste, e só depois vês a resposta modelo. Auto-avalias com ✔ / ◐ / ✖.</p>
+<div class="row"><label>Nº de perguntas <select id="simN"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></label>
+<label>Âmbito <select id="simScope"></select></label></div>
+<div class="row"><label><input type="checkbox" id="simPrio" checked> Dar prioridade às marcadas "rever"</label><label><input type="checkbox" id="simTrace"> Incluir "qual o resultado?"</label></div>
+<button class="btn pr" id="simStart">Começar</button></div>
+<div class="panel hide" id="simRun"><div class="simh"><span id="simP"></span><span id="simT">00:00</span></div><div class="simq" id="simQ"></div><pre id="simCode" class="hide"></pre>
+<textarea id="simA" placeholder="Escreve aqui a tua resposta, como no teste…"></textarea>
+<div class="row"><button class="btn pr" id="simShow">Ver resposta modelo</button><button class="btn sm" id="simQuit">Sair</button></div><div class="body hide" id="simAns" style="padding:8px 0 0"></div></div>
+<div class="panel hide" id="simRes"><h3>Resultado</h3><div class="res" id="simScore"></div><p class="mu" id="simDet"></p><h3 style="font-size:1.2rem">A rever</h3><ul class="wl" id="simW"></ul>
+<div class="row"><button class="btn" id="simMark">Marcar falhadas para rever</button><button class="btn pr" id="simAgain">Nova simulação</button></div></div></div>
+</div>
+<footer>Feito a partir dos slides T1–T23 de LabMM3 (UA) e do resumo anterior. Confirma com o docente a matéria exata do teste.</footer>
+<script>
+const SECTIONS=[
+{id:"vis",n:0,title:"Mapa geral e vocabulário",src:"Visão global",nova:false,noq:true,intro:"",items:[]},
+{id:"arm",n:1,title:"Armazenamento client-side",src:"T20",nova:true,
+intro:``,
+table:`<div class="t"><table><tr><th><\/th><th>Cookies<\/th><th>Web Storage<\/th><th>IndexedDB<\/th><\/tr>
+<tr><td>O que guarda<\/td><td>Texto (nome=valor)<\/td><td>Pares chave/valor<\/td><td>Objetos JavaScript (Object Store)<\/td><\/tr>
+<tr><td>Tamanho<\/td><td>~50 por domínio, 4 KB cada<\/td><td>5 MB por domínio<\/td><td>Não indicado nos slides<\/td><\/tr>
+<tr><td>Enviado ao servidor?<\/td><td><b>Sim<\/b>, em cada pedido HTTP<\/td><td><b>Não<\/b><\/td><td>Não indicado nos slides<\/td><\/tr>
+<tr><td>Persistência<\/td><td>Até à data <code>expires<\/code><\/td><td>local = persistente · session = só no separador<\/td><td>Persistente<\/td><\/tr>
+<tr><td>Uso típico<\/td><td>Preferências, visitas, tracking, autenticação<\/td><td>Preferências, dados da app<\/td><td>Dados estruturados maiores<\/td><\/tr>
+<tr><td>Cuidado<\/td><td>RGPD, dados sensíveis, pedidos mais lentos<\/td><td>Privacidade<\/td><td>Não é BD relacional<\/td><\/tr><\/table><\/div>`,
+items:[
+{q:`Que tipos de armazenamento de dados existem em client-side?`,a:`Quatro: <b>cookies<\/b>, <b>Web Storage<\/b> (localStorage e sessionStorage), <b>IndexedDB<\/b> e <b>FileSystem<\/b>. Servem, por exemplo, para guardar preferências do utilizador ou automatizar tarefas.`},
+{q:`Qual a diferença entre armazenamento persistente e não persistente?`,a:`<b>Persistente<\/b>: os dados continuam a existir depois de fechar a página ou o browser (ex.: localStorage, cookies com data de validade). <b>Não persistente<\/b>: só duram enquanto a sessão está aberta (ex.: sessionStorage, associado à janela/separador).`},
+{q:`Que cuidados ter com o armazenamento em client-side?`,a:`Três: <b>privacidade<\/b> (os dados ficam no computador do utilizador); <b>dados enviados nos pedidos HTTP<\/b> (é o caso dos cookies); e a <b>limitação do tamanho<\/b> disponível.`},
+{q:`O que é um cookie?`,a:`Um pequeno ficheiro de texto guardado no computador do utilizador. O conteúdo é definido e acessível pelos servidores web dos sites visitados (através do cabeçalho HTTP) e também por JavaScript com <code>document.cookie<\/code>.`},
+{q:`Para que servem os cookies?`,a:`Guardar preferências do utilizador, registar visitas, fazer <i>tracking<\/i> de atividades e autenticação.`},
+{q:`Quais os limites de tamanho dos cookies?`,a:`Cerca de <b>50 cookies por domínio<\/b> (depende do browser e do SO) e <b>4 KB por cookie<\/b>.`},
+{q:`Porque é que cookies em excesso são um problema?`,a:`Porque são <b>enviados para o servidor a cada pedido HTTP<\/b>. Muitos cookies (ou muito grandes) tornam os pedidos mais lentos.`},
+{q:`Que cuidados de segurança e privacidade ter com cookies?`,a:`Evitar guardar dados confidenciais ou sensíveis; ter atenção a computadores partilhados; e pedir permissão ao utilizador (RGPD), porque os browsers permitem bloquear cookies.`,m:`O exemplo do slide guarda <code>pass=123<\/code>, mas só para demonstrar a sintaxe. Na prática, nunca se guardam passwords em cookies.`},
+{q:`Qual a sintaxe para criar um cookie?`,a:`<code>document.cookie = "name=valor; expires=data; path=...; domain=...; secure"<\/code>. Cada cookie criado é uma atribuição a <code>document.cookie<\/code> (no slide há uma atribuição por cookie).`},
+{q:`Que restrições têm o valor, a data e o <code>secure<\/code> de um cookie?`,a:`<b>Valor<\/b>: não pode ter espaços, vírgulas nem pontos e vírgulas. <b>expires<\/b>: tem de estar em formato UTC/GMT (ex.: <code>Wed, 18 Nov 2026 12:30:00 GMT<\/code>). <b>secure<\/b>: o cookie só é criado e enviado em HTTPS (ou em localhost, no desenvolvimento). Em <code>file://<\/code> ou <code>http://<\/code> o browser ignora o comando.`},
+{q:`Como se cria um cookie que expira daqui a 6 meses?`,a:`Cria-se um objeto <code>Date<\/code>, soma-se 6 ao mês com <code>setMonth(getMonth()+6)<\/code> e usa-se <code>toGMTString()<\/code> para obter o formato exigido no <code>expires<\/code>.`,code:`var validade = new Date();
+validade.setMonth(validade.getMonth() + 6);
+document.cookie = nome + "=" + valor + ";expires=" + validade.toGMTString() + ";";`,m:`<code>toUTCString()<\/code> é o equivalente moderno de <code>toGMTString()<\/code>.`,x:1},
+{q:`Como se elimina um cookie?`,a:`Define-se de novo com valor vazio e uma data de expiração no passado: <code>nome=;expires=-1;<\/code> ou <code>nome=; expires=Thu, 01-Jan-1970 00:00:01 GMT;<\/code>.`},
+{q:`Como se lê um cookie?`,a:`É <b>complexo<\/b>, por isso o professor recomenda usar uma <i>framework<\/i>/biblioteca para manipular cookies.`,m:`<code>document.cookie<\/code> devolve uma única string com todos os cookies, que é preciso separar.`,x:1},
+{q:`Porque é que é preciso pedir permissão para criar cookies?`,a:`Por causa do <b>RGPD<\/b>. Além disso, os browsers permitem ao utilizador bloquear cookies.`},
+{q:`O que é o Web Storage e que capacidade tem?`,a:`Permite guardar informação <b>localmente<\/b> em pares <b>chave/valor<\/b>, com cerca de <b>5 MB por domínio<\/b>.`},
+{q:`Que vantagens tem o Web Storage face aos cookies?`,a:`Maior capacidade (5 MB por domínio contra 4 KB por cookie), melhor performance e segurança, e os dados <b>não são enviados ao servidor<\/b> a cada pedido HTTP.`},
+{q:`Qual a diferença entre localStorage e sessionStorage?`,a:`<b>localStorage<\/b>: informação persistente. <b>sessionStorage<\/b>: informação associada à janela/separador, não persistente.`},
+{q:`Como se guarda um valor no Web Storage?`,a:`Há três formas equivalentes, por propriedade, por índice e com <code>setItem<\/code>. Aplicam-se igual a <code>sessionStorage<\/code>.`,code:`localStorage.userName = "Zé";
+localStorage["userName"] = "Zé";
+localStorage.setItem("userName", "Zé");`},
+{q:`Como se lê um valor do Web Storage?`,a:`Também de três formas, sendo a terceira com <code>getItem<\/code>.`,code:`var nome = localStorage.userName;
+var nome = localStorage["userName"];
+var nome = localStorage.getItem("userName");`},
+{q:`Como se remove um valor, ou todos, do Web Storage?`,a:`Um valor específico com <code>removeItem("chave")<\/code>. Todos os valores com <code>clear()<\/code>. Ambos existem em <code>localStorage<\/code> e em <code>sessionStorage<\/code>.`},
+{q:`O que é o IndexedDB e em que difere de uma base de dados relacional?`,a:`É um <b>Object Store<\/b>, não uma BD relacional (que tem tabelas com linhas e colunas). Cria-se um object store para um tipo de dados e guardam-se lá <b>objetos JavaScript<\/b>. Cada store pode ter <b>índices<\/b> para consultar e iterar de forma eficiente. Isto altera a forma de desenhar a aplicação.`},
+{q:`O que é o FileReader e que métodos tem?`,a:`Permite a <b>leitura assíncrona de ficheiros em client-side<\/b>. Métodos: <code>readAsDataURL()<\/code> (transforma o ficheiro num URL utilizável na página); <code>readAsText()<\/code> (devolve texto, UTF-8 por omissão); <code>readAsBinaryString()<\/code> (string binária, sem interpretar); <code>readAsArrayBuffer()<\/code> (devolve um ArrayBuffer).`,m:`No slide aparece escrito <code>readDataAsURL<\/code>, mas o nome correto do método é <code>readAsDataURL<\/code>.`},
+{q:`Que tipo de dados guarda o Web Storage?`,a:`Texto (strings). Para guardar números ou objetos, convertem-se antes (ex.: <code>parseInt<\/code> ao ler, <code>JSON.stringify<\/code> ao guardar objetos).`,x:1},
+{q:`Quando escolher localStorage, sessionStorage ou cookie?`,a:`<b>localStorage<\/b> para preferências que devem permanecer (ex.: tema escolhido). <b>sessionStorage<\/b> para dados que só interessam naquele separador. <b>Cookie<\/b> quando o servidor precisa de receber a informação em cada pedido (ex.: autenticação).`,x:1}
+]},
+
+{id:"tim",n:2,title:"Timers",src:"T21",nova:true,intro:``,
+table:`<div class="t"><table><tr><th><\/th><th>setTimeout<\/th><th>setInterval<\/th><\/tr>
+<tr><td>Tipo<\/td><td>One-shot (execução única)<\/td><td>Continuamente (repete)<\/td><\/tr>
+<tr><td>Executa<\/td><td>1 vez, depois do tempo<\/td><td>Todas as vezes que passa o intervalo<\/td><\/tr>
+<tr><td>Parâmetros<\/td><td>script, tempo em ms<\/td><td>script, intervalo em ms<\/td><\/tr>
+<tr><td>Devolve<\/td><td colspan="2">Inteiro com o ID único do timer<\/td><\/tr>
+<tr><td>Parar<\/td><td><code>clearTimeout(id)<\/code><\/td><td><code>clearInterval(id)<\/code><\/td><\/tr><\/table><\/div>`,
+items:[
+{q:`O que são timers?`,a:`Permitem executar ações em <b>intervalos de tempo específicos<\/b>. Sempre que o tempo definido é atingido, é executado o script definido. Podem existir <b>vários timers em simultâneo<\/b>, com períodos diferentes.`},
+{q:`Qual a diferença entre setTimeout e setInterval?`,a:`<code>setTimeout<\/code> cria um timer de <b>execução única<\/b>, que executa o script uma vez depois do tempo definido. <code>setInterval<\/code> cria um timer de <b>execução contínua<\/b>, que repete o script de cada vez que passa o intervalo, até ser parado.`},
+{q:`Que parâmetros recebem e o que devolvem?`,a:`<b>Entrada<\/b>: o script a executar e o tempo em milissegundos (atraso no setTimeout; intervalo entre execuções no setInterval). <b>Saída<\/b>: um número inteiro que representa o <b>ID único<\/b> do timer.`},
+{q:`De que formas se pode indicar o código a executar num timer?`,a:`Com uma <b>função anónima<\/b>, com o <b>nome da função em string<\/b> (<code>"minhaFuncao()"<\/code>) ou com <b>código JavaScript em string<\/b>. A última forma é desaconselhada.`,code:`setTimeout(function(){ console.log("Times Up!") }, 3000);
+setTimeout("timer();", 3000);   // nome em string`},
+{q:`Qual a unidade do tempo nos timers?`,a:`<b>Milissegundos<\/b>. Por exemplo, 3000 equivale a 3 segundos.`},
+{q:`Em que difere o setInterval de uma estrutura de repetição (ciclo)?`,a:`O ciclo executa as iterações seguidas e, enquanto corre, só se executam as instruções do ciclo. O <code>setInterval<\/code> corre em <b>background<\/b>, espaçado no tempo, e o resto do programa continua a funcionar entre execuções.`,m:`Isto liga-se à pergunta dos slides de ciclos, "durante o ciclo só correm as suas instruções, exceto processos em background, tais como?". A resposta são os timers (e eventos).`},
+{q:`Como se para um timer?`,a:`Com o ID devolvido na criação: <code>clearTimeout(id)<\/code> para setTimeout e <code>clearInterval(id)<\/code> para setInterval. Se o ID for inválido ou não existir, o JavaScript ignora a instrução, sem erro na consola.`,code:`var timer_id = setInterval(..., 1000);
+clearInterval(timer_id);`},
+{q:`Porque é possível terminar timers de execução única (setTimeout)?`,a:`Para <b>cancelar a ação antes de ela ser executada<\/b>, por exemplo se o utilizador mudou de ideias ou a condição que justificava a ação deixou de existir.`},
+{q:`Slide 300: quanto tempo depois do click aparece "Timer ended"? E se clicar 2 ou mais vezes?`,a:`Com um click: <b>9 segundos<\/b> (3 execuções do intervalo de 3 s, quando <code>contador == 3<\/code>). Com 2 ou mais clicks: cada click cria <b>outro timer<\/b>, e o <code>timerID<\/code> é substituído pelo mais recente. O <code>clearInterval<\/code> só para o último, e os restantes continuam a incrementar <code>contador<\/code>, que já passou de 3, por isso <b>não voltam a parar<\/b>.`,code:`window.onclick = function(){
+  timerID = setInterval(function(){
+    contador++;
+    if(contador == 3){ console.log("Timer ended"); clearInterval(timerID); }
+  }, 3000);
+}`},
+{q:`Como escrever aspas dentro de um texto em JavaScript (escaping)?`,a:`Texto é delimitado por aspas ou plicas. Para ter aspas dentro, ou se usa o <b>outro tipo<\/b> de delimitador, ou se faz <i>escaping<\/i> com barra invertida (&#92;) antes da aspa.`,code:`var frase = 'Eu "adoro" programar!!!';
+var frase = "Eu \\"adoro\\" programar!!!";`},
+{q:`Escreve a ideia para mostrar uma mensagem 5 segundos depois de a página abrir.`,a:`Usa-se <code>setTimeout<\/code> com 5000 ms, a chamar uma função que mostra a mensagem.`,code:`setTimeout(function(){ alert("Olá!") }, 5000);`,x:1}
+]},
+
+{id:"cic",n:3,title:"Ciclos: for, while, do…while",src:"T22–T23 (+T6–T9)",nova:true,intro:``,
+table:`<div class="t"><table><tr><th><\/th><th>for<\/th><th>while<\/th><th>do…while<\/th><\/tr>
+<tr><td>Tipo<\/td><td>Com contador<\/td><td>Condicional<\/td><td>Condicional<\/td><\/tr>
+<tr><td>Pseudocódigo<\/td><td>REPETE … DE … ATÉ … PASSO<\/td><td>REPETE ENQUANTO<\/td><td>FAZ … ENQUANTO<\/td><\/tr>
+<tr><td>Nº de repetições<\/td><td>Conhecido<\/td><td>Desconhecido<\/td><td>Desconhecido<\/td><\/tr>
+<tr><td>Testa a condição<\/td><td>Antes de cada volta<\/td><td>Antes<\/td><td><b>Depois<\/b><\/td><\/tr>
+<tr><td>Mínimo de execuções<\/td><td>0<\/td><td>0<\/td><td><b>1<\/b><\/td><\/tr><\/table><\/div>`,
+items:[
+{q:`Para que servem as estruturas de repetição e que vantagens trazem?`,a:`Para executar um conjunto de instruções <b>várias vezes<\/b>. Permitem algoritmos mais pequenos e de mais fácil controlo. O número de repetições (conhecido ou não) determina o tipo de estrutura.`},
+{q:`Que tipos de estruturas de repetição existem?`,a:`<b>Repetição com contador<\/b> (<code>for<\/code>), usada quando o número de repetições é conhecido, e <b>repetição condicional<\/b> (<code>while<\/code> e <code>do…while<\/code>), usada quando esse número não é conhecido.`},
+{q:`Como funciona o ciclo for?`,a:`1) Inicializa a variável de controlo. 2) Verifica a condição: se for verdadeira continua, se for falsa termina. 3) Executa o bloco. 4) Altera a variável de controlo. 5) Repete a partir do passo 2 até a condição ser falsa.`,code:`for (n = 1; n <= 10; n++) {
+  console.log(n);
+}`},
+{q:`Porque não se deve alterar a variável de controlo dentro do ciclo for?`,a:`Porque pode gerar um <b>ciclo infinito<\/b> ou alterar o número total de repetições.`},
+{q:`Como funciona o ciclo while?`,a:`Enquanto a condição for verdadeira, o ciclo continua. A <b>primeira operação é testar a condição<\/b>, e só depois se executa o código, por isso pode executar <b>0 vezes<\/b>. A condição pode ser qualquer expressão com resultado booleano.`,code:`n = 1;
+while (n < 10) {
+  console.log(n);
+  n++;
+}`},
+{q:`Como funciona o do…while e em que difere do while?`,a:`Executa <b>primeiro<\/b> o código e <b>depois<\/b> testa a condição, por isso o código corre <b>sempre pelo menos uma vez<\/b>. No <code>while<\/code> a condição é testada antes e o ciclo pode não correr nenhuma vez.`,code:`n = 1;
+do {
+  console.log(n);
+  n++;
+} while (n < 10);`},
+{q:`Porque é preciso garantir que o valor lógico da condição muda dentro do ciclo?`,a:`Para o ciclo terminar. Se a condição nunca passar a falsa, o ciclo é <b>infinito<\/b> (por exemplo, esquecer o <code>n++<\/code> no while). Isso viola a característica de <b>finitude<\/b> do algoritmo.`},
+{q:`Quando usar for e quando usar while?`,a:`<b>for<\/b> quando sei quantas vezes vou repetir (ex.: 15 imagens, 10 caixas de texto). <b>while / do…while<\/b> quando depende de uma condição que só se conhece durante a execução (ex.: pedir valores até o utilizador escrever "zé").`},
+{q:`O que faz o break?`,a:`Termina a execução da estrutura de repetição (condicional ou com contador). Passa a executar o código a seguir ao ciclo. Também é usado para delimitar os <code>case<\/code> numa decisão múltipla (switch).`},
+{q:`O que faz o continue?`,a:`<b>Ignora o resto do código<\/b> da iteração atual e "salta" para a condição de validação de continuidade do ciclo. O ciclo <b>não termina<\/b>; só passa à iteração seguinte.`},
+{q:`Qual a diferença entre break e continue?`,a:`<b>break<\/b> termina o ciclo todo. <b>continue<\/b> termina só a iteração atual e o ciclo continua com a seguinte.`},
+{q:`Durante a execução de um ciclo, o que corre além das instruções do ciclo?`,a:`Só os <b>processos em background<\/b>, como os timers (setTimeout/setInterval) e os eventos. Tudo o resto espera que o ciclo acabe.`},
+{q:`O que são ciclos aninhados?`,a:`Um ciclo dentro de outro. O ciclo interno executa <b>por completo<\/b> em cada iteração do ciclo externo.`},
+{q:`Como percorrer elementos com ids box1_txt … box10_txt num ciclo?`,a:`Com um <code>for<\/code> de 1 a 10 e <b>concatenando o id<\/b> com o contador: <code>"box" + i + "_txt"<\/code>, que se passa ao <code>getElementById<\/code>.`,code:`for (i = 1; i <= 10; i++) {
+  document.getElementById("box" + i + "_txt").value = Math.floor(Math.random()*101) - 50;
+}`,x:1},
+{q:`Descreve o algoritmo: escrever os números de 10 em 10, de 10 a 1000.`,a:`Ciclo com contador, com início 10, fim 1000 e passo 10, a escrever o contador em cada volta.`,code:`for (n = 10; n <= 1000; n = n + 10) { console.log(n); }`},
+{q:`Descreve o algoritmo: de 1 a 100, dizer "Múltiplo de 10" nos múltiplos de 10.`,a:`Ciclo de 1 a 100 que, em cada volta, testa se o resto da divisão por 10 é 0 (<code>n % 10 == 0<\/code>) e, se for, escreve a mensagem.`,code:`for (n = 1; n <= 100; n++) {
+  if (n % 10 == 0) console.log("Múltiplo de 10");
+}`}
+]},
+
+{id:"thi",n:4,title:"this e eventos",src:"T23 · T11 · T14",nova:true,intro:``,
+items:[
+{q:`O que é o <code>this<\/code> em JavaScript?`,a:`Representa o <b>contexto de execução<\/b> e permite aceder "dinamicamente" a objetos. No browser, fora de eventos, <code>this<\/code> referencia o objeto global <code>window<\/code>. <b>Dentro de um evento<\/b>, referencia o <b>elemento HTML em que o evento ocorreu<\/b>.`},
+{q:`Para que serve o this num cenário com 20 divs (my_obj1 … my_obj20) que ficam verdes ao click?`,a:`Permite escrever <b>um único código<\/b> para os 20 elementos: dentro do evento <code>onclick<\/code>, o <code>this<\/code> é o div clicado, por isso <code>this.style.backgroundColor = "green"<\/code> aplica-se ao elemento certo, sem precisar de saber qual foi.`,code:`for (i = 1; i <= 20; i++) {
+  document.getElementById("my_obj" + i).onclick = function(){
+    this.style.backgroundColor = "green";
+  };
+}`},
+{q:`O que são eventos e como podem ocorrer?`,a:`Ocorrem por <b>ações do utilizador<\/b> (rato, teclado, formulário, browser) ou <b>automática/temporalmente<\/b> (timers).`},
+{q:`Como se declaram eventos? Qual a forma a evitar?`,a:`<b>Inline<\/b>, no atributo HTML (<code>&lt;button onclick="..."&gt;<\/code>), é a evitar. A forma preferida é em <b>script embedded ou ficheiro externo<\/b>, atribuindo uma função: <code>elemento.onclick = function(){ ... }<\/code>.`},
+{q:`Diferença entre onkeydown, onkeyup e onkeypress?`,a:`<b>onkeydown<\/b>: quando a tecla é premida, executado continuamente enquanto estiver premida. <b>onkeyup<\/b>: quando é libertada, executado uma só vez. <b>onkeypress<\/b>: descontinuado, não processa todas as teclas (exclui setas, ctrl, alt…) e pode variar entre browsers.`},
+{q:`Como se identifica a tecla que iniciou o evento?`,a:`Com o atributo <code>event.key<\/code> (a função recebe o <code>event<\/code> como parâmetro). <code>keyCode<\/code>, <code>charCode<\/code> e <code>fromCharCode<\/code> estão descontinuados. Sem isso, os eventos só dizem que "houve uma tecla", mas não qual.`,code:`window.onkeydown = function(event){
+  console.log("a tecla foi " + event.key);
+}`},
+{q:`Como reagir ao rato a passar por cima de um elemento?`,a:`Com o evento <code>onmouseover<\/code> (e <code>onmouseout<\/code> para quando sai). Atribui-se uma função ao elemento, tal como no <code>onclick<\/code>.`,code:`el.onmouseover = function(){ /* ... */ };
+el.onmouseout  = function(){ /* ... */ };`,m:`O slide T14 propõe uma galeria sonora que toca o som de cada animal quando o rato passa por cima da imagem, mas não indica o nome do evento. Confirma nos exercícios das aulas práticas.`,x:1},
+{q:`O que é um callback?`,a:`Uma função passada como argumento de outra função e/ou invocada <b>quando ocorre um evento<\/b>, tipicamente de forma <b>assíncrona<\/b>. Exemplos: <code>window.onload = function(){...}<\/code> e a função de um <code>setInterval<\/code>.`},
+{q:`Para que serve o window.onload e quando é necessário?`,a:`Executa o código só <b>depois de a página estar carregada<\/b>. É necessário quando o script está no <code>head<\/code> e usa elementos do <code>body<\/code>, porque o browser lê o HTML de cima para baixo e, senão, o elemento ainda não existe (<code>getElementById<\/code> devolve <code>null<\/code>).`},
+{q:`Como associar um evento a elementos criados por JavaScript (ex.: 15 imagens)?`,a:`Atribui-se o evento <b>a cada elemento no próprio ciclo em que é criado<\/b> (ou depois, percorrendo-os). Dentro do evento usa-se <code>this<\/code> para saber qual foi o clicado.`,x:1}
+]},
+
+{id:"dom",n:5,title:"DOM e JavaScript base",src:"T10–T12, T14",nova:false,intro:``,
+items:[
+{q:`O que é o JavaScript?`,a:`Linguagem de programação para a Web, <b>interpretada<\/b> (não compilada), que começou no Netscape Navigator 2 (LiveScript, 1995). <b>Não é Java<\/b>. Oficialmente chama-se <b>ECMAScript<\/b>. Todos os browsers atuais têm interpretadores de JS.`},
+{q:`Porque se diz que o JavaScript é "seguro" e "inseguro"?`,a:`<b>Segura<\/b>: não permite escrever ficheiros no computador do cliente/servidor, exceto cookies/local storage. <b>Insegura<\/b>: o código-fonte é visível.`},
+{q:`Qual a diferença entre client-side e server-side?`,a:`<b>Client-side<\/b> corre no browser: resposta rápida às interações e menos carga no servidor; mas depende do browser e expõe o código. <b>Server-side<\/b> corre no servidor: protege o código, acede a BD/ficheiros/API e não depende do cliente; mas aumenta a carga no servidor e exige ligação.`},
+{q:`Qual o fluxo de informação quando se acede a um site?`,a:`O browser faz um <b>pedido HTTP<\/b> → o servidor devolve o ficheiro <b>HTML<\/b> → o browser interpreta-o e constrói o <b>DOM<\/b> → a página é renderizada → são enviados novos pedidos HTTP para os restantes elementos (CSS, JS, imagens). O JavaScript pode, a qualquer momento, alterar o HTML manipulando o DOM.`},
+{q:`Para que serve o JavaScript e em que difere do HTML e do CSS?`,a:`O HTML define a estrutura e o conteúdo, o CSS a apresentação, e o JavaScript o <b>comportamento e a interação<\/b>: reage a eventos, altera o DOM, valida dados e faz cálculos.`,x:1},
+{q:`Onde se pode colocar o JavaScript numa página? Vantagens do ficheiro externo?`,a:`<b>Inline<\/b> (atributos como onclick), <b>embedded<\/b> (<code>&lt;script&gt;<\/code> na página) ou <b>ficheiro externo<\/b> (<code>&lt;script src="x.js"&gt;<\/code>). O externo dá <b>reutilização<\/b>, <b>manutenção<\/b> mais simples e <b>cache<\/b>.`},
+{q:`O que é o DOM?`,a:`Document Object Model: convenção independente de plataforma e linguagem para representar e interagir com objetos em documentos HTML, XHTML e XML. Representa-se como uma <b>árvore (tree model)<\/b> hierárquica.`},
+{q:`Que tipos de nós tem o DOM?`,a:`Três principais: <b>elemento<\/b> (ex.: <code>p<\/code>, <code>h1<\/code>), <b>atributo<\/b> (ex.: <code>title="..."<\/code>) e <b>texto<\/b> (o conteúdo).`},
+{q:`Como se acede a um elemento do DOM?`,a:`Com <code>document.getElementById("id")<\/code>. O identificador é <b>case-sensitive<\/b> e devolve <code>null<\/code> se o elemento não for encontrado.`,m:`Se existirem 2 elementos com o mesmo id, o <code>getElementById<\/code> devolve o primeiro. Mas o id deve ser único, por isso é um erro de HTML.`},
+{q:`Como se alteram atributo, conteúdo e estilo de um elemento?`,a:`<b>Atributo<\/b>: <code>el.title = "..."<\/code>. <b>Conteúdo<\/b>: <code>el.innerHTML = "&lt;i&gt;...&lt;/i&gt;"<\/code>. <b>Estilo<\/b>: <code>el.style.backgroundColor = "red"<\/code>, com as propriedades CSS em camelCase.`},
+{q:`Porque é que <code>style.fontSize = "10"<\/code> não funciona?`,a:`Porque falta a <b>unidade<\/b>. Tem de ser, por exemplo, <code>"10pt"<\/code> ou <code>"10px"<\/code>.`},
+{q:`Qual a diferença entre escrever e ler o innerHTML?`,a:`<b>Escrever<\/b> (<code>el.innerHTML = "..."<\/code>) substitui o conteúdo do elemento e interpreta o HTML. <b>Ler<\/b> (<code>x = el.innerHTML<\/code>) devolve o conteúdo HTML atual como texto.`},
+{q:`Qual a diferença entre innerHTML e value?`,a:`<b>innerHTML<\/b> é o conteúdo HTML <b>dentro<\/b> de um elemento (ex.: <code>p<\/code>, <code>span<\/code>, <code>div<\/code>). <b>value<\/b> é o valor de um <b>campo de formulário<\/b> (<code>input<\/code>), e é sempre texto.`},
+{q:`Porque é que o <code>getElementById<\/code> devolve null num script no head?`,a:`Porque o browser lê o HTML <b>de cima para baixo<\/b>: o script corre antes de o elemento existir. Soluções: colocar o script <b>no fim do body<\/b> (ou depois do elemento) ou usar <code>window.onload<\/code>.`},
+{q:`O que se vê com alert vs console.log na sequência de execução?`,a:`O <code>alert<\/code> <b>bloqueia<\/b> a página: o browser pára de a processar até se fechar a janela, por isso só aparece o que veio antes do script. Com <code>console.log<\/code> a página processa-se sem pausas.`},
+{q:`Como funciona alert, prompt, confirm e console.log?`,a:`<b>alert<\/b>: janela de aviso. <b>prompt(texto, valorOmissão)<\/b>: janela de introdução; OK devolve o valor (texto) e Cancel devolve <code>null<\/code>. <b>confirm<\/b>: OK devolve <code>true<\/code> e Cancel <code>false<\/code>. <b>console.log<\/b>: escreve na consola (útil para debug).`},
+{q:`Como se coloca áudio ou vídeo numa página?`,a:`Em HTML5, com as tags <code>&lt;video&gt;<\/code>/<code>&lt;audio&gt;<\/code>, com um ou mais <code>&lt;source&gt;<\/code> (formatos diferentes, porque nem todos funcionam em todos os browsers). Via JavaScript cria-se uma instância <code>new Audio()<\/code>, define-se o <code>src<\/code> e usam-se os mesmos métodos: <code>play()<\/code>, <code>pause()<\/code>.`,code:`var som = new Audio();
+som.src = "file.mp3";
+som.play();   som.pause();`},
+{q:`Como se escrevem instruções e comentários?`,a:`Instruções terminam com <code>;<\/code>. Se estiverem na mesma linha, é obrigatório. Em linhas separadas é opcional. Comentários: <code>//<\/code> para uma linha e <code>/* ... */<\/code> para várias.`}
+]},
+
+{id:"tip",n:6,title:"Tipos, variáveis e conversões",src:"T11–T13",nova:false,intro:``,
+table:`<div class="t"><table><tr><th>Valor<\/th><th>parseInt<\/th><th>parseFloat<\/th><th>Number<\/th><\/tr>
+<tr><td><code>"10.33"<\/code><\/td><td>10<\/td><td>10.33<\/td><td>10.33<\/td><\/tr>
+<tr><td><code>"10,78"<\/code><\/td><td>10<\/td><td>10<\/td><td>NaN<\/td><\/tr>
+<tr><td><code>"10 de Janeiro"<\/code><\/td><td>10<\/td><td>10<\/td><td>NaN<\/td><\/tr>
+<tr><td><code>"Janeiro 10"<\/code><\/td><td>NaN<\/td><td>NaN<\/td><td>NaN<\/td><\/tr>
+<tr><td><code>" 60 "<\/code><\/td><td>60<\/td><td>60<\/td><td>60<\/td><\/tr>
+<tr><td><code>""<\/code> (vazio)<\/td><td>NaN<\/td><td>NaN<\/td><td>0<\/td><\/tr><\/table><\/div>
+<p class="mu">A coluna <b>Number<\/b> é extra (não vem nos slides). Mostra a ideia: <code>Number()<\/code> converte a string toda ou dá NaN, enquanto <code>parseInt<\/code>/<code>parseFloat<\/code> leem até ao 1.º carácter inválido.<\/p>`,
+items:[
+{q:`O que significa dizer que o JavaScript é "weakly typed"?`,a:`Não é obrigatório declarar variáveis, não se especifica o tipo e os tipos podem <b>converter-se automaticamente<\/b> durante a execução. É mais simples de usar, mas mais suscetível a erros.`,code:`var a = 5;  a = "hello world";   // mudou de number para string`},
+{q:`Quais os tipos de dados em JavaScript?`,a:`<b>Primitivos<\/b>: boolean, number, string, null, undefined. <b>Complexos<\/b>: array, function, object.`},
+{q:`Qual a diferença entre declarar e atribuir uma variável?`,a:`<b>Declarar<\/b> é criar a variável (<code>var x;<\/code>). <b>Atribuir<\/b> é dar-lhe um valor (<code>x = 30;<\/code>). Pode fazer-se tudo de uma vez: <code>var x = 30;<\/code>.`},
+{q:`Qual o valor de uma variável não inicializada e de uma não declarada?`,a:`Declarada mas sem valor: <code>undefined<\/code>. Não declarada (usada sem existir): <b>ReferenceError<\/b> ("is not defined").`},
+{q:`Que regras têm os nomes de variáveis?`,a:`Começam por <b>letra, _ ou $<\/b> e só podem ter letras, números, _ e $. Sem espaços, acentos ou outros caracteres especiais. Não podem ser palavras reservadas. São <b>case sensitive<\/b> (<code>mVariavel<\/code> ≠ <code>mvariavel<\/code>). Boas práticas: lowercase ou camelCase, nomes com significado e consistência.`},
+{q:`O que faz o typeof? Que resultados dá?`,a:`Devolve o <b>tipo de dados<\/b> do valor ou variável, como texto: <code>"boolean"<\/code>, <code>"string"<\/code>, <code>"number"<\/code>, <code>"object"<\/code>, <code>"function"<\/code>, <code>"undefined"<\/code>.`,m:`Os slides listam "null" e "array" entre os resultados, mas na realidade <code>typeof null<\/code> e <code>typeof [ ]<\/code> dão <code>"object"<\/code>.`},
+{q:`O que é a conversão implícita? Dá exemplos.`,a:`O JavaScript converte tipos automaticamente. O operador <b>+<\/b> soma se ambos forem números, mas <b>concatena<\/b> se algum for texto. Operadores como <code>*<\/code> convertem texto em número.`,code:`12 + 34            // 46
+"12" + "34"        // "1234"
+1 + 4 + "cafés"    // "5cafés"
+"cafés" + 1 + 4    // "cafés14"
+"2" * "4"          // 8`},
+{q:`Porque é que <code>campo.value + 20<\/code> dá "10020" e não 120?`,a:`Valores lidos de campos de formulário e de <code>prompt<\/code> são <b>sempre texto<\/b>, por isso o <code>+<\/code> concatena. É preciso converter antes para número com <code>parseInt()<\/code> ou <code>parseFloat()<\/code>.`},
+{q:`O que faz o parseInt?`,a:`Converte o valor em <b>número inteiro<\/b>. Regras: ignora os espaços à esquerda; lê os dígitos até ao <b>1.º carácter não numérico<\/b>; se o 1.º carácter não for número, devolve <b>NaN<\/b>. Não arredonda, só corta a parte decimal.`},
+{q:`O que faz o parseFloat?`,a:`Converte o valor em <b>número decimal<\/b>. Funciona como o parseInt, mas mantém a parte decimal. Lê até ao 1.º carácter inválido e devolve NaN se o início não for número. O separador decimal é o <b>ponto<\/b>, por isso <code>"10,78"<\/code> dá 10.`,m:`Exemplos: <code>parseFloat("10.33")<\/code> → 10.33; <code>parseFloat("10,78")<\/code> → 10; <code>parseFloat("abc")<\/code> → NaN.`},
+{q:`Qual a diferença entre parseInt e parseFloat?`,a:`<code>parseInt<\/code> devolve um <b>inteiro<\/b> (<code>parseInt("10.33")<\/code> → 10). <code>parseFloat<\/code> devolve um <b>decimal<\/b> (<code>parseFloat("10.33")<\/code> → 10.33).`},
+{q:`Qual a diferença entre Number() e parseInt()?`,a:`<code>Number()<\/code> converte o valor <b>todo<\/b>: se tiver algum carácter não numérico dá <b>NaN<\/b>, e aceita decimais (<code>Number("10.5")<\/code> → 10.5). <code>parseInt()<\/code> lê só até ao 1.º carácter inválido e devolve um <b>inteiro<\/b> (<code>parseInt("10px")<\/code> → 10, <code>parseInt("10.5")<\/code> → 10). Com string vazia, <code>Number("")<\/code> dá 0 e <code>parseInt("")<\/code> dá NaN.`,m:`<b>Number<\/b> é uma pergunta de que falaste mas não vem nos slides. Se a pergunta for "number vs parseInt" e o professor se referir ao tipo <i>number<\/i>, diz também que <code>number<\/code> é o tipo (<code>typeof 5<\/code> → "number"), enquanto <code>parseInt<\/code> é uma função de conversão.`,x:1},
+{q:`O que faz o String()?`,a:`Converte o valor para <b>texto<\/b>: <code>texto = String(valor);<\/code>.`},
+{q:`O que faz o isNaN e o que devolve?`,a:`Verifica se o valor <b>não é numérico<\/b> (is Not a Number). Devolve um <b>booleano<\/b>: <code>true<\/code> se NÃO for número, <code>false<\/code> se for.`,m:`<code>isNaN("123")<\/code> → false (a string é convertida); <code>isNaN("Hello")<\/code> → true; <code>isNaN("2005/12/12")<\/code> → true; <code>isNaN(2005/12/12)<\/code> → false (é uma divisão).`},
+{q:`Como validar que o utilizador escreveu um número?`,a:`Lê-se o valor e testa-se com <code>isNaN()<\/code>. Se devolver <code>true<\/code>, o valor não é um número e deve mostrar-se erro.`,code:`var v = document.getElementById("idade").value;
+if (isNaN(v)) alert("Escreve um número!");`},
+{q:`Como se gera um número aleatório e qual o intervalo do Math.random()?`,a:`<code>Math.random()<\/code> devolve um decimal <b>≥ 0 e &lt; 1<\/b>. Por exemplo, <code>Math.random()*4<\/code> dá valores em [0, 4[.`},
+{q:`Como se gera um inteiro aleatório entre min e max?`,a:`<code>Math.floor(Math.random()*(max - min + 1) + min)<\/code> (ou <code>parseInt(...)<\/code> em vez de <code>Math.floor<\/code>). Entre 5 e 9: <code>Math.floor(Math.random()*5 + 5)<\/code>.`},
+{q:`Como se simula uma probabilidade de 25%?`,a:`<code>Math.random() &lt; 0.25<\/code>, porque 25% dos valores de [0, 1[ são inferiores a 0.25.`}
+]},
+
+{id:"ope",n:7,title:"Operadores e decisão",src:"T3–T5, T12–T13",nova:false,intro:``,
+table:`<div class="t"><table><tr><th>X<\/th><th>Y<\/th><th>X &amp;&amp; Y<\/th><th>X || Y<\/th><th>!X<\/th><\/tr>
+<tr><td>V<\/td><td>V<\/td><td>V<\/td><td>V<\/td><td>F<\/td><\/tr><tr><td>V<\/td><td>F<\/td><td>F<\/td><td>V<\/td><td>F<\/td><\/tr>
+<tr><td>F<\/td><td>V<\/td><td>F<\/td><td>V<\/td><td>V<\/td><\/tr><tr><td>F<\/td><td>F<\/td><td>F<\/td><td>F<\/td><td>V<\/td><\/tr><\/table><\/div>`,
+items:[
+{q:`Que operadores existem em JavaScript?`,a:`<b>Aritméticos<\/b>: <code>+ - * / %<\/code> (resto) <code>++ --<\/code>. <b>Atribuição<\/b>: <code>= += -= *= /= %=<\/code>. <b>Relacionais<\/b>: <code>== === != &gt; &lt; &gt;= &lt;=<\/code> (dão true/false). <b>Lógicos<\/b>: <code>&amp;&amp;<\/code> (E), <code>||<\/code> (OU), <code>!<\/code> (NÃO).`},
+{q:`O que fazem os operadores lógicos E, OU e NÃO?`,a:`<b>E (&amp;&amp;)<\/b>: verdadeiro só se todas as condições forem verdadeiras. <b>OU (||)<\/b>: verdadeiro se pelo menos uma for verdadeira. <b>NÃO (!)<\/b>: inverte o valor lógico.`},
+{q:`Qual a diferença entre =, == e ===?`,a:`<code>=<\/code> é <b>atribuição<\/b>. <code>==<\/code> é <b>comparação simples<\/b>: compara só o conteúdo, ignorando o tipo (<code>5 == "5"<\/code> → true). <code>===<\/code> é <b>comparação absoluta<\/b>: compara primeiro o tipo e depois o valor (<code>5 === "5"<\/code> → false).`},
+{q:`O que acontece em <code>if (temperatura = 30)<\/code>?`,a:`Em vez de comparar, <b>atribui<\/b> 30 à variável. O resultado (30) é considerado verdadeiro, por isso o bloco corre sempre.`},
+{q:`Porque é que <code>if (temperatura === 30)<\/code> nunca é verdadeiro com um valor lido de um input?`,a:`Porque o valor de um input é <b>texto<\/b> (<code>"30"<\/code>) e <code>===<\/code> também compara o tipo (string vs number). Com <code>==<\/code> funciona.`},
+{q:`Qual a diferença entre decisão simples, composta e encadeada?`,a:`<b>Simples<\/b>: <code>if<\/code> só executa se a condição for verdadeira. <b>Composta<\/b>: <code>if … else<\/code> tem um ramo para verdadeiro e outro para falso. <b>Encadeada<\/b>: decisões dentro de decisões, em número ilimitado.`},
+{q:`Para que servem as chavetas num if?`,a:`Delimitam o bloco. <b>Sem chavetas só a primeira instrução<\/b> depende do <code>if<\/code>; as seguintes executam sempre. Em <code>if(t==30) alert("calor"); alert("t-shirt");<\/code>, o 2.º alert corre sempre.`},
+{q:`Como funciona o switch?`,a:`Compara o <b>seletor<\/b> (variável ou expressão) com um conjunto de valores, com comparação <b>absoluta<\/b> (valor e tipo). Cada <code>case<\/code> termina com <code>break<\/code>. O <code>default<\/code> corre se nenhum case coincidir e é opcional. Não precisa de chavetas nos cases.`},
+{q:`O que acontece se faltar o break num case?`,a:`O código "cai" para o case seguinte e continua a executar. Isso pode ser usado de propósito para <b>agrupar casos<\/b> com o mesmo resultado (ex.: <code>case "mb": case 1:<\/code> → Multibanco).`},
+{q:`Porque é que o switch não funciona com um valor lido de um input (<code>case 1:<\/code>)?`,a:`Porque o valor é texto (<code>"1"<\/code>) e o switch faz comparação absoluta (<code>1 === "1"<\/code> é falso). Usa-se <code>case "1":<\/code> ou converte-se com <code>parseInt<\/code>.`},
+{q:`Quando não se pode usar switch?`,a:`Quando se comparam <b>intervalos<\/b> ou se usam operadores relacionais/lógicos (ex.: idade entre 18 e 25). Nesses casos usa-se <code>if … else<\/code> encadeado com <code>&amp;&amp;<\/code>.`},
+{q:`Como se sabe se um número é par ou ímpar?`,a:`Com o resto da divisão por 2: se <code>n % 2 == 0<\/code>, é par; senão é ímpar.`},
+{q:`Qual a prioridade dos operadores?`,a:`1) parênteses, 2) × e ÷, 3) + e −, 4) relacionais, 5) NÃO, 6) E, 7) OU. Ex.: <code>12+8*5<\/code> = 52; <code>(12+8)*5<\/code> = 100.`}
+]},
+
+{id:"fun",n:8,title:"Funções e scope",src:"T15–T16",nova:false,intro:``,
+items:[
+{q:`Porque se devem usar funções (subalgoritmos)?`,a:`Repetir código aumenta o tamanho e complica a manutenção. As funções permitem <b>reutilizar código<\/b>, reduzir linhas, simplificar alterações e <b>minimizar erros<\/b>.`},
+{q:`Qual a diferença entre programação linear e estruturada/modular?`,a:`<b>Linear<\/b> (sem subalgoritmos): fluxo linear, só alterado por decisões e repetições, sem reutilização. <b>Estruturada/modular<\/b> (com subalgoritmos): problema dividido em sub-problemas e módulos pensados para serem reutilizados.`},
+{q:`Procedimento vs função?`,a:`<b>Procedimento<\/b>: executa um conjunto de instruções. <b>Função<\/b>: executa instruções e <b>retorna um valor final<\/b>. (Em JavaScript chama-se "função" a ambos.)`},
+{q:`Subalgoritmos intrínsecos vs extrínsecos?`,a:`<b>Intrínsecos<\/b>: nativos da linguagem (<code>prompt<\/code>, <code>isNaN<\/code>, <code>Math.random<\/code>, <code>parseInt<\/code>). <b>Extrínsecos<\/b>: criados pelo programador. As frameworks trazem bibliotecas que alargam as funções nativas.`},
+{q:`Qual a sintaxe de uma função e como se invoca?`,a:`Palavra <code>function<\/code>, nome (identificador único), parâmetros de entrada (opcionais) e <code>return<\/code> (opcional) no fim. Invoca-se pelo nome, com os valores dos parâmetros.`,code:`function nome_funcao(arg0, arg1) {
+  // código
+  return valor;
+}
+nome_funcao(1, 2);`},
+{q:`O que são parâmetros de entrada e de saída?`,a:`<b>Entrada<\/b>: informação usada no código da função; sem limite formal, separados por vírgula, de qualquer tipo. <b>Saída<\/b>: valor devolvido com <code>return<\/code>. <b>Depois de um return a função termina<\/b> e o código seguinte não é executado.`},
+{q:`O que acontece se não passar um parâmetro? Como definir valor por omissão?`,a:`O parâmetro assume <code>undefined<\/code>. Para ter valor por omissão, define-se na declaração: <code>function f(nome, idade = 33)<\/code>.`},
+{q:`O que devolve uma função sem return?`,a:`<code>undefined<\/code>.`},
+{q:`O que é o scope de uma variável?`,a:`A sua <b>visibilidade<\/b>, definida pelo local onde foi declarada (dentro ou fora de uma função). A pesquisa segue a <b>regra da proximidade<\/b>: procura primeiro no contexto atual e, se não encontrar, no contexto acima, até ao global.`},
+{q:`Variável global vs local?`,a:`<b>Global<\/b>: declarada fora de funções, existe em todo o script e só é eliminada quando a página fecha. <b>Local<\/b>: declarada dentro de uma função, só existe nela e desaparece quando a função termina. Funções diferentes podem ter locais com o mesmo nome.`},
+{q:`O que acontece se atribuir um valor sem declarar com var?`,a:`A variável fica <b>global<\/b>, mesmo que seja criada dentro de uma função.`},
+{q:`O que acontece se um parâmetro tiver o mesmo nome de uma variável global?`,a:`O parâmetro "esconde" a global, porque o contexto atual é pesquisado primeiro. Alterar o parâmetro <b>não altera<\/b> a variável de fora, porque recebe uma cópia do valor.`},
+{q:`Pode-se chamar uma função declarada dentro de outra?`,a:`Só <b>dentro<\/b> da função onde foi declarada. Fora dela, a função não existe (local), e dá erro (<code>ReferenceError<\/code>).`},
+{q:`O que é o hoisting?`,a:`As declarações <code>var<\/code> são "elevadas" para o topo do scope, mas <b>sem o valor<\/b>. Usar a variável antes da atribuição dá <code>undefined<\/code> (e não erro).`},
+{q:`O scope também se aplica ao let?`,a:`Sim. O professor explica o scope com <code>var<\/code>, mas o conceito aplica-se também a variáveis <code>let<\/code>.`}
+]},
+
+{id:"alg",n:9,title:"Algoritmia e pseudocódigo",src:"T1–T9",nova:false,intro:``,
+items:[
+{q:`O que é um algoritmo?`,a:`Conjunto de expressões simbólicas que representam <b>ações<\/b>, <b>testes de condições<\/b> e <b>estruturas de controlo<\/b>, para especificar um problema e a sua solução. <b>Não é a solução<\/b>: é a <b>forma de chegar<\/b> a ela.`},
+{q:`Quais as 5 características de um algoritmo (Knuth)?`,a:`<b>Finitude<\/b> (os passos têm fim previsto), <b>definitude<\/b> (sem ambiguidade), <b>entrada<\/b> (identificar os dados de entrada), <b>saída<\/b> (produz dados de saída) e <b>eficácia<\/b> (passos simples o suficiente para serem entendidos/executados).`},
+{q:`Como se aprende a fazer algoritmos?`,a:`Construindo e testando. Não se aprende a copiar, a ler nem a decorar.`},
+{q:`Quais os passos para resolver um problema?`,a:`1) Especificar o problema. 2) Definir a estratégia/planificação (viabilidade, top-down ou bottom-up). 3) Conceber o algoritmo. 4) Codificar numa linguagem. 5) Testar e corrigir erros. 6) Documentar.`},
+{q:`Top-down vs bottom-up?`,a:`<b>Top-down<\/b>: parte do geral para o específico, divide o problema em sub-problemas, ignora os detalhes no início e só se codifica quando a especificação está completa (comum em programação procedimental). <b>Bottom-up<\/b>: parte de blocos simples pré-existentes (ex.: objetos) e liga-os até ao processo final, reutilizando blocos e priorizando programação e testes (comum em POO).`,m:`Os slides perguntam "desvantagens?" sem responder. Sugestão (extra): top-down só dá resultados no fim; bottom-up pode perder a visão global.`},
+{q:`Quais os 3 momentos de um algoritmo?`,a:`<b>Entrada<\/b> de dados → <b>processamento<\/b> → <b>saída<\/b> de dados.`},
+{q:`Pseudocódigo vs fluxograma vs linguagem de programação?`,a:`<b>Pseudocódigo<\/b>: texto próximo do português, fácil de escrever, mas pode gerar erros de interpretação. <b>Fluxograma<\/b>: diagrama de blocos (ISO 5807:1985), objetivo e sintético, mas exige conhecer os símbolos. <b>Linguagem de programação<\/b>: codificação direta, exige conhecer a sintaxe e dificulta a visão global.`},
+{q:`Quais os símbolos principais do fluxograma?`,a:`Terminador (início/fim), processo, processo pré-definido, decisão, decisão múltipla, entrada/saída de dados, entrada manual (teclado), display (mensagem no ecrã), output (para documento), conectores e fluxo. <b>Não se representam variáveis<\/b>, só processos e fluxo.`},
+{q:`O que é uma variável?`,a:`Espaço na <b>memória<\/b> onde se guarda informação, com um <b>nome<\/b> que a identifica. O <b>tipo<\/b> condiciona as operações possíveis e o valor <b>pode mudar<\/b> durante o programa.`},
+{q:`Estrutura de repetição condicional vs com contador?`,a:`<b>Condicional<\/b> (REPETE ENQUANTO / FAZ…ENQUANTO): nº de repetições <b>desconhecido<\/b>. <b>Com contador<\/b> (REPETE … DE … ATÉ … PASSO): nº <b>conhecido<\/b>.`},
+{q:`Como funciona o ciclo com contador em pseudocódigo?`,a:`1) inicializa o contador; 2) testa se é menor ou igual ao valor final (com passo negativo, maior ou igual); 3) se V executa o bloco, se F termina; 4) altera o contador com o passo; 5) volta ao 2.`},
+{q:`Que erros típicos procurar em "Where's the bug?"`,a:`Resultado não guardado (<code>num+10<\/code> em vez de <code>num = num + 10<\/code>); <code>=<\/code> em vez de comparação; falta o ramo falso; tipo errado no ESCOLHA (<code>CASO "1"<\/code> com número); variável não inicializada ou não declarada; ciclo infinito; operador relacional num ESCOLHA; ordem errada das condições.`},
+{q:`Como analisar um algoritmo para saber o resultado?`,a:`Percorre-se <b>linha a linha<\/b> e regista-se o valor de cada variável a cada passo, numa tabela de memória.`}
+]},
+
+{id:"rec",n:10,title:"Receitas: \"como faço para…\"",src:"Transversal",nova:true,intro:``,
+items:[
+{q:`Quero adicionar uma imagem a um elemento quando o rato passa por cima.`,a:`1) Obter o elemento com <code>getElementById<\/code>. 2) Atribuir uma função ao evento <code>onmouseover<\/code>. 3) Dentro da função, escrever no <code>innerHTML<\/code> do elemento uma tag <code>&lt;img&gt;<\/code> (ou criar a imagem com <code>createElement<\/code> e juntá-la com <code>appendChild<\/code>). 4) Se for para tirar ao sair, no <code>onmouseout<\/code> limpar o innerHTML.`,code:`var el = document.getElementById("caixa");
+el.onmouseover = function(){
+  el.innerHTML = '<img src="foto.png">';
+};
+el.onmouseout = function(){ el.innerHTML = ""; };`,m:`Se a imagem já existir e quiseres só trocá-la, muda-se o atributo: <code>img.src = "outra.png"<\/code>.`,x:1},
+{q:`Quero tocar o som de um animal quando o rato passa por cima da sua imagem (exercício T14).`,a:`Criar um objeto <code>new Audio()<\/code> com <code>src<\/code> do som e, no evento do rato sobre a imagem, chamar <code>play()<\/code>.`,code:`var som = new Audio(); som.src = "lobo.mp3";
+document.getElementById("img_lobo").onmouseover = function(){ som.play(); };`,x:1},
+{q:`Quero que 20 elementos mudem para verde ao click.`,a:`Ciclo <code>for<\/code> de 1 a 20, concatenando o id (<code>"my_obj" + i<\/code>); em cada um define-se o <code>onclick<\/code> e, dentro dele, <code>this.style.backgroundColor = "green"<\/code>.`},
+{q:`Quero escrever um número aleatório entre -50 e 50 em 10 caixas ao click de um botão.`,a:`No <code>onclick<\/code> do botão, um <code>for<\/code> de 1 a 10; em cada volta, gerar o aleatório com <code>Math.floor(Math.random()*101) - 50<\/code> e guardá-lo no <code>value<\/code> da caixa <code>"box" + i + "_txt"<\/code>.`},
+{q:`Quero adicionar 15 imagens a um elemento "content" ao click.`,a:`No <code>onclick<\/code> do botão, um <code>for<\/code> de 1 a 15; em cada volta acrescentar uma imagem ao conteúdo (<code>innerHTML +=<\/code> ou <code>createElement<\/code> + <code>appendChild<\/code>).`,code:`for (i = 0; i < 15; i++) {
+  document.getElementById("content").innerHTML += '<img src="foto.png">';
+}`,x:1},
+{q:`Quero esconder as imagens adicionadas.`,a:`Em cada imagem, mudar o estilo: <code>style.display = "none"<\/code> (retira do layout) ou <code>style.visibility = "hidden"<\/code> (mantém o espaço). Faz-se num ciclo sobre todas as imagens.`,x:1},
+{q:`Quero uma mensagem "why click me?" ao click em cada imagem.`,a:`Ao criar cada imagem no ciclo, atribuir-lhe um <code>onclick<\/code> com <code>alert("why click me?")<\/code>. O <code>this<\/code> identifica a imagem clicada, se for preciso.`,x:1},
+{q:`Quero deslocar as imagens 10 px na diagonal (direita/baixo).`,a:`As imagens precisam de <code>position<\/code> (relative/absolute). Em cada uma, ler <code>left<\/code> e <code>top<\/code> (<b>texto<\/b> como "20px", por isso converter com <code>parseInt<\/code>), somar 10 e voltar a escrever com a unidade <code>"px"<\/code>.`,code:`img.style.left = (parseInt(img.style.left) || 0) + 10 + "px";
+img.style.top  = (parseInt(img.style.top)  || 0) + 10 + "px";`,x:1},
+{q:`Quero ler um número de uma caixa e somar-lhe 20.`,a:`Ler o <code>value<\/code> (texto), converter com <code>parseInt<\/code> (ou <code>parseFloat<\/code>), somar, e escrever o resultado no <code>innerHTML<\/code> de outro elemento. Se não converter, concatena ("10020").`,code:`var n = parseInt(document.getElementById("pontos").value);
+document.getElementById("resultado").innerHTML = n + 20;`},
+{q:`Quero guardar o nome do utilizador e mostrá-lo quando voltar à página.`,a:`Guardar com <code>localStorage.setItem("nome", valor)<\/code> (persiste, ao contrário do sessionStorage) e, ao carregar a página (<code>window.onload<\/code>), ler com <code>getItem("nome")<\/code> e mostrar no DOM.`,x:1},
+{q:`Quero criar um cookie que dure 6 meses e depois apagá-lo.`,a:`Criar com <code>document.cookie = "nome=valor;expires=" + data.toGMTString()<\/code>, com a data +6 meses. Para apagar, atribuir de novo o cookie com data no passado.`},
+{q:`Quero repetir uma ação todos os segundos e parar à 5.ª vez.`,a:`<code>setInterval<\/code> com 1000 ms, guardar o ID, incrementar um contador e, quando chegar a 5, chamar <code>clearInterval(id)<\/code>.`,code:`var c = 0;
+var id = setInterval(function(){
+  c++; console.log(c);
+  if (c == 5) clearInterval(id);
+}, 1000);`},
+{q:`Quero executar algo uma só vez, 3 segundos depois, e poder cancelar.`,a:`<code>var id = setTimeout(funcao, 3000)<\/code> e, para cancelar antes de executar, <code>clearTimeout(id)<\/code>.`},
+{q:`Quero saber que tecla o utilizador carregou.`,a:`Usar <code>onkeydown<\/code> ou <code>onkeyup<\/code> com um parâmetro <code>event<\/code> e ler <code>event.key<\/code>.`},
+{q:`Quero parar um ciclo quando o utilizador escreve um valor inválido.`,a:`Dentro do ciclo, um <code>if<\/code> que testa o valor e chama <code>break<\/code>. Para só saltar o valor e continuar com o seguinte, usar <code>continue<\/code>.`},
+{q:`Quero perguntar ao utilizador se tem a certeza.`,a:`<code>confirm("Tens a certeza?")<\/code> devolve <code>true<\/code> (OK) ou <code>false<\/code> (Cancel). Testa-se o resultado com um <code>if<\/code>.`},
+{q:`Quero pedir um valor ao utilizador e guardá-lo.`,a:`<code>var idade = prompt("Qual a sua idade?", 18);<\/code>. Devolve texto (ou <code>null<\/code> se carregar em Cancel); converter com <code>parseInt<\/code> se for preciso um número.`},
+{q:`Quero que o código só corra depois da página carregar.`,a:`Pôr todo o código dentro de <code>window.onload = function(){ ... }<\/code> ou colocar o <code>&lt;script&gt;<\/code> no fim do <code>body<\/code>.`},
+{q:`Quero uma função que gere um número aleatório entre dois valores.`,a:`Uma função com 2 parâmetros (menor e maior) que devolve (<code>return<\/code>) <code>Math.floor(Math.random()*(maior - menor + 1) + menor)<\/code>.`,code:`function aleatorio(min, max){
+  return Math.floor(Math.random()*(max - min + 1) + min);
+}`}
+]}
+];
+
+const TRACES=[
+{s:"cic",q:`Qual o resultado? for com n = -1`,code:`for (n = -1; n <= 5; n++) { console.log(n); }`,a:`<b>-1, 0, 1, 2, 3, 4, 5<\/b> (o 5 inclui-se porque a condição é &lt;=).`},
+{s:"cic",q:`Qual o resultado? passo de 2`,code:`for (n = 1; n < 10; n = n + 2) { console.log(n); }`,a:`<b>1, 3, 5, 7, 9<\/b>`},
+{s:"cic",q:`Qual o resultado? condição falsa logo à partida`,code:`for (n = 10; n < 0; n = n - 1) { console.log(n); }`,a:`<b>Nada.<\/b> A condição (10 &lt; 0) é falsa no início, por isso o ciclo nunca executa.`},
+{s:"cic",q:`Qual o resultado? contagem decrescente`,code:`for (n = 10; n > 0; n--) { console.log(n); }`,a:`<b>10, 9, 8, 7, 6, 5, 4, 3, 2, 1<\/b> (o 0 não aparece).`},
+{s:"cic",q:`Qual o resultado? n++ dentro do ciclo`,code:`for (n = 1; n < 5; n++) { console.log(n); n++; }`,a:`<b>1, 3<\/b>. O contador avança 2 por volta (1 → 2 → 3 → 4 → 5). Mostra o perigo de alterar a variável de controlo dentro do ciclo.`},
+{s:"cic",q:`Qual o resultado? n-- dentro do ciclo`,code:`for (n = 1; n < 5; n++) { console.log(n); n--; }`,a:`<b>Ciclo infinito<\/b>: escreve 1 para sempre, porque n-- anula o n++ e n nunca chega a 5.`},
+{s:"cic",q:`O while com random é um ciclo infinito? Quantas vezes escreve "positivo"?`,code:`while (parseInt(Math.random()*21-10) > 0) {
+  console.log("positivo");
+}`,a:`<b>Não é infinito<\/b>, mas o número de vezes é <b>imprevisível<\/b> (0, 1, 2…). A condição é reavaliada com um novo número aleatório em cada volta. O ciclo termina assim que sair 0 ou negativo. <code>Math.random()*21-10<\/code> está em [-10, 11[ e <code>parseInt<\/code> trunca, por isso só valores ≥ 1 são positivos (10 em 21 hipóteses). Cada volta continua com ≈ 48% de probabilidade.`},
+{s:"cic",q:`Quantos números são mostrados como "inseridos" e o que vale conta no fim? (break)`,code:`for (conta = 0; conta <= 100; conta++) {
+  n_lido = window.prompt("insira um nº positivo");
+  if (n_lido <= -1) break;
+  alert("o nº inserido é válido");
+}
+alert("foram inseridos " + conta + " números");`,a:`O ciclo pede números até ao utilizador inserir um negativo (ou chegar a 101 voltas). <b>O break termina o ciclo<\/b> e <code>conta<\/code> fica com o valor da volta em que parou. Esse valor é o nº de números válidos inseridos antes do negativo (porque o 1.º valor corresponde a conta = 0).`},
+{s:"cic",q:`O que faz o continue neste ciclo?`,code:`for (conta = 0; conta <= 100; conta++) {
+  n_lido = window.prompt("insira um nº");
+  if (n_lido == 13) continue;
+  alert("o nº inserido foi " + n_lido);
+}`,a:`Quando o utilizador escreve 13, o <b>continue salta o alert<\/b> dessa volta e passa à seguinte. O ciclo não termina. Para qualquer outro valor mostra a mensagem.`},
+{s:"tim",q:`O que escreve a consola e quando? (setInterval)`,code:`var contador = 0;
+timerID = setInterval(function(){
+  contador++;
+  console.log("tick-tack" + contador);
+}, 3000);
+console.log("Timer Set");`,a:`Primeiro <b>"Timer Set"<\/b> (o setInterval não bloqueia). Depois, de 3 em 3 segundos: <b>tick-tack1, tick-tack2, tick-tack3…<\/b> sem parar, porque não há clearInterval.`},
+{s:"tip",q:`parseInt: resultados`,code:`parseInt("10")      parseInt("10.33")   parseInt("10,78")
+parseInt("34 56 78")   parseInt(" 60 ")
+parseInt("10 de Janeiro")   parseInt("Janeiro 10")`,a:`<b>10 · 10 · 10 · 34 · 60 · 10 · NaN<\/b>`},
+{s:"tip",q:`isNaN: resultados`,code:`isNaN(123)  isNaN("123")  isNaN(-1.23)  isNaN(5-2)  isNaN(0)
+isNaN("Hello")  isNaN("2005/12/12")  isNaN(2005/12/12)`,a:`<b>false · false · false · false · false · true · true · false<\/b>. O último é uma divisão (2005 ÷ 12 ÷ 12), logo um número.`},
+{s:"tip",q:`Conversão implícita: resultados`,code:`12 + 34          "A minha idade: " + 21    "12" + "34"
+1 + 4 + "cafés"  "cafés" + 1 + 4         "2" * "4"
+"resultado" + 1 + 2 * 4`,a:`<b>46 · "A minha idade: 21" · "1234" · "5cafés" · "cafés14" · 8 · "resultado18"<\/b>. O 2*4 resolve-se primeiro, por prioridade.`},
+{s:"tip",q:`typeof: resultados`,code:`typeof("abc")
+var a = 123;  typeof(a)
+var b = "123"; typeof(b)
+var c;  typeof(c)`,a:`<b>"string" · "number" · "string" · "undefined"<\/b>`},
+{s:"ope",q:`Comparações com a = 5 e b = 5 / "5"`,code:`var a=5, b=5;    a = b ?   a == b ?   a === b ?
+var a=5, b="5";  a == b ?   a === b ?`,a:`<b>a = b<\/b> é atribuição (não é comparação; dá 5). <b>a == b → true<\/b>. <b>a === b → true<\/b>. Com b = "5": <b>== → true<\/b> e <b>=== → false<\/b> (tipos diferentes).`},
+{s:"fun",q:`Parâmetros são cópias: qual o resultado?`,code:`function inc_valores(a, b) { a++; b++; console.log(a + " " + b); }
+var a = 4; var b = 8;
+console.log(a + " " + b);
+inc_valores(a, b);
+console.log(a + " " + b);`,a:`<b>4 8<\/b> → <b>5 9<\/b> (dentro da função) → <b>4 8<\/b>. Os parâmetros são cópias, e a e b de fora não mudam.`},
+{s:"fun",q:`Qual o resultado? função dentro de função, chamada de fora`,code:`function f1() {
+  console.log("função 1");
+  function f2() { console.log("função 2"); }
+}
+f2();`,a:`<b>Erro<\/b> (<code>ReferenceError: f2 is not defined<\/code>). A <code>f2<\/code> é local à <code>f1<\/code> e nem a <code>f1<\/code> foi chamada.`},
+{s:"fun",q:`Qual o resultado? chamar a função interna dentro da externa`,code:`function f1() {
+  console.log("função 1");
+  function f2() { console.log("função 2"); }
+  f2();
+}
+f1();`,a:`<b>função 1<\/b>, depois <b>função 2<\/b>.`},
+{s:"fun",q:`Variável global lida dentro e fora de uma função`,code:`var nome = "zé";
+function como_te_chamas() { console.log("olá", nome); }
+como_te_chamas();
+console.log(nome);`,a:`<b>olá zé<\/b> e depois <b>zé<\/b>. A função usa a global (regra da proximidade).`},
+{s:"fun",q:`Variável local usada fora da função`,code:`function como_te_chamas() { var nome = "zé"; console.log("olá", nome); }
+como_te_chamas();
+console.log(nome);`,a:`<b>olá zé<\/b> e depois <b>ReferenceError<\/b> (nome só existe dentro da função).`},
+{s:"fun",q:`Atribuir sem var dentro da função`,code:`function como_te_chamas() { nome = "zé"; console.log("olá", nome); }
+como_te_chamas();
+console.log(nome);`,a:`<b>olá zé<\/b> e depois <b>zé<\/b>. Sem <code>var<\/code>, a variável é <b>global<\/b>.`},
+{s:"fun",q:`Parâmetro com o mesmo nome da global`,code:`var nome = "Maria";
+function como_te_chamas(nome) { console.log(nome); }
+console.log(nome);
+como_te_chamas("Manel");
+console.log(nome);`,a:`<b>Maria<\/b>, <b>Manel<\/b>, <b>Maria<\/b>. O parâmetro é local e esconde a global, mas não a altera.`},
+{s:"fun",q:`Função que altera a global`,code:`var primeiro_nome = "Maria";
+function como_te_chamas(nome) { primeiro_nome = nome; console.log(nome); }
+console.log(primeiro_nome);
+como_te_chamas("Manel");
+console.log(primeiro_nome);
+como_te_chamas(primeiro_nome);`,a:`<b>Maria<\/b>, <b>Manel<\/b>, <b>Manel<\/b>, <b>Manel<\/b>. A função altera a global (sem var).`},
+{s:"fun",q:`Mesma função, mas com var dentro`,code:`var primeiro_nome = "Maria";
+function como_te_chamas(nome) { var primeiro_nome = nome; console.log(nome); }
+console.log(primeiro_nome);
+como_te_chamas("Manel");
+console.log(primeiro_nome);
+como_te_chamas(primeiro_nome);`,a:`<b>Maria<\/b>, <b>Manel<\/b>, <b>Maria<\/b>, <b>Maria<\/b>. A <code>var<\/code> cria uma local que esconde a global, e a global fica intacta.`},
+{s:"fun",q:`Três versões de square(20)`,code:`// 1: sem var, total global = 50 antes
+function square(num){ total = num*num; }   var total = 50; square(20); console.log(total);
+// 2: com var, sem global
+function square(num){ var total = num*num; }   square(20); console.log(total);
+// 3: com var, total global = 50 antes
+function square(num){ var total = num*num; }   var total = 50; square(20); console.log(total);`,a:`<b>1) 400<\/b> (alterou a global). <b>2) ReferenceError<\/b> (total é local). <b>3) 50<\/b> (a local não altera a global).`},
+{s:"fun",q:`Hoisting: quatro exemplos`,code:`// 1  var a; a = 5; console.log(a)
+// 2  a = 5; var a; console.log(a)
+// 3  console.log(a); a = 5; var a;
+// 4  var x = 5, y; z = x + y; console.log(x, y, z)`,a:`<b>1) 5 · 2) 5 · 3) undefined<\/b> (a declaração é elevada, mas sem o valor) <b>· 4) 5, undefined, NaN<\/b> (5 + undefined dá NaN).`},
+{s:"fun",q:`Parâmetro em falta e valor por omissão`,code:`function f(nome, idade) { console.log("olá " + nome + idade); }
+f("Manel");
+function g(nome, idade = 33) { console.log("olá " + nome + idade); }
+g("Manel");`,a:`<b>olá Manelundefined<\/b> e <b>olá Manel33<\/b>. Reparar que não há espaço, porque é concatenação direta.`},
+{s:"fun",q:`return antes do resto do código`,code:`function valida_idade() {
+  var info, idade = document.getElementById("idade").value;
+  return idade;
+  if (idade >= 18) info = "idade válida: " + idade; else info = "entrada proibida";
+}
+msg = valida_idade();`,a:`<code>msg<\/code> fica só com o <b>valor do campo<\/b> (texto). O <b>return termina a função<\/b>, por isso o <code>if<\/code> nunca executa. Na versão com <code>return info_validacao<\/code> no fim, <code>msg<\/code> seria "idade válida: X" ou "entrada proibida".`},
+{s:"dom",q:`Ordem de execução com alert vs console.log`,code:`<p>Paragraph1<\/p>
+<script> alert("First Script Block"); <\/script>
+<p>Paragraph2<\/p>
+<script> alert("Second Script Block"); document.getElementById("my_page").style.backgroundColor = "blue"; <\/script>
+<p>Paragraph3<\/p>`,a:`O browser processa de cima para baixo: aparece só o "Paragraph1" e o <b>alert bloqueia<\/b> até se fechar; depois mostra o Paragraph2, o 2.º alert e muda o fundo; por fim o Paragraph3. Com <code>console.log<\/code> não há bloqueios e a página carrega de uma vez.`},
+{s:"dom",q:`Script no head a escrever num elemento do body`,code:`<head><script>
+document.getElementById("results_P").innerHTML = "Hello World!";
+<\/script><\/head>
+<body><p id="results_P"><\/p><\/body>`,a:`<b>Não funciona<\/b>: o script corre antes de o <code>p<\/code> existir. O <code>getElementById<\/code> devolve <code>null<\/code> e dá erro. Soluções: script depois do elemento, ou <code>window.onload<\/code>.`}
+];
+
+const TEORIA={
+vis:`<h3>Como tudo se liga<\/h3>
+<p>Uma página web tem três camadas: o <b>HTML<\/b> (estrutura e conteúdo), o <b>CSS<\/b> (aspeto) e o <b>JavaScript<\/b> (comportamento: reagir ao que o utilizador faz, calcular, mudar a página). O JavaScript corre no browser e altera o HTML através do <b>DOM<\/b>.<\/p>
+<p>Quase tudo o que sai no teste é uma variação desta cadeia:<\/p>
+<ol>
+<li><b>Dados<\/b>: guardam-se em <b>variáveis<\/b>, cada uma com um <b>tipo<\/b> (texto, número…). Às vezes é preciso <b>converter<\/b> o tipo (secção 6).<\/li>
+<li><b>Lógica<\/b>: com <b>operadores<\/b>, <b>decisões<\/b> (if/switch) e <b>ciclos<\/b> (for/while) decide-se o que fazer e quantas vezes (secções 3 e 7).<\/li>
+<li><b>Organização<\/b>: o código reutilizável fica em <b>funções<\/b>, e o <b>scope<\/b> diz onde cada variável existe (secção 8).<\/li>
+<li><b>Página<\/b>: o <b>DOM<\/b> dá acesso aos elementos (secção 5).<\/li>
+<li><b>Quando<\/b> corre o código: quando acontece um <b>evento<\/b> (click, tecla…) (secção 4) ou quando passa <b>tempo<\/b>, com os <b>timers<\/b> (secção 2).<\/li>
+<li><b>Memória<\/b>: para a informação sobreviver entre visitas, usa-se <b>armazenamento client-side<\/b> (secção 1).<\/li>
+<\/ol>
+<h3>Mapa das aulas<\/h3>
+<div class="t"><table><tr><th>Aulas<\/th><th>Tema<\/th><th>Secção<\/th><\/tr>
+<tr><td>T1–T2<\/td><td>Apresentação da UC; o que é um algoritmo<\/td><td>9<\/td><\/tr>
+<tr><td>T3–T9<\/td><td>Pseudocódigo e fluxogramas, variáveis, operadores, decisão, repetição<\/td><td>9, 7, 3<\/td><\/tr>
+<tr><td>T10–T11<\/td><td>O que é JavaScript, client/server, DOM, variáveis, eventos, alert/prompt/confirm<\/td><td>5, 6, 4<\/td><\/tr>
+<tr><td>T12–T14<\/td><td>Operadores, conversões (parseInt, isNaN), if/switch, aleatórios, áudio/vídeo, teclado<\/td><td>6, 7, 5, 4<\/td><\/tr>
+<tr><td>T15–T16<\/td><td>Funções, parâmetros, scope, hoisting<\/td><td>8<\/td><\/tr>
+<tr><td><b>T20<\/b><\/td><td>Armazenamento client-side<\/td><td>1<\/td><\/tr>
+<tr><td><b>T21<\/b><\/td><td>Timers, escaping de texto<\/td><td>2<\/td><\/tr>
+<tr><td><b>T22–T23<\/b><\/td><td>for, while, do…while, break, continue, this<\/td><td>3, 4<\/td><\/tr><\/table><\/div>
+<h3>Glossário rápido<\/h3>
+<div class="t"><table><tr><th>Termo<\/th><th>Em palavras simples<\/th><\/tr>
+<tr><td>Variável<\/td><td>Uma "caixa" com nome onde se guarda um valor que pode mudar.<\/td><\/tr>
+<tr><td>Tipo de dados<\/td><td>A natureza do valor: texto (string), número (number), verdadeiro/falso (boolean)…<\/td><\/tr>
+<tr><td>String<\/td><td>Texto, entre aspas ou plicas.<\/td><\/tr>
+<tr><td>Booleano<\/td><td>Só tem dois valores: <code>true<\/code> ou <code>false<\/code>.<\/td><\/tr>
+<tr><td>undefined<\/td><td>Variável que existe mas ainda não tem valor.<\/td><\/tr>
+<tr><td>null<\/td><td>"Sem valor" de propósito (ex.: o prompt devolve null se carregares em Cancel).<\/td><\/tr>
+<tr><td>NaN<\/td><td>"Not a Number": o resultado de uma conversão para número que falhou.<\/td><\/tr>
+<tr><td>Operador<\/td><td>Símbolo que faz uma operação (<code>+<\/code>, <code>==<\/code>, <code>&amp;&amp;<\/code>…).<\/td><\/tr>
+<tr><td>Condição<\/td><td>Expressão cujo resultado é verdadeiro ou falso.<\/td><\/tr>
+<tr><td>Ciclo / iteração<\/td><td>Repetir um bloco de código. Cada repetição é uma iteração.<\/td><\/tr>
+<tr><td>Função<\/td><td>Bloco de código com nome, que se pode chamar várias vezes.<\/td><\/tr>
+<tr><td>Parâmetro<\/td><td>Valor que a função recebe para trabalhar.<\/td><\/tr>
+<tr><td>return<\/td><td>Devolve um valor ao sítio onde a função foi chamada e termina a função.<\/td><\/tr>
+<tr><td>Scope<\/td><td>A zona do código onde uma variável é visível (global ou local).<\/td><\/tr>
+<tr><td>DOM<\/td><td>A página HTML vista como uma árvore de objetos que o JavaScript pode ler e alterar.<\/td><\/tr>
+<tr><td>Elemento / atributo / nó<\/td><td>Uma tag (<code>&lt;p&gt;<\/code>), uma propriedade da tag (<code>title<\/code>) e cada peça da árvore do DOM.<\/td><\/tr>
+<tr><td>Evento<\/td><td>Algo que acontece: um click, uma tecla, a página que carrega, o tempo que passa.<\/td><\/tr>
+<tr><td>Callback<\/td><td>Função que é chamada <i>mais tarde<\/i>, quando um evento acontece.<\/td><\/tr>
+<tr><td>Timer<\/td><td>Agenda código para daqui a X milissegundos (uma vez ou repetidamente).<\/td><\/tr>
+<tr><td>Client-side / server-side<\/td><td>Corre no browser do utilizador / corre no servidor.<\/td><\/tr>
+<tr><td>Cookie / Web Storage<\/td><td>Formas de guardar dados no computador do utilizador.<\/td><\/tr>
+<tr><td>Pseudocódigo / fluxograma<\/td><td>Formas de escrever um algoritmo em texto simples / em diagrama de blocos.<\/td><\/tr><\/table><\/div>
+<h3>Sugestão de plano até ao teste<\/h3>
+<ul><li><b>Hoje<\/b>: lê a matéria das secções 1, 2 e 3 (são as aulas novas).<\/li><li><b>Amanhã<\/b>: secção 4 e 10 (eventos, this, receitas) + 1.ª simulação.<\/li><li><b>Dia seguinte<\/b>: revisão das secções 5 a 8.<\/li><li><b>Véspera<\/b>: secção 9, simulação completa e só os cartões "rever".<\/li><\/ul>
+<p class="mu">Segundo o slide de avaliação, o Teste Teórico 2 é a 10/12/2026. Confirma a data.<\/p>`,
+
+arm:`<h3>O problema que isto resolve<\/h3>
+<p>Quando fechas uma página, tudo o que o JavaScript tinha em variáveis <b>perde-se<\/b>. Se quiseres que a página se "lembre" de algo (o teu nome, o tema escuro, o carrinho de compras), tens de <b>guardar a informação<\/b> em algum lado. O <b>armazenamento client-side<\/b> guarda-a no computador do utilizador, sem passar sempre pelo servidor.<\/p>
+<div class="k"><b>Persistente vs não persistente:<\/b> dados <b>persistentes<\/b> sobrevivem a fechar o separador ou o browser. Dados <b>não persistentes<\/b> desaparecem quando a sessão acaba.<\/div>
+<p>Os slides apresentam quatro tipos: <b>cookies<\/b>, <b>Web Storage<\/b>, <b>IndexedDB<\/b> e <b>FileSystem<\/b>. Os dois primeiros são os que mais interessam para o teste. Usos típicos: guardar preferências do utilizador e automatizar tarefas.<\/p>
+<p><b>Cuidados gerais<\/b> (slide 282): privacidade (os dados ficam no cliente), dados que viajam nos pedidos HTTP (cookies) e limite de espaço.<\/p>
+
+<h3>1. Cookies<\/h3>
+<p>Um cookie é um <b>pequeno ficheiro de texto<\/b> guardado no computador. Quem o define e lê são os <b>servidores<\/b> dos sites visitados (vai no cabeçalho HTTP), mas o JavaScript também pode criá-lo com <code>document.cookie<\/code>.<\/p>
+<ul><li><b>Para quê<\/b>: preferências, registar visitas, <i>tracking<\/i> de atividades, autenticação.<\/li>
+<li><b>Tamanho<\/b>: ~50 cookies por domínio (depende do browser e SO), 4 KB por cookie.<\/li>
+<li><b>Cuidados<\/b>: não guardar dados confidenciais; computadores partilhados; <b>são enviados ao servidor em cada pedido HTTP<\/b> (muitos cookies = pedidos mais lentos); é preciso <b>pedir permissão<\/b> (RGPD) e o utilizador pode bloqueá-los.<\/li><\/ul>
+<h4>Como se cria<\/h4>
+<pre>document.cookie = "nome=valor; expires=data; path=...; domain=...; secure";<\/pre>
+<ul><li><code>nome=valor<\/code>: o par que guardas. O valor <b>não pode ter espaços, vírgulas nem pontos e vírgulas<\/b>.<\/li>
+<li><code>expires<\/code>: quando o cookie deixa de existir. <b>Tem de estar em formato UTC/GMT<\/b> (ex.: <code>Wed, 18 Nov 2026 12:30:00 GMT<\/code>). Sem data, o cookie dura só a sessão <span class="bd x">extra<\/span>.<\/li>
+<li><code>path<\/code> e <code>domain<\/code>: em que parte do site/domínio o cookie é válido <span class="bd x">extra: os slides só os listam<\/span>.<\/li>
+<li><code>secure<\/code>: só é criado e enviado em <b>HTTPS<\/b> (ou em localhost). Se testares num ficheiro local (<code>file://<\/code>) ou em <code>http://<\/code>, o browser ignora.<\/li><\/ul>
+<p>Para criar dois cookies, fazem-se <b>duas atribuições<\/b> a <code>document.cookie<\/code>:<\/p>
+<pre>document.cookie = "username=John Doe; expires=Thu, 18 Dec 2030 12:00:00 UTC";
+document.cookie = "pass=123; expires=Thu, 18 Dec 2030 12:00:00 UTC";<\/pre>
+<p>Para uma validade relativa (6 meses a partir de hoje) usa-se um objeto <code>Date<\/code>:<\/p>
+<pre>var nome = "myCookie";
+var valor = "a minha 1a cookie";
+var validade = new Date();
+validade.setMonth(validade.getMonth() + 6);   // hoje + 6 meses
+document.cookie = nome + "=" + valor + ";expires=" + validade.toGMTString() + ";";<\/pre>
+<h4>Eliminar e ler<\/h4>
+<p><b>Eliminar<\/b>: define-se o cookie outra vez com valor vazio e uma data no <b>passado<\/b>: <code>document.cookie = nome + "=;expires=-1;"<\/code> ou <code>nome=; expires=Thu, 01-Jan-1970 00:00:01 GMT;<\/code>.<\/p>
+<p><b>Ler<\/b>: é "complexo" (nos slides). Por isso recomenda-se usar uma <i>framework<\/i> para manipular cookies.<\/p>
+
+<h3>2. Web Storage<\/h3>
+<p>Guarda informação <b>localmente<\/b> em <b>pares chave/valor<\/b>, como um dicionário: dás um nome (a chave) e um valor. Tem mais espaço que os cookies (<b>5 MB por domínio<\/b>), melhor performance e segurança, e <b>os dados não são enviados ao servidor<\/b> em cada pedido.<\/p>
+<div class="t"><table><tr><th>localStorage<\/th><th>sessionStorage<\/th><\/tr><tr><td><b>Persistente<\/b>: fica depois de fechares tudo.<\/td><td><b>Não persistente<\/b>: associado à janela/separador, desaparece quando fecha.<\/td><\/tr><\/table><\/div>
+<h4>Guardar, ler, remover<\/h4>
+<pre>// guardar (3 formas equivalentes)
+localStorage.userName = "Zé";
+localStorage["userName"] = "Zé";
+localStorage.setItem("userName", "Zé");
+
+// ler (3 formas equivalentes)
+var nome = localStorage.userName;
+var nome = localStorage["userName"];
+var nome = localStorage.getItem("userName");
+
+// remover
+localStorage.removeItem("userName");   // uma chave
+localStorage.clear();                  // todas<\/pre>
+<p>Tudo se aplica igual a <code>sessionStorage<\/code>. <span class="bd x">extra<\/span> O Web Storage guarda <b>texto<\/b>: se guardares o número 5 e o leres, vem <code>"5"<\/code>, por isso converte com <code>parseInt<\/code> se precisares de número.<\/p>
+
+<h3>3. IndexedDB<\/h3>
+<p>Não é uma base de dados "de tabelas". Em vez de linhas e colunas (<code>INSERT INTO ...<\/code>), crias um <b>Object Store<\/b> para um tipo de dados e guardas lá <b>objetos JavaScript<\/b>. Cada store pode ter <b>índices<\/b> que tornam as pesquisas mais eficientes. Como a lógica é diferente, muda a forma de desenhar a aplicação.<\/p>
+
+<h3>4. FileReader<\/h3>
+<p>Lê <b>ficheiros<\/b> no computador do utilizador (ex.: uma imagem que ele escolhe), de forma <b>assíncrona<\/b>, sem enviar para o servidor.<\/p>
+<div class="t"><table><tr><th>Método<\/th><th>Devolve<\/th><\/tr>
+<tr><td><code>readAsDataURL()<\/code><\/td><td>O ficheiro transformado num URL, utilizável na página (por ex. como <code>src<\/code> de uma imagem).<\/td><\/tr>
+<tr><td><code>readAsText()<\/code><\/td><td>Uma string (UTF-8 por omissão).<\/td><\/tr>
+<tr><td><code>readAsBinaryString()<\/code><\/td><td>String binária, sem interpretar o conteúdo.<\/td><\/tr>
+<tr><td><code>readAsArrayBuffer()<\/code><\/td><td>Um ArrayBuffer.<\/td><\/tr><\/table><\/div>
+<p class="mu">No slide o primeiro método aparece como "readDataAsURL"; o nome correto é <code>readAsDataURL<\/code>.<\/p>
+<div class="k w"><b>Para o teste:<\/b> sabe distinguir cookies de Web Storage (tamanho, envio ao servidor, persistência), explicar local vs session e dizer o que é um IndexedDB em duas frases.<\/div>`,
+
+tim:`<h3>A ideia: "executa isto daqui a X tempo"<\/h3>
+<p>Normalmente o código corre linha a linha, logo. Os <b>timers<\/b> permitem <b>agendar<\/b> código para mais tarde (ou para repetir de X em X tempo). Funcionam como os temporizadores de cozinha: tu dás o tempo, o resto do programa segue, e quando o tempo acaba, o código agendado é executado. Podes ter <b>vários timers ao mesmo tempo<\/b>, com tempos diferentes.<\/p>
+<div class="k">O tempo é sempre em <b>milissegundos<\/b>: 1000 ms = 1 segundo; 3000 ms = 3 segundos.<\/div>
+
+<h3>setTimeout: executa uma vez<\/h3>
+<p>"Daqui a X ms, executa isto <b>uma única vez<\/b>." Corre em <b>background<\/b>: o programa não fica à espera.<\/p>
+<pre>setTimeout(function(){ console.log("Times Up!") }, 3000);<\/pre>
+<p><b>Entradas<\/b>: o script a executar e o tempo (ms). <b>Saída<\/b>: um número inteiro, o <b>ID único<\/b> do timer.<\/p>
+
+<h3>setInterval: repete de X em X ms<\/h3>
+<p>"De X em X ms, executa isto, <b>até alguém o parar<\/b>."<\/p>
+<pre>var contador = 0;
+timerID = setInterval(function(){
+  contador++;
+  console.log("tick-tack" + contador);
+}, 3000);
+console.log("Timer Set");   // aparece PRIMEIRO<\/pre>
+<p>Repara que "Timer Set" aparece antes do primeiro "tick-tack": o <code>setInterval<\/code> só agenda e o programa continua.<\/p>
+<div class="k"><b>Diferença para um ciclo:<\/b> o ciclo faz todas as repetições seguidas, sem pausas, e nada mais corre entretanto. O <code>setInterval<\/code> espaça as repetições no tempo e o resto da página continua a funcionar.<\/div>
+
+<h3>Três formas de indicar o código<\/h3>
+<pre>setTimeout(function(){ ... }, 3000);     // 1. função anónima
+setTimeout("timer();", 3000);            // 2. nome da função em string
+setTimeout("console.log('Times Up!')", 3000);   // 3. código em string (desaconselhado)<\/pre>
+<p>Funciona igual para <code>setInterval<\/code>. A forma 3 é <b>desaconselhada<\/b>.<\/p>
+
+<h3>Parar um timer<\/h3>
+<p>Guarda-se o ID devolvido e usa-se <code>clearTimeout(id)<\/code> ou <code>clearInterval(id)<\/code>.<\/p>
+<pre>var timer_id = setTimeout("...", 5000);
+clearTimeout(timer_id);          // cancela antes de executar
+
+var timer_id = setInterval("...", 1000);
+clearInterval(timer_id);         // pára de repetir<\/pre>
+<p>Se o ID for inválido ou já não existir, <b>não há erro<\/b>: o JavaScript ignora. Parar um setTimeout serve para <b>cancelar a ação antes de ela acontecer<\/b>.<\/p>
+
+<h3>O exemplo dos cliques (slide 300)<\/h3>
+<pre>var timerID;  var contador = 0;
+window.onclick = function(){
+  timerID = setInterval(function(){
+    contador++;
+    if(contador == 3){ console.log("Timer ended"); clearInterval(timerID); }
+  }, 3000);
+  console.log("Timer Set");
+}<\/pre>
+<ul><li><b>1 click<\/b>: a mensagem "Timer ended" aparece <b>9 s depois<\/b> (3 voltas de 3 s).<\/li>
+<li><b>2 ou mais clicks<\/b>: cada click cria <b>um novo timer<\/b>. A variável <code>timerID<\/code> passa a guardar só o último, e <code>clearInterval(timerID)<\/code> só para esse. Os outros timers continuam, com <code>contador<\/code> já acima de 3, por isso <b>nunca voltam a entrar no if<\/b> e não param.<\/li><\/ul>
+<p class="mu">Moral: antes de criar um novo setInterval, convém parar o anterior (ou impedir cliques repetidos). <span class="bd x">extra<\/span><\/p>
+
+<h3>Escaping de texto<\/h3>
+<p>O texto é delimitado por aspas <code>"..."<\/code> ou plicas <code>'...'<\/code>. E se quiseres aspas <b>dentro<\/b> do texto? Duas soluções:<\/p>
+<pre>var frase = 'Eu "adoro" programar!!!';        // 1. delimitar com o outro tipo
+var frase = "Eu \\"adoro\\" programar!!!";      // 2. escaping: barra invertida antes da aspa<\/pre>`,
+
+cic:`<h3>Porquê ciclos?<\/h3>
+<p>Quando precisas de fazer a mesma coisa várias vezes (escrever 10 números, criar 15 imagens), em vez de copiar código usas uma <b>estrutura de repetição<\/b>. O algoritmo fica mais pequeno e mais fácil de controlar.<\/p>
+<p>O que decide o tipo de ciclo é se sabes <b>quantas vezes<\/b> vais repetir:<\/p>
+<div class="t"><table><tr><th>Sei quantas vezes?<\/th><th>Tipo<\/th><th>Em JavaScript<\/th><th>Em pseudocódigo<\/th><\/tr>
+<tr><td>Sim<\/td><td>Repetição <b>com contador<\/b><\/td><td><code>for<\/code><\/td><td>REPETE n DE … ATÉ … PASSO …<\/td><\/tr>
+<tr><td>Não (depende de uma condição)<\/td><td>Repetição <b>condicional<\/b><\/td><td><code>while<\/code>, <code>do…while<\/code><\/td><td>REPETE ENQUANTO / FAZ … ENQUANTO<\/td><\/tr><\/table><\/div>
+<div class="k">Durante um ciclo só se executam as instruções do ciclo, <b>exceto processos em background<\/b> (como timers e eventos).<\/div>
+
+<h3>for: ciclo com contador<\/h3>
+<pre>for (n = 1; n &lt;= 10; n++) {
+  console.log(n);
+}<\/pre>
+<p>Dentro dos parênteses há três partes, separadas por <code>;<\/code>:<\/p>
+<ol><li><b>Inicialização<\/b>: <code>n = 1<\/code>. Corre só uma vez, no início.<\/li>
+<li><b>Condição de teste<\/b>: <code>n &lt;= 10<\/code>. Se for verdadeira, executa o bloco; se for falsa, o ciclo acaba.<\/li>
+<li><b>Atualização<\/b>: <code>n++<\/code>. Corre no fim de cada volta.<\/li><\/ol>
+<p>A ordem de execução é: inicializa → testa → bloco → atualiza → testa → bloco → atualiza → … até o teste dar falso.<\/p>
+<div class="t"><table><tr><th>Pseudocódigo<\/th><th>JavaScript<\/th><\/tr><tr><td><code>REPETE n DE 1 ATÉ 10 PASSO 1<\/code><\/td><td><code>for (n = 1; n &lt;= 10; n++)<\/code><\/td><\/tr>
+<tr><td><code>PASSO 2<\/code><\/td><td><code>n = n + 2<\/code><\/td><\/tr><tr><td><code>PASSO -1<\/code> (de 10 até 1)<\/td><td><code>for (n = 10; n &gt; 0; n--)<\/code><\/td><\/tr><\/table><\/div>
+<div class="k w"><b>Não alteres a variável de controlo dentro do ciclo.<\/b> Pode dar um ciclo infinito ou mudar o número de repetições. Ex.: <code>for (n=1; n&lt;5; n++) { console.log(n); n--; }<\/code> escreve 1 para sempre.<\/div>
+<h4>Seguir um for à mão<\/h4>
+<p>Para <code>for (n = 1; n &lt; 5; n++) { console.log(n); n++; }<\/code>:<\/p>
+<div class="t"><table><tr><th>Volta<\/th><th>n no teste<\/th><th>Teste (n &lt; 5)<\/th><th>Escreve<\/th><th>n depois do n++ do bloco<\/th><th>n depois do n++ do for<\/th><\/tr>
+<tr><td>1<\/td><td>1<\/td><td>V<\/td><td>1<\/td><td>2<\/td><td>3<\/td><\/tr><tr><td>2<\/td><td>3<\/td><td>V<\/td><td>3<\/td><td>4<\/td><td>5<\/td><\/tr><tr><td>3<\/td><td>5<\/td><td>F<\/td><td>–<\/td><td>–<\/td><td>acaba<\/td><\/tr><\/table><\/div>
+
+<h3>while: testa primeiro<\/h3>
+<pre>n = 1;
+while (n &lt; 10) {
+  console.log(n);
+  n++;
+}<\/pre>
+<p>"<b>Enquanto<\/b> a condição for verdadeira, repete." A <b>primeira coisa<\/b> que acontece é testar a condição, por isso o bloco pode correr <b>0 vezes<\/b>. A condição pode ser qualquer expressão com resultado booleano.<\/p>
+<div class="k w">Dentro do ciclo tem de haver algo que <b>mude a condição<\/b> (aqui, <code>n++<\/code>). Se não, o ciclo é <b>infinito<\/b>, o que viola a "finitude" do algoritmo.<\/div>
+
+<h3>do…while: executa primeiro<\/h3>
+<pre>n = 1;
+do {
+  console.log(n);
+  n++;
+} while (n &lt; 10);<\/pre>
+<p>Executa o bloco <b>e só depois<\/b> testa a condição. Logo, corre <b>sempre pelo menos 1 vez<\/b>. É útil para "pede um valor e repete enquanto for inválido".<\/p>
+<div class="t"><table><tr><th><\/th><th>while<\/th><th>do…while<\/th><\/tr><tr><td>Testa a condição<\/td><td>Antes<\/td><td>Depois<\/td><\/tr><tr><td>Mínimo de execuções<\/td><td>0<\/td><td>1<\/td><\/tr><\/table><\/div>
+
+<h3>break e continue<\/h3>
+<p><b>break<\/b>: termina o ciclo e salta para o código a seguir. Também se usa no <code>switch<\/code> para fechar cada <code>case<\/code>.<\/p>
+<pre>for (conta = 0; conta &lt;= 100; conta++) {
+  n_lido = window.prompt("insira um nº positivo");
+  if (n_lido &lt;= -1)
+    break;                  // sai do ciclo
+  alert("o nº inserido é válido");
+}
+alert("foram inseridos " + conta + " números");<\/pre>
+<p><b>continue<\/b>: <b>ignora o resto desta volta<\/b> e passa logo à seguinte (volta ao teste da condição). O ciclo continua.<\/p>
+<pre>for (conta = 0; conta &lt;= 100; conta++) {
+  n_lido = window.prompt("insira um nº");
+  if (n_lido == 13)
+    continue;               // salta o alert, mas o ciclo continua
+  alert("o nº inserido foi " + n_lido);
+}<\/pre>
+<div class="t"><table><tr><th>break<\/th><th>continue<\/th><\/tr><tr><td>Acaba o ciclo todo.<\/td><td>Acaba só esta iteração.<\/td><\/tr><\/table><\/div>
+
+<h3>Ciclos aninhados<\/h3>
+<p>Um ciclo dentro de outro. O ciclo de dentro corre <b>por completo<\/b> em cada volta do ciclo de fora. Ex.: com o de fora a fazer 3 voltas e o de dentro 5, o código interno corre 3 × 5 = 15 vezes.<\/p>
+
+<h3>Quando usar cada um<\/h3>
+<ul><li>Escrever 10 em 10 até 1000, criar 15 imagens, preencher 10 caixas: <b>for<\/b> (sabes o nº de voltas).<\/li>
+<li>Pedir uma palavra até escrever "zé", repetir até o utilizador acertar: <b>while<\/b> ou <b>do…while<\/b>.<\/li>
+<li>Pede-se sempre pelo menos uma vez (ex.: pedir um valor): <b>do…while<\/b>.<\/li><\/ul>`,
+
+thi:`<h3>Eventos: a página reage ao que acontece<\/h3>
+<p>Um <b>evento<\/b> é algo que acontece: o utilizador clica, carrega numa tecla, o rato passa por cima, a página acaba de carregar, ou passa tempo (timers). O JavaScript permite dizer "<b>quando<\/b> isto acontecer, <b>executa esta função<\/b>". Essa função chama-se <b>callback<\/b>.<\/p>
+<div class="t"><table><tr><th>Origem<\/th><th>Exemplos<\/th><\/tr><tr><td>Ações do utilizador<\/td><td>rato (<code>onclick<\/code>), teclado (<code>onkeydown<\/code>), formulários, browser (<code>onload<\/code>)<\/td><\/tr><tr><td>Automáticos/temporais<\/td><td>timers (<code>setTimeout<\/code>, <code>setInterval<\/code>)<\/td><\/tr><\/table><\/div>
+
+<h3>Como se declara um evento<\/h3>
+<pre>&lt;!-- 1. inline: A EVITAR --&gt;
+&lt;button id="my_btn" onclick="código a executar"&gt;Click me&lt;/button&gt;
+
+// 2. embedded ou ficheiro externo: preferido
+document.getElementById("my_btn").onclick = function(){
+  // código a executar
+};<\/pre>
+<p>A forma 2 separa o HTML do JavaScript, o que facilita a manutenção. Repara que se atribui uma <b>função<\/b> (sem a chamar) à propriedade do elemento.<\/p>
+<p><b>Atenção à ordem<\/b>: o <code>getElementById<\/code> só encontra o elemento se ele já existir. Se o script está no <code>head<\/code>, mete tudo dentro de <code>window.onload<\/code>:<\/p>
+<pre>window.onload = function(){
+  document.getElementById("my_btn").onclick = function(){ /* ... */ };
+}<\/pre>
+<p><code>window.onload<\/code> é um callback que o browser chama <b>quando a página acaba de carregar<\/b>.<\/p>
+
+<h3>Eventos do teclado<\/h3>
+<div class="t"><table><tr><th>Evento<\/th><th>Quando<\/th><th>Repete?<\/th><\/tr>
+<tr><td><code>onkeydown<\/code><\/td><td>Tecla premida<\/td><td>Sim, continuamente enquanto estiver premida<\/td><\/tr>
+<tr><td><code>onkeyup<\/code><\/td><td>Tecla libertada<\/td><td>Não, só uma vez<\/td><\/tr>
+<tr><td><code>onkeypress<\/code><\/td><td>Tecla "ASCII" premida<\/td><td>Descontinuado. Não apanha setas, ctrl, alt… e varia entre browsers.<\/td><\/tr><\/table><\/div>
+<p>Podes associá-los a <code>window<\/code> (qualquer tecla na página) ou a um elemento (ex.: uma caixa de texto). <b>Problema<\/b>: sozinhos, só dizem que "houve uma tecla". Para saber <b>qual<\/b>, usa-se o objeto <code>event<\/code>, que o browser passa à função:<\/p>
+<pre>window.onkeydown = function(event){
+  console.log("a tecla pressionada foi " + event.key);
+}<\/pre>
+<p><code>event.key<\/code> é a forma a usar. <code>keyCode<\/code>, <code>charCode<\/code> e <code>fromCharCode<\/code> estão descontinuados.<\/p>
+
+<h3>Rato a passar por cima<\/h3>
+<p><span class="bd x">extra<\/span> O evento é <code>onmouseover<\/code> (entra) e <code>onmouseout<\/code> (sai). Usa-se como o <code>onclick<\/code>:<\/p>
+<pre>img.onmouseover = function(){ /* ex.: tocar um som */ };<\/pre>
+<p class="mu">No exercício da galeria sonora (T14), o som toca quando o rato passa por cima da imagem. Os slides não dão o nome do evento, por isso confirma nas aulas práticas.<\/p>
+
+<h3>this<\/h3>
+<p>O <code>this<\/code> é uma palavra especial que representa o <b>contexto de execução<\/b>, ou seja, "o objeto com que este código está a trabalhar". Permite aceder a objetos "dinamicamente".<\/p>
+<ul><li>No browser, <b>fora de eventos<\/b>, <code>this<\/code> é o objeto global <code>window<\/code>.<\/li>
+<li><b>Dentro de um evento<\/b>, <code>this<\/code> é o <b>elemento HTML em que o evento ocorreu<\/b>.<\/li><\/ul>
+<h4>Para que serve? O cenário dos 20 divs<\/h4>
+<p>Tens <code>my_obj1<\/code> a <code>my_obj20<\/code> e queres que cada um fique verde <b>quando clicado<\/b>. Em vez de escrever 20 funções, escreves uma só e usas <code>this<\/code>:<\/p>
+<pre>for (i = 1; i &lt;= 20; i++) {
+  document.getElementById("my_obj" + i).onclick = function(){
+    this.style.backgroundColor = "green";   // this = o div clicado
+  };
+}<\/pre>
+<p>Como <code>this<\/code> já é o elemento clicado, não precisas de saber o seu id.<\/p>
+<div class="k"><b>Em resumo:<\/b> evento = quando; callback = a função que corre nesse momento; <code>event<\/code> = informação sobre o que aconteceu (ex.: a tecla); <code>this<\/code> = o elemento onde aconteceu.<\/div>`,
+
+dom:`<h3>O que é o JavaScript<\/h3>
+<ul><li>Linguagem de programação para a <b>Web<\/b>. Começou no Netscape Navigator 2 (chamava-se LiveScript, 1995).<\/li>
+<li>É <b>interpretada<\/b> (não compilada): o browser lê e executa o código. Todos os browsers atuais têm interpretador de JS.<\/li>
+<li><b>Não é Java<\/b>. O nome oficial é <b>ECMAScript<\/b>.<\/li>
+<li><b>Segura<\/b>: não pode escrever ficheiros no computador (exceto cookies/local storage). <b>Insegura<\/b>: o código-fonte é visível para quem visita a página.<\/li><\/ul>
+<p>Para escrever código basta um editor de texto e um browser, mas a Web precisa de um <b>servidor web<\/b> (http) que serve os ficheiros. Os programadores enviam os ficheiros para o servidor com FTP/SFTP, Git, etc.<\/p>
+
+<h3>Client-side vs server-side<\/h3>
+<div class="t"><table><tr><th><\/th><th>Client-side (no browser)<\/th><th>Server-side (no servidor)<\/th><\/tr>
+<tr><td>Vantagens<\/td><td>Resposta rápida às interações; liberta o servidor; a informação aparece assim que processada<\/td><td>Código protegido (só HTML/CSS/JS chega ao cliente); acede a BD, ficheiros, API; não depende do browser<\/td><\/tr>
+<tr><td>Desvantagens<\/td><td>Depende do browser; interpretações diferentes; código exposto<\/td><td>Mais carga no servidor; precisa de ligação ao servidor<\/td><\/tr><\/table><\/div>
+
+<h3>O que acontece quando abres uma página<\/h3>
+<ol><li>O browser faz um <b>pedido HTTP<\/b> ao servidor.<\/li><li>O servidor devolve o ficheiro <b>HTML<\/b>.<\/li><li>O browser interpreta o HTML e constrói o <b>DOM<\/b>.<\/li><li>A página é <b>renderizada<\/b>.<\/li><li>O browser pede o resto (CSS, JS, imagens).<\/li><li>A qualquer momento, o JavaScript pode alterar o HTML manipulando o DOM.<\/li><\/ol>
+
+<h3>Onde se escreve o JavaScript<\/h3>
+<ul><li><b>Inline<\/b>: dentro de atributos HTML (<code>onclick="..."<\/code>).<\/li><li><b>Embedded<\/b>: dentro de <code>&lt;script&gt;...&lt;/script&gt;<\/code> na página.<\/li><li><b>Ficheiro externo<\/b>: <code>&lt;script src="MeuJavaScript.js"&gt;&lt;/script&gt;<\/code>. O melhor: dá <b>reutilização<\/b>, <b>manutenção<\/b> mais fácil e <b>cache<\/b>.<\/li><\/ul>
+<p>Sintaxe: instruções terminam em <code>;<\/code> (obrigatório se estiverem na mesma linha, opcional em linhas separadas). Comentários: <code>// uma linha<\/code> e <code>/* várias linhas */<\/code>.<\/p>
+
+<h3>O DOM<\/h3>
+<p>O <b>Document Object Model<\/b> é a forma de ver a página HTML como uma <b>árvore<\/b> de objetos. O JavaScript usa esta árvore para ler e mudar a página. Tem três tipos de nós:<\/p>
+<pre>&lt;p title="a gentle reminder"&gt;Don't forget to buy this stuff.&lt;/p&gt;
+ elemento: p      atributo: title      texto: "Don't forget..."<\/pre>
+<h4>Aceder a um elemento<\/h4>
+<pre>document.getElementById("txt_intro")<\/pre>
+<ul><li>Procura o elemento com esse <b>id<\/b>. O id é <b>case-sensitive<\/b>.<\/li><li>Devolve <code>null<\/code> se não encontrar.<\/li><li>O id deve ser único. <span class="bd x">extra<\/span> Se houver dois iguais, devolve o primeiro.<\/li><\/ul>
+<h4>Alterar atributos, conteúdo e estilo<\/h4>
+<pre>var el = document.getElementById("intro");
+el.title = "ocorreu um erro";             // atributo
+el.innerHTML = "&lt;span&gt;erro!!!&lt;/span&gt;";   // conteúdo (HTML)
+el.style.color = "red";                   // estilo (CSS)
+el.style.fontSize = "10pt";               // precisa de unidade!<\/pre>
+<ul><li>As propriedades CSS escrevem-se em <b>camelCase<\/b>: <code>background-color<\/code> → <code>style.backgroundColor<\/code>.<\/li><li>Valores com medidas precisam de <b>unidade<\/b>: <code>"10"<\/code> não funciona, <code>"10pt"<\/code> funciona.<\/li><li>Guardar o elemento numa variável evita repetir o <code>getElementById<\/code>.<\/li><\/ul>
+<div class="t"><table><tr><th>innerHTML<\/th><th>value<\/th><\/tr><tr><td>O <b>conteúdo HTML<\/b> de um elemento (p, div, span…). Lê e escreve.<\/td><td>O <b>valor de um campo<\/b> de formulário (<code>input<\/code>). Sempre <b>texto<\/b>.<\/td><\/tr><\/table><\/div>
+<p><b>Escrever<\/b> <code>el.innerHTML = "..."<\/code> substitui o conteúdo. <b>Ler<\/b> <code>x = el.innerHTML<\/code> guarda o conteúdo atual numa variável.<\/p>
+
+<h3>A ordem importa<\/h3>
+<p>O browser lê o HTML <b>de cima para baixo<\/b> e vai executando os scripts à medida que os encontra.<\/p>
+<pre>&lt;head&gt;&lt;script&gt;
+  document.getElementById("results_P").innerHTML = "Hello World!";   // ERRO: o p ainda não existe
+&lt;/script&gt;&lt;/head&gt;
+&lt;body&gt;&lt;p id="results_P"&gt;&lt;/p&gt;&lt;/body&gt;<\/pre>
+<p>O <code>getElementById<\/code> devolve <code>null<\/code> e dá erro. Duas soluções: pôr o script <b>depois<\/b> do elemento (fim do body) ou usar <code>window.onload<\/code>.<\/p>
+<p>Com <code>alert<\/code>, o browser <b>pára<\/b> a processar a página até fechares a janela. Por isso se vê o parágrafo 1, depois o 1.º alert, só depois o parágrafo 2, e assim por diante. Com <code>console.log<\/code> não há pausa.<\/p>
+
+<h3>Janelas de entrada e saída<\/h3>
+<div class="t"><table><tr><th>Função<\/th><th>O que faz<\/th><th>Devolve<\/th><\/tr>
+<tr><td><code>alert(x)<\/code><\/td><td>Mostra uma janela com x<\/td><td>–<\/td><\/tr>
+<tr><td><code>prompt("texto", valor)<\/code><\/td><td>Pede um valor, com valor por omissão<\/td><td>O texto escrito (OK) ou <code>null<\/code> (Cancel)<\/td><\/tr>
+<tr><td><code>confirm("texto")<\/code><\/td><td>Pergunta OK/Cancel<\/td><td><code>true<\/code> (OK) ou <code>false<\/code> (Cancel)<\/td><\/tr>
+<tr><td><code>console.log(x)<\/code><\/td><td>Escreve na consola do browser<\/td><td>–<\/td><\/tr><\/table><\/div>
+<p>O <code>alert<\/code> e o <code>console.log<\/code> são úteis para <b>debug<\/b>: ver o valor de variáveis.<\/p>
+
+<h3>Áudio e vídeo (HTML5)<\/h3>
+<pre>&lt;video width="320" height="240" autoplay&gt;
+  &lt;source src="movie.mp4" type="video/mp4"&gt;
+  &lt;source src="movie.ogg" type="video/ogg"&gt;
+  O seu browser não suporta a tag video.
+&lt;/video&gt;<\/pre>
+<p>Podes indicar <b>vários formatos<\/b> com <code>&lt;source&gt;<\/code> porque nem todos funcionam em todos os browsers. Também se controlam via JavaScript. Para áudio, sem tag HTML:<\/p>
+<pre>var som_fundo = new Audio();
+som_fundo.src = "file_name.mp3";
+som_fundo.play();
+document.getElementById("btn_stop").onclick = function(){ som_fundo.pause(); }<\/pre>
+<p>As propriedades e métodos do <code>Audio<\/code> são os mesmos do elemento <code>&lt;audio&gt;<\/code>.<\/p>`,
+
+tip:`<h3>Variáveis<\/h3>
+<p>Uma <b>variável<\/b> é um espaço na memória, com <b>nome<\/b>, onde guardas um valor. O valor pode mudar durante o programa. O JavaScript é <b>weakly typed<\/b> (tipagem fraca):<\/p>
+<ul><li>não é obrigatório declarar variáveis;<\/li><li>não indicas o tipo de dados;<\/li><li>o tipo pode <b>converter-se automaticamente<\/b> durante a execução.<\/li><\/ul>
+<pre>var my_var1;                 // declarada, sem valor
+var my_var2 = 5;             // declarada com valor
+my_var3 = "Olá Zé";          // sem var (fica global)
+var my_var4 = 10, my_var5;   // várias numa linha
+my_var2 = "hello world!!!";  // mudou de número para texto<\/pre>
+<p>É simples, mas mais <b>suscetível a erros<\/b>.<\/p>
+<h4>Declarar vs atribuir<\/h4>
+<pre>var minha_variavel;          // declaração (cria)
+minha_variavel = 30;         // atribuição (dá valor)
+var outra = "Olá";           // as duas coisas<\/pre>
+<h4>O que vale uma variável sem valor?<\/h4>
+<pre>var c;
+alert(c);   // "undefined": existe mas não tem valor
+alert(b);   // ReferenceError: b is not defined (nunca foi declarada)<\/pre>
+<h4>Regras para nomes<\/h4>
+<ul><li>Podem ter letras, números, <code>_<\/code> e <code>$<\/code>; começam por <b>letra, _ ou $<\/b>.<\/li><li><b>Sem<\/b> espaços, acentos nem outros especiais (<code>&amp; % ? -<\/code>).<\/li><li>Não podem ser <b>palavras reservadas<\/b> (as que fazem parte da linguagem).<\/li><li><b>Case sensitive<\/b>: <code>mVariavel<\/code> ≠ <code>mvariavel<\/code>.<\/li><li>Boas práticas: lowercase ou camelCase, nomes com significado, ser consistente.<\/li><\/ul>
+<h3>Tipos de dados<\/h3>
+<div class="t"><table><tr><th>Primitivos<\/th><th>Complexos<\/th><\/tr><tr><td>boolean, number, string, null, undefined<\/td><td>array, function, object<\/td><\/tr><\/table><\/div>
+<p><code>typeof(valor)<\/code> devolve o tipo como texto:<\/p>
+<pre>typeof("abc")        // "string"
+var a = 123; typeof(a)   // "number"
+var b = "123"; typeof(b) // "string"
+var c; typeof(c)     // "undefined"<\/pre>
+<p class="mu">Nos slides aparecem "null" e "array" como resultados possíveis, mas na prática <code>typeof null<\/code> e <code>typeof []<\/code> dão <code>"object"<\/code>.<\/p>
+
+<h3>Conversão implícita (automática)<\/h3>
+<p>O operador <code>+<\/code> tem dois papéis: <b>soma<\/b> números e <b>concatena<\/b> (junta) texto. Se um dos lados for texto, concatena e o número vira texto.<\/p>
+<pre>12 + 34             // 46
+"A minha idade: " + 21   // "A minha idade: 21"
+"12" + "34"         // "1234"
+1 + 4 + "cafés"     // "5cafés"   (1+4=5 primeiro, depois junta)
+"cafés" + 1 + 4     // "cafés14"  (já é texto desde o início)
+"2" * "4"           // 8          (* só faz sentido com números)
+"resultado" + 1 + 2 * 4   // "resultado18"  (2*4 primeiro)<\/pre>
+<div class="k w"><b>Armadilha clássica:<\/b> o valor de um <code>input<\/code> ou de um <code>prompt<\/code> é <b>sempre texto<\/b>. Se o campo tem "100", então <code>campo.value + 20<\/code> dá <code>"10020"<\/code> e não 120. Tens de converter antes.<\/div>
+
+<h3>Conversão explícita (tu mandas)<\/h3>
+<div class="t"><table><tr><th>Função<\/th><th>O que faz<\/th><\/tr>
+<tr><td><code>parseInt(valor)<\/code><\/td><td>Converte em <b>número inteiro<\/b><\/td><\/tr>
+<tr><td><code>parseFloat(valor)<\/code><\/td><td>Converte em <b>número decimal<\/b><\/td><\/tr>
+<tr><td><code>String(valor)<\/code><\/td><td>Converte em <b>texto<\/b><\/td><\/tr>
+<tr><td><code>isNaN(valor)<\/code><\/td><td>Diz se o valor <b>não é<\/b> número (<code>true<\/code>/<code>false<\/code>)<\/td><\/tr><\/table><\/div>
+<h4>Regras do parseInt<\/h4>
+<ul><li>Os espaços à esquerda são ignorados.<\/li><li>Lê os dígitos <b>até ao primeiro carácter que não seja número<\/b> e ignora o resto.<\/li><li>Se o <b>primeiro<\/b> carácter não for número, devolve <code>NaN<\/code>.<\/li><li>Não arredonda: só corta os decimais.<\/li><\/ul>
+<pre>parseInt("10")             // 10
+parseInt("10.33")          // 10
+parseInt("10,78")          // 10   (a vírgula não é número)
+parseInt("34 56 78")       // 34
+parseInt(" 60 ")           // 60
+parseInt("10 de Janeiro")  // 10
+parseInt("Janeiro 10")     // NaN<\/pre>
+<h4>parseFloat<\/h4>
+<p>Igual ao parseInt, mas <b>mantém os decimais<\/b>. O separador decimal é o <b>ponto<\/b>.<\/p>
+<pre>parseFloat("10.33")   // 10.33
+parseFloat("10,78")   // 10  (a vírgula não conta)
+parseFloat("abc")     // NaN<\/pre>
+<h4>isNaN<\/h4>
+<p>"Is Not a Number". Devolve <code>true<\/code> se o valor <b>não<\/b> for numérico.<\/p>
+<pre>isNaN(123)           // false
+isNaN("123")         // false (a string "123" é um número válido)
+isNaN(-1.23)         // false
+isNaN(5-2)           // false
+isNaN(0)             // false
+isNaN("Hello")       // true
+isNaN("2005/12/12")  // true  (é texto)
+isNaN(2005/12/12)    // false (é uma divisão: 2005 ÷ 12 ÷ 12)<\/pre>
+<h4>Number() vs parseInt() <span class="bd x">extra<\/span><\/h4>
+<p>A função <code>Number()<\/code> não vem nos slides, mas serve para comparar. <code>Number("10px")<\/code> dá <code>NaN<\/code>, porque exige que <b>tudo<\/b> seja número; <code>parseInt("10px")<\/code> dá 10, porque lê até ao primeiro carácter inválido. <code>Number("")<\/code> dá 0 e <code>parseInt("")<\/code> dá NaN. <code>Number("10.5")<\/code> dá 10.5, <code>parseInt("10.5")<\/code> dá 10.<\/p>
+
+<h3>Números aleatórios<\/h3>
+<p><code>Math.random()<\/code> devolve um decimal <b>maior ou igual a 0 e menor que 1<\/b> (<code>[0, 1[<\/code>). Serve para probabilidades, posições aleatórias, ações que variam.<\/p>
+<ul><li><code>Math.random()*4<\/code> → valores em [0, 4[.<\/li><li>Inteiro entre <b>min<\/b> e <b>max<\/b> (inclusive): <code>Math.floor(Math.random()*(max - min + 1) + min)<\/code> (ou <code>parseInt(...)<\/code>). Ex.: entre 5 e 9 → <code>Math.floor(Math.random()*5 + 5)<\/code>.<\/li><li>Probabilidade de 25%: <code>Math.random() &lt; 0.25<\/code>.<\/li><li>Par ou ímpar: <code>n % 2 == 0<\/code> (resto da divisão por 2).<\/li><\/ul>`,
+
+ope:`<h3>Operadores<\/h3>
+<p>Um <b>operador<\/b> faz uma operação sobre valores. Há quatro famílias:<\/p>
+<div class="t"><table><tr><th>Família<\/th><th>Operadores em JS<\/th><th>Resultado<\/th><\/tr>
+<tr><td>Aritméticos<\/td><td><code>+ - * /<\/code> · <code>%<\/code> (resto da divisão) · <code>++<\/code> <code>--<\/code><\/td><td>Número<\/td><\/tr>
+<tr><td>Atribuição<\/td><td><code>=<\/code> · <code>+= -= *= /= %=<\/code><\/td><td>Guarda um valor (<code>x += y<\/code> é <code>x = x + y<\/code>)<\/td><\/tr>
+<tr><td>Relacionais<\/td><td><code>== === != &gt; &lt; &gt;= &lt;=<\/code><\/td><td>true / false<\/td><\/tr>
+<tr><td>Lógicos<\/td><td><code>&amp;&amp;<\/code> (E) · <code>||<\/code> (OU) · <code>!<\/code> (NÃO)<\/td><td>true / false<\/td><\/tr><\/table><\/div>
+<p>No pseudocódigo: <code>EXP<\/code> (expoente), <code>MOD<\/code> (resto da divisão inteira), <code>DIV<\/code> (quociente inteiro), E, OU, NÃO, = (igual), ≠ (diferente).<\/p>
+<h4>Lógicos<\/h4>
+<ul><li><b>E (<code>&amp;&amp;<\/code>)<\/b>: verdadeiro se <b>todas<\/b> as condições forem verdadeiras.<\/li><li><b>OU (<code>||<\/code>)<\/b>: verdadeiro se <b>pelo menos uma<\/b> for verdadeira.<\/li><li><b>NÃO (<code>!<\/code>)<\/b>: inverte o valor.<\/li><\/ul>
+<h4>Prioridade (1 = executa primeiro)<\/h4>
+<p>1) parênteses → 2) × e ÷ → 3) + e − → 4) relacionais → 5) NÃO → 6) E → 7) OU.<\/p>
+<p>Ex.: <code>12+8*5<\/code> = 52 · <code>(12+8)*5<\/code> = 100 · <code>!(10&gt;7) &amp;&amp; (9==9)<\/code> = F E V = <b>F<\/b>.<\/p>
+
+<h3>=, == e ===: a confusão mais comum<\/h3>
+<div class="t"><table><tr><th>Operador<\/th><th>O que é<\/th><th>Exemplo com a=5, b="5"<\/th><\/tr>
+<tr><td><code>=<\/code><\/td><td><b>Atribuição<\/b>: guarda um valor<\/td><td><code>a = b<\/code> → a passa a "5"<\/td><\/tr>
+<tr><td><code>==<\/code><\/td><td><b>Comparação simples<\/b>: compara só o conteúdo, ignora o tipo<\/td><td><code>a == b<\/code> → <b>true<\/b><\/td><\/tr>
+<tr><td><code>===<\/code><\/td><td><b>Comparação absoluta<\/b>: compara o <b>tipo<\/b> e depois o valor<\/td><td><code>a === b<\/code> → <b>false<\/b><\/td><\/tr><\/table><\/div>
+<div class="k w"><code>if (temperatura = 30)<\/code> não compara: <b>atribui<\/b> 30 e como 30 conta como verdadeiro, o bloco corre sempre. E <code>if (temperatura === 30)<\/code> com um valor lido de um input (texto) nunca é verdadeiro.<\/div>
+
+<h3>Decisão: if / else<\/h3>
+<p>As estruturas de decisão <b>alteram a execução sequencial<\/b>: o código só corre se uma condição se verificar. A condição dá sempre true ou false.<\/p>
+<pre>// simples
+if (condição) { instruções; }
+
+// composta
+if (condição) { instruções1; } else { instruções2; }
+
+// encadeada (decisões dentro de decisões, sem limite)
+if (c1) { ... } else { if (c2) { ... } else { ... } }<\/pre>
+<div class="k w"><b>Chavetas:<\/b> sem <code>{ }<\/code>, só a <b>primeira instrução<\/b> depende do if.<br><code>if (t == 30) alert("calor"); alert("t-shirt");<\/code> → o 2.º alert corre <b>sempre<\/b>.<\/div>
+
+<h3>Decisão múltipla: switch<\/h3>
+<p>Compara um <b>seletor<\/b> (variável ou expressão) com vários valores possíveis. A comparação é <b>absoluta<\/b> (valor e tipo, como <code>===<\/code>).<\/p>
+<pre>switch (n) {
+  case 1:
+    console.log("Janeiro");
+    break;            // termina o case e a estrutura
+  case 2:
+    console.log("Fevereiro");
+    break;
+  default:            // opcional: corre se nenhuma opção coincidir
+    console.log("valor inválido");
+}<\/pre>
+<ul><li>Não precisa de <code>{ }<\/code> para limitar cada <code>case<\/code>.<\/li><li>Sem <code>break<\/code>, o código "<b>cai<\/b>" para o case seguinte. Isto serve para <b>agrupar casos<\/b> com o mesmo resultado:<\/li><\/ul>
+<pre>switch (pagamento) {
+  case "mb":
+  case 1:
+    pagm = "Multibanco"; break;
+  case "cr":
+    pagm = "contrarreembolso"; break;
+  default:
+    pagm = "levantamento na loja";
+}<\/pre>
+<div class="k w"><b>Armadilha:<\/b> se <code>pagamento<\/code> vem de um input, é <b>texto<\/b> (<code>"1"<\/code>). Como o switch compara com <code>===<\/code>, <code>case 1<\/code> nunca coincide. Usa <code>case "1"<\/code> ou converte antes.<\/div>
+<p>Não se pode usar operadores relacionais nem lógicos num case (<code>case &lt; 1000<\/code> é inválido). Para <b>intervalos<\/b> (ex.: 18 a 25 anos), usa if encadeado com <code>&amp;&amp;<\/code>.<\/p>`,
+
+fun:`<h3>Porquê funções?<\/h3>
+<p>Se repetires o mesmo código em vários sítios, o programa fica grande e qualquer alteração tem de ser feita em todos eles. Uma <b>função<\/b> (subalgoritmo) agrupa esse código <b>uma vez<\/b> e chamas-a quando precisares. Vantagens: <b>reutilizar<\/b> código, menos linhas, manutenção mais simples e menos erros.<\/p>
+<div class="t"><table><tr><th>Programação linear<\/th><th>Programação estruturada / modular<\/th><\/tr><tr><td>Sem subalgoritmos. O fluxo só muda com decisões e ciclos. Sem reutilização.<\/td><td>Com subalgoritmos. O problema divide-se em sub-problemas, e cada módulo é pensado para ser reutilizado.<\/td><\/tr><\/table><\/div>
+<h4>Tipos<\/h4>
+<ul><li><b>Procedimento<\/b>: executa um conjunto de instruções.<\/li><li><b>Função<\/b>: executa instruções e <b>devolve um valor<\/b> (<code>return<\/code>). Em JavaScript chama-se "função" a ambos.<\/li><li><b>Intrínsecos<\/b>: já existem na linguagem (<code>prompt<\/code>, <code>isNaN<\/code>, <code>Math.random<\/code>, <code>parseInt<\/code>…).<\/li><li><b>Extrínsecos<\/b>: criados por ti. As <i>frameworks<\/i> trazem bibliotecas com mais funções.<\/li><\/ul>
+<p>Pensa numa função como uma <b>caixa preta<\/b>: quem a chama não precisa de saber como funciona por dentro. Dá-lhe os valores de entrada, ela trabalha e devolve o resultado.<\/p>
+
+<h3>Sintaxe<\/h3>
+<pre>function nome_funcao(arg0, arg1, argN) {   // declaração
+  // código a executar
+  return valor;                             // opcional
+}
+
+nome_funcao(valor1, valor2);                // invocação<\/pre>
+<ul><li>O <b>nome<\/b> é único e segue as regras de nomes das variáveis.<\/li><li>Os <b>parâmetros de entrada<\/b> são opcionais, separados por vírgula, sem limite formal e de qualquer tipo. Dentro da função comportam-se como variáveis.<\/li><li>O <b>parâmetro de saída<\/b> é o valor do <code>return<\/code>. <b>Depois do return a função termina<\/b>; o código a seguir não corre.<\/li><li>Sem return, a função devolve <code>undefined<\/code>.<\/li><\/ul>
+<h4>Parâmetros em falta e valores por omissão<\/h4>
+<pre>function como_te_chamas(nome, idade) { console.log("olá " + nome + idade); }
+como_te_chamas("Manel");              // "olá Manelundefined"
+
+function como_te_chamas(nome, idade = 33) { ... }
+como_te_chamas("Manel");              // "olá Manel33"<\/pre>
+<h4>Como se invoca<\/h4>
+<pre>window.alert("olá zé");
+nome_utilizador = window.prompt();
+n_aleatorio = Math.random()*100;
+pt_valido = isNaN(document.getElementById("txt_score").value);
+helloWorld();
+window.onload = function(){ carregar_intro(); };    // callback
+setInterval("limpar_form()", 2000);<\/pre>
+<p>Uma <b>callback<\/b> é uma função passada a outra (ou associada a um evento) e chamada <b>quando o evento ocorre<\/b>, tipicamente de forma assíncrona.<\/p>
+<h4>Exemplo com return<\/h4>
+<pre>function valida_idade() {
+  var info_validacao, idade;
+  idade = document.getElementById("idade").value;
+  if (idade >= 18) info_validacao = "idade válida: " + idade;
+  else info_validacao = "entrada proibida";
+  return info_validacao;
+}
+var msg = valida_idade();<\/pre>
+<p>Se pusesses <code>return idade;<\/code> logo a seguir a ler o campo, o <code>if<\/code> nunca seria executado.<\/p>
+
+<h3>Scope: onde existe cada variável<\/h3>
+<p>O <b>scope<\/b> é a "visibilidade" da variável. Depende de <b>onde foi declarada<\/b>.<\/p>
+<div class="t"><table><tr><th>Global<\/th><th>Local<\/th><\/tr>
+<tr><td>Declarada <b>fora<\/b> de funções (ou sem <code>var<\/code>, mesmo dentro de uma função).<br>Existe em todo o script, e só desaparece quando a página fecha.<\/td><td>Declarada <b>dentro<\/b> de uma função.<br>Só existe nela e desaparece quando a função termina. Funções diferentes podem ter locais com o mesmo nome.<\/td><\/tr><\/table><\/div>
+<p><b>Regra da proximidade<\/b>: ao usar um nome, o JavaScript procura primeiro no contexto atual; se não encontrar, sobe ao contexto acima, até ao global.<\/p>
+<pre>var nome = "zé";
+function como_te_chamas(){ console.log("olá", nome); }   // usa a global
+como_te_chamas();   // olá zé
+console.log(nome);  // zé<\/pre>
+<pre>function como_te_chamas(){ var nome = "zé"; console.log("olá", nome); }
+como_te_chamas();   // olá zé
+console.log(nome);  // ReferenceError: nome só existe lá dentro<\/pre>
+<pre>function como_te_chamas(){ nome = "zé"; }   // sem var → global
+como_te_chamas();
+console.log(nome);  // zé<\/pre>
+<h4>Parâmetros são cópias<\/h4>
+<pre>function inc_valores(a, b){ a++; b++; console.log(a + " " + b); }
+var a = 4, b = 8;
+inc_valores(a, b);          // dentro: 5 9
+console.log(a + " " + b);   // fora continua: 4 8<\/pre>
+<p>Se um parâmetro tem o <b>mesmo nome<\/b> de uma global, o parâmetro <b>esconde<\/b> a global. Mudar o parâmetro não muda a variável de fora.<\/p>
+<h4>Funções dentro de funções<\/h4>
+<p>Uma função declarada <b>dentro de outra<\/b> é local a ela: só se pode chamar lá de dentro. Fora, dá erro.<\/p>
+<p>O mesmo conceito aplica-se a variáveis <code>let<\/code>. <span class="bd x">extra: nos slides só há exemplos com var<\/span><\/p>
+
+<h3>Hoisting<\/h3>
+<p>O JavaScript "eleva" as declarações <code>var<\/code> para o topo do scope, mas <b>sem o valor<\/b>. Por isso usar uma variável antes de lhe atribuir um valor dá <code>undefined<\/code> (e não erro):<\/p>
+<pre>minha_var = 5; var minha_var;
+console.log(minha_var);          // 5
+
+console.log(x); var x = 5;       // undefined (a declaração subiu, o 5 não)
+
+var a = 5, b;
+console.log(a + b);              // NaN   (5 + undefined)<\/pre>`,
+
+alg:`<h3>O que é um algoritmo<\/h3>
+<p>Um algoritmo é um conjunto de expressões simbólicas que representam <b>ações<\/b> (escolher, atribuir…), <b>testes de condições<\/b> (estruturas condicionais) e <b>estruturas de controlo<\/b> (ciclos), para especificar um problema e a sua solução.<\/p>
+<div class="k">O algoritmo <b>não é a solução<\/b>: é a <b>forma de chegar<\/b> à solução. Aprende-se <b>construindo e testando<\/b>; não se aprende a copiar, ler ou decorar.<\/div>
+<h4>As 5 características (Knuth)<\/h4>
+<ul><li><b>Finitude<\/b>: todos os passos têm um fim previsto (nada de ciclos infinitos).<\/li><li><b>Definitude<\/b>: sem ambiguidade nas instruções.<\/li><li><b>Entrada<\/b>: identificar os dados de entrada, se existirem.<\/li><li><b>Saída<\/b>: produz dados de saída.<\/li><li><b>Eficácia<\/b>: passos simples o suficiente para serem entendidos e executados.<\/li><\/ul>
+<p>Todo o algoritmo tem três momentos: <b>entrada de dados → processamento → saída de dados<\/b>. Ex. (trocar uma lâmpada): entradas = lâmpada fundida, lâmpada nova, escadote; operações = subir, retirar, colocar, descer; saída = lâmpada nova colocada.<\/p>
+
+<h3>Como se resolve um problema<\/h3>
+<ol><li>Especificar o problema.<\/li><li>Definir a estratégia (viabilidade; <b>top-down<\/b> ou <b>bottom-up<\/b>).<\/li><li>Conceber o algoritmo.<\/li><li>Codificar numa linguagem (JavaScript, PHP, C, Java…).<\/li><li>Testar e corrigir erros.<\/li><li>Documentar.<\/li><\/ol>
+<div class="t"><table><tr><th>Top-down<\/th><th>Bottom-up<\/th><\/tr>
+<tr><td>Do <b>geral para o específico<\/b>. Divide o problema em sub-problemas, sucessivamente, sem dar importância inicial aos detalhes. O código só começa quando a especificação está completa. Mais comum em programação <b>procedimental<\/b>.<\/td><td>Parte de <b>blocos simples<\/b> já existentes (ex.: objetos) e liga-os até chegar ao processo final. Reutiliza blocos, prioriza programação e testes. Mais comum em <b>POO<\/b>.<\/td><\/tr><\/table><\/div>
+
+<h3>Formas de representar um algoritmo<\/h3>
+<div class="t"><table><tr><th><\/th><th>Pseudocódigo<\/th><th>Fluxograma<\/th><th>Linguagem de programação<\/th><\/tr>
+<tr><td>O que é<\/td><td>Texto próximo do português<\/td><td>Diagrama de blocos (norma ISO 5807:1985)<\/td><td>Codificação direta<\/td><\/tr>
+<tr><td>Bom<\/td><td>Fácil de escrever e entender<\/td><td>Objetivo e sintético<\/td><td>Executável<\/td><\/tr>
+<tr><td>Mau<\/td><td>Erros de interpretação<\/td><td>Exige conhecer os símbolos<\/td><td>Exige conhecer a sintaxe; difícil ver o todo<\/td><\/tr><\/table><\/div>
+<p><b>Símbolos do fluxograma<\/b>: terminador (início/fim), processo, processo pré-definido, decisão, decisão múltipla, entrada/saída de dados, entrada manual (teclado), display (mensagem no ecrã), output (documento), conectores, fluxo. No fluxograma <b>não se representam variáveis<\/b>.<\/p>
+<h4>Pseudocódigo: instruções base<\/h4>
+<pre>INÍCIO … FIM
+VAR nome: TEXTO      // declaração das variáveis no início
+ESCREVE "mensagem"       LÊ variavel
+SE condição ENTÃO … SENÃO … FIM SE
+ESCOLHA x  CASO 1 … CASO OUTRO … FIM ESCOLHA
+REPETE ENQUANTO condição … FIM REPETE
+FAZ … ENQUANTO condição
+REPETE c DE ini ATÉ fim PASSO p … FIM REPETE<\/pre>
+
+<h3>Ciclos em pseudocódigo (resumo)<\/h3>
+<ul><li><b>REPETE ENQUANTO<\/b>: testa a condição antes (pode correr 0 vezes).<\/li><li><b>FAZ … ENQUANTO<\/b>: executa e depois testa (pelo menos 1 vez).<\/li><li><b>REPETE … DE … ATÉ … PASSO<\/b>: contador (nº de repetições conhecido). Funcionamento: inicializa o contador → testa se é ≤ valor final → se V executa o bloco → altera o contador pelo passo → volta a testar.<\/li><\/ul>
+<p>Exemplos de resultado: <code>n DE 1 ATÉ 9 PASSO 3<\/code> → 1, 4, 7 · <code>n DE 10 ATÉ 0 PASSO -1<\/code> → 10, 9, …, 0 · <code>n DE 1 ATÉ 9 PASSO -1<\/code> → nada.<\/p>
+
+<h3>Variáveis, tipos e memória<\/h3>
+<p>Uma variável é um espaço na memória com nome. O <b>tipo<\/b> condiciona as operações possíveis. Nos primitivos gerais: lógico (boolean, 1 bit), inteiro (byte 8 · short 16 · int 32 · long 64 bits), real (float 32 · double 64 bits), texto (char 16 bits). 1 byte = 8 bits. As letras guardam-se como códigos (A=65…).<\/p>
+
+<h3>"Where's the bug?": erros típicos<\/h3>
+<ul><li><b>Resultado não guardado<\/b>: <code>num+10<\/code> não altera nada → <code>num = num + 10<\/code>.<\/li><li><b>Condição errada<\/b>: <code>SE idade = 60<\/code> em vez de <code>idade &gt; 60<\/code>.<\/li><li><b>Falta o ramo falso<\/b> no fluxograma.<\/li><li><b>Tipo errado no ESCOLHA<\/b>: <code>CASO "1"<\/code> com variável numérica; falta o <code>CASO OUTRO<\/code>.<\/li><li><b>Variável não inicializada<\/b> (<code>n<\/code> sem <code>n = 1<\/code>) ou <b>não declarada<\/b>.<\/li><li><b>Ciclo infinito<\/b>: a condição nunca muda.<\/li><li><b>ESCOLHA com operadores<\/b>: <code>CASO &lt; 1000<\/code>.<\/li><\/ul>
+<div class="k">Para saber o resultado de um algoritmo: percorre-o <b>linha a linha<\/b> e regista o valor de cada variável a cada passo (tabela de memória).<\/div>`,
+
+rec:`<h3>O método para qualquer "como faço para…"<\/h3>
+<p>As perguntas do tipo "o que faço se quiser adicionar uma imagem a este elemento quando o rato passa por cima?" têm quase sempre a mesma estrutura em 3 passos:<\/p>
+<ol><li><b>Qual o elemento?<\/b> Obtém-no com <code>document.getElementById("id")<\/code>. Se forem vários, usa um <b>ciclo<\/b> e monta o id com <code>"nome" + i<\/code>.<\/li>
+<li><b>Quando?<\/b> Escolhe o <b>evento<\/b>: <code>onclick<\/code> (clique), <code>onmouseover<\/code> (rato por cima), <code>onkeydown<\/code> (tecla), <code>window.onload<\/code> (página carregada), ou um <b>timer<\/b> (<code>setTimeout<\/code>/<code>setInterval<\/code>) se for por tempo.<\/li>
+<li><b>O quê?<\/b> Dentro da função do evento, altera o DOM: <code>innerHTML<\/code> (conteúdo), <code>style.xxx<\/code> (aspeto), <code>title<\/code>/<code>src<\/code> (atributos), <code>value<\/code> (campos).<\/li><\/ol>
+<pre>document.getElementById("ELEMENTO").EVENTO = function(){
+  // O QUÊ: alterar innerHTML / style / value / atributo
+};<\/pre>
+<h4>Quero… → uso…<\/h4>
+<div class="t"><table><tr><th>Quero…<\/th><th>Uso…<\/th><\/tr>
+<tr><td>Mudar o texto/HTML<\/td><td><code>el.innerHTML = "..."<\/code><\/td><\/tr>
+<tr><td>Mudar cor, tamanho, visibilidade<\/td><td><code>el.style.color<\/code>, <code>style.fontSize = "12pt"<\/code>, <code>style.display = "none"<\/code><\/td><\/tr>
+<tr><td>Ler/escrever um campo<\/td><td><code>input.value<\/code> (é texto; converte com <code>parseInt<\/code>/<code>parseFloat<\/code>)<\/td><\/tr>
+<tr><td>Mudar uma imagem<\/td><td><code>img.src = "ficheiro.png"<\/code><\/td><\/tr>
+<tr><td>Fazer algo N vezes<\/td><td><code>for<\/code><\/td><\/tr>
+<tr><td>Repetir até acontecer algo<\/td><td><code>while<\/code> / <code>do…while<\/code><\/td><\/tr>
+<tr><td>Fazer algo daqui a X ms / repetir de X em X ms<\/td><td><code>setTimeout<\/code> / <code>setInterval<\/code> (e <code>clearTimeout<\/code>/<code>clearInterval<\/code> para parar)<\/td><\/tr>
+<tr><td>Saber qual elemento foi clicado<\/td><td><code>this<\/code> dentro do evento<\/td><\/tr>
+<tr><td>Saber qual tecla foi premida<\/td><td><code>event.key<\/code><\/td><\/tr>
+<tr><td>Tocar um som<\/td><td><code>new Audio()<\/code> + <code>src<\/code> + <code>play()<\/code><\/td><\/tr>
+<tr><td>Guardar dados entre visitas<\/td><td><code>localStorage.setItem<\/code> (ou cookie)<\/td><\/tr>
+<tr><td>Validar se é número<\/td><td><code>isNaN()<\/code><\/td><\/tr>
+<tr><td>Reutilizar código<\/td><td>Criar uma <code>function<\/code> com parâmetros e <code>return<\/code><\/td><\/tr><\/table><\/div>
+<div class="k w">Na resposta escrita, descreve os passos em frases curtas e só depois (se pedirem) escreve uma ou duas linhas de código. As receitas marcadas com <span class="bd x">extra<\/span> usam métodos que não vêm literalmente nos slides (ex.: <code>onmouseover<\/code>, <code>createElement<\/code>).<\/div>`
+};
+</script><script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const LS='labmm3_t2_v2';let st={};try{st=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}};
+const tmp=document.createElement('div'),plain=h=>{tmp.innerHTML=h;return tmp.textContent.toLowerCase()};
+SECTIONS.forEach(s=>{s.items.forEach((it,i)=>{it.id=s.id+i;it.sec=s});s.ttxt=plain(TEORIA[s.id]||'')});
+TRACES.forEach((t,i)=>{const s=SECTIONS.find(x=>x.id===t.s);t.id='tr'+i;t.sec=s;t.trace=true;s.items.push(t)});
+const QS=SECTIONS.filter(s=>!s.noq);
+const ALL=QS.flatMap(s=>s.items);
+ALL.forEach(it=>{it.txt=plain(it.q+' '+it.a+' '+(it.m||'')+' '+(it.code||''))});
+let filter='all',query='';
+const secEl={},itEl={};
+function mkItem(it){
+ const d=document.createElement('details');d.className='it';d.dataset.id=it.id;
+ const sm=document.createElement('summary');
+ sm.innerHTML='<span class="dot"><\/span><span class="qt">'+it.q+'<\/span>'+(it.x?'<span class="bd x">extra<\/span>':'')+(it.trace?'<span class="bd tr">resultado<\/span>':'');
+ d.appendChild(sm);
+ const b=document.createElement('div');b.className='body';
+ if(it.trace){
+  const p=document.createElement('pre');p.textContent=it.code;b.appendChild(p);
+  const sb=document.createElement('details');sb.className='sub';sb.innerHTML='<summary>Ver resultado<\/summary><div>'+it.a+'<\/div>';b.appendChild(sb);
+ }else{
+  const a=document.createElement('div');a.innerHTML=it.a;b.appendChild(a);
+  if(it.code){const p=document.createElement('pre');p.textContent=it.code;b.appendChild(p)}
+  if(it.m){const m=document.createElement('div');m.className='more';m.innerHTML=it.m;b.appendChild(m)}
+ }
+ const mk=document.createElement('div');mk.className='mk';
+ mk.innerHTML='<button class="a">✔ Já sei<\/button><button class="b">↻ Rever depois<\/button>';
+ mk.firstChild.onclick=()=>setMark(it.id,'ok');mk.lastChild.onclick=()=>setMark(it.id,'rev');
+ b.appendChild(mk);d.appendChild(b);itEl[it.id]=d;return d;
+}
+function setMark(id,v){if(st[id]===v)delete st[id];else st[id]=v;save();paint();applyFilter()}
+function paint(){
+ ALL.forEach(it=>{const e=itEl[it.id];e.classList.toggle('ok',st[it.id]==='ok');e.classList.toggle('rev',st[it.id]==='rev')});
+ let tot=0,ok=0,rd=0;
+ SECTIONS.forEach(s=>{
+  const read=!!st['t_'+s.id];if(read)rd++;const cb=$('.lida input',secEl[s.id]);if(cb)cb.checked=read;
+  if(s.noq){$('small',s.tc).textContent=(read?'lida · ':'')+s.src;return}
+  const n=s.items.length,o=s.items.filter(i=>st[i.id]==='ok').length;tot+=n;ok+=o;const e=secEl[s.id];
+  $('.sp span',e).textContent=o+'/'+n;$('.sp u',e).style.width=(o/n*100)+'%';$('small',s.tc).textContent=(read?'lida · ':'')+o+'/'+n+' · '+s.src});
+ $('#gp').textContent='Lidas '+rd+'/'+SECTIONS.length+' · '+ok+'/'+tot+' dominadas';$('#pgb').style.width=((ok/tot*0.7+rd/SECTIONS.length*0.3)*100)+'%';
+}
+function applyFilter(){
+ const none=filter==='all'&&!query;
+ SECTIONS.forEach(s=>{let v=0;s.items.forEach(it=>{
+  const m=st[it.id];
+  let show=(filter==='all')||(filter==='todo'&&!m)||(filter==='rev'&&m==='rev')||(filter==='ok'&&m==='ok')||(filter==='nova'&&s.nova);
+  if(show&&query)show=it.txt.includes(query);
+  itEl[it.id].classList.toggle('hide',!show);if(show)v++;});
+  const vis=none||v>0||(filter==='all'&&query&&s.ttxt.includes(query))||(filter==='nova'&&s.nova&&!query&&s.noq===undefined&&false);
+  secEl[s.id].classList.toggle('hide',!vis);s.tc.classList.toggle('hide',!vis)});
+}
+function build(){
+ const root=$('#secs'),toc=$('#toc');
+ const A=['--pr','--wn','--ok','--gd'];
+ SECTIONS.forEach((s,i)=>{
+  const sec=document.createElement('section');sec.className='sec';sec.id=s.id;
+  sec.innerHTML='<div class="sh"><span class="sn">'+s.n+'<\/span><h2>'+s.title+'<\/h2><span class="src">'+s.src+'<\/span>'+(s.nova?'<span class="nv">foco<\/span>':'')+(s.noq?'':'<div class="sp"><span><\/span><i><u><\/u><\/i><\/div>')+'<\/div>'
+  +'<details class="teo" open><summary>📖 Matéria<label class="lida" onclick="event.stopPropagation()"><input type="checkbox"> Já li<\/label><\/summary><div class="tb">'+(TEORIA[s.id]||'')+'<\/div><\/details>'
+  +(s.table?'<h3 class="qh">Quadro-resumo<\/h3>'+s.table:'')
+  +(s.noq?'':'<h3 class="qh">🧪 Perguntas de treino ('+s.items.length+')<\/h3>');
+  const cb=$('.lida input',sec);cb.onchange=()=>{if(cb.checked)st['t_'+s.id]=1;else delete st['t_'+s.id];save();paint()};
+  s.items.forEach(it=>sec.appendChild(mkItem(it)));
+  root.appendChild(sec);secEl[s.id]=sec;
+  const a=document.createElement('a');a.href='#'+s.id;a.className='tc';a.style.setProperty('--a','var('+A[i%4]+')');
+  a.innerHTML='<b>'+s.n+'<\/b><span>'+s.title+'<small><\/small><\/span>';toc.appendChild(a);s.tc=a;
+ });
+ paint();
+}
+build();
+$$('.fl button[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;$$('.fl button[data-f]').forEach(x=>x.classList.toggle('on',x===b));applyFilter()});
+$$('.fl button[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;$('#secs').className=m==='all'?'':'m-'+m;$$('.fl button[data-m]').forEach(x=>x.classList.toggle('on',x===b))});
+$('#q').oninput=e=>{query=e.target.value.trim().toLowerCase();applyFilter()};
+$('#openall').onclick=()=>$$('details.it:not(.hide), details.teo').forEach(d=>d.open=true);
+$('#closeall').onclick=()=>$$('details.it, details.sub, details.teo').forEach(d=>d.open=false);
+$('#reset').onclick=()=>{if(confirm('Apagar todo o progresso guardado?')){st={};save();paint();applyFilter()}};
+addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true));
+$('#prt').onclick=()=>{show('estudar');print()};
+function show(v){$$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='cartoes')initDeck();scrollTo(0,0)}
+$$('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+const R=document.documentElement,cur=()=>R.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+try{const sv=localStorage.getItem('th');if(sv)R.setAttribute('data-theme',sv)}catch(e){}
+const ico=()=>$('#tt').textContent=cur()==='dark'?'☀':'☾';ico();
+$('#tt').onclick=()=>{const n=cur()==='dark'?'light':'dark';R.setAttribute('data-theme',n);try{localStorage.setItem('th',n)}catch(e){}ico()};
+function pool(k){
+ if(k==='all')return ALL.slice();if(k==='nova')return ALL.filter(i=>i.sec.nova);if(k==='rev')return ALL.filter(i=>st[i.id]==='rev');
+ if(k==='todo')return ALL.filter(i=>!st[i.id]);if(k==='old')return ALL.filter(i=>!i.sec.nova);
+ return ALL.filter(i=>i.sec.id===k);
+}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let deck=[],di=0,flipped=false;
+function deckOpts(sel){sel.innerHTML='<option value="all">Tudo<\/option><option value="nova">Só focos (aulas 20–23 + receitas)<\/option><option value="old">Só revisão (aulas 1–16)<\/option><option value="rev">Marcadas "rever"<\/option><option value="todo">Ainda não respondidas<\/option>'+QS.map(s=>'<option value="'+s.id+'">'+s.n+'. '+s.title+'<\/option>').join('')}
+deckOpts($('#deckSel'));
+function initDeck(){deck=pool($('#deckSel').value);if($('#deckShuf').checked)shuffle(deck);di=0;flipped=false;drawCard()}
+function drawCard(){
+ const c=$('#cardBox');
+ if(!deck.length){c.innerHTML='<div class="cf"><div class="qq">Sem cartões neste baralho.<\/div><\/div>';$('#cnt').textContent='0/0';return}
+ const it=deck[di];$('#cnt').textContent=(di+1)+'/'+deck.length+' · '+it.sec.title;
+ if(!flipped){c.innerHTML='<div class="cf"><div class="lab">Pergunta<\/div><div class="qq">'+it.q+'<\/div><\/div>';if(it.trace){const p=document.createElement('pre');p.textContent=it.code;$('.cf',c).appendChild(p)}}
+ else{c.innerHTML='<div class="cf"><div class="lab">Resposta<\/div><div class="aa">'+it.a+'<\/div><\/div>';const cf=$('.cf',c);if(it.code&&!it.trace){const p=document.createElement('pre');p.textContent=it.code;cf.appendChild(p)}if(it.m&&!it.trace){const m=document.createElement('div');m.className='more';m.innerHTML=it.m;cf.appendChild(m)}}
+ $('.cf',c).onclick=()=>{flipped=!flipped;drawCard()};
+}
+const go=d=>{if(!deck.length)return;di=(di+d+deck.length)%deck.length;flipped=false;drawCard()};
+$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
+$('#fok').onclick=()=>{if(deck.length){st[deck[di].id]='ok';save();paint();applyFilter();go(1)}};
+$('#frev').onclick=()=>{if(deck.length){st[deck[di].id]='rev';save();paint();applyFilter();go(1)}};
+$('#deckSel').onchange=initDeck;$('#deckShuf').onchange=initDeck;
+addEventListener('keydown',e=>{if(!$('#v-cartoes').classList.contains('on')||/TEXTAREA|INPUT|SELECT/.test(e.target.tagName))return;
+ if(e.key===' '){e.preventDefault();flipped=!flipped;drawCard()}else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.key==='1')$('#fok').click();else if(e.key==='2')$('#frev').click()});
+let sim=null,tmr=null,t0=0;
+deckOpts($('#simScope'));
+$('#simStart').onclick=()=>{
+ let p=pool($('#simScope').value);if(!$('#simTrace').checked)p=p.filter(i=>!i.trace);
+ shuffle(p);if($('#simPrio').checked)p.sort((a,b)=>(st[b.id]==='rev')-(st[a.id]==='rev'));
+ const n=Math.min(+$('#simN').value,p.length);if(!n){alert('Não há perguntas neste âmbito.');return}
+ sim={qs:p.slice(0,n),i:0,g:[]};t0=Date.now();clearInterval(tmr);tmr=setInterval(tick,1000);
+ $('#simSetup').classList.add('hide');$('#simRun').classList.remove('hide');$('#simRes').classList.add('hide');simQ();
+};
+function tick(){const s=(Date.now()-t0)/1000|0;$('#simT').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function simQ(){
+ const it=sim.qs[sim.i];$('#simP').textContent='Pergunta '+(sim.i+1)+' de '+sim.qs.length;$('#simQ').innerHTML=it.q;
+ const pc=$('#simCode');pc.textContent=it.trace?it.code:'';pc.classList.toggle('hide',!it.trace);
+ $('#simA').value='';$('#simAns').classList.add('hide');$('#simShow').classList.remove('hide');
+ const ans=$('#simAns');ans.innerHTML='<div>'+it.a+'<\/div>';
+ if(it.code&&!it.trace){const p=document.createElement('pre');p.textContent=it.code;ans.appendChild(p)}
+ if(it.m&&!it.trace){const m=document.createElement('div');m.className='more';m.innerHTML=it.m;ans.appendChild(m)}
+ const g=document.createElement('div');g.className='g3';g.innerHTML='<button class="c1">✔ Acertei<\/button><button class="c2">◐ Parcial<\/button><button class="c3">✖ Falhei<\/button>';
+ [1,.5,0].forEach((v,k)=>g.children[k].onclick=()=>{sim.g.push(v);sim.i++;sim.i<sim.qs.length?simQ():simEnd()});ans.appendChild(g);
+}
+$('#simShow').onclick=()=>{$('#simAns').classList.remove('hide');$('#simShow').classList.add('hide')};
+function simEnd(){
+ clearInterval(tmr);$('#simRun').classList.add('hide');$('#simRes').classList.remove('hide');
+ const n=sim.qs.length,sc=sim.g.reduce((a,b)=>a+b,0),n20=sc/n*20;
+ $('#simScore').textContent=(Math.round(n20*10)/10).toString().replace('.',',')+' / 20';
+ $('#simDet').textContent=sc+' de '+n+' pontos · tempo '+$('#simT').textContent;
+ const w=sim.qs.filter((q,i)=>sim.g[i]<1);
+ $('#simW').innerHTML=w.length?w.map(q=>'<li>'+q.q+' <span class="mu">('+q.sec.title+')<\/span><\/li>').join(''):'<li>Sem falhas. Boa!<\/li>';
+ $('#simMark').classList.toggle('hide',!w.length);$('#simMark').onclick=()=>{w.forEach(q=>{st[q.id]='rev'});save();paint();applyFilter();$('#simMark').textContent='Marcadas ✔'};
+ $('#simMark').textContent='Marcar falhadas para rever';
+}
+$('#simAgain').onclick=()=>{$('#simRes').classList.add('hide');$('#simSetup').classList.remove('hide')};
+$('#simQuit').onclick=()=>{clearInterval(tmr);$('#simRun').classList.add('hide');$('#simSetup').classList.remove('hide')};
+$('#cntAll').textContent=ALL.length;$('#cntNew').textContent=ALL.filter(i=>i.sec.nova).length;
+applyFilter();
+</script></body></html>
