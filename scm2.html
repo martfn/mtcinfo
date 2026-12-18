@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCMM · Resumo e treino · Teste 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300..700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f7f6f2;--sf:#fbfaf7;--of:#efece6;--bd:#dedad2;--tx:#1e1c17;--mu:#625f5a;--pr:#01696f;--ph:#d6e8e5;--wn:#964219;--wh:#f6e4d8;--ok:#437a22;--gd:#a8730a;--sd:0 1px 3px rgba(30,28,23,.07),0 10px 28px -14px rgba(30,28,23,.14);--r:14px;--fd:'Instrument Serif',Georgia,serif;--fb:'DM Sans',system-ui,sans-serif;color-scheme:light}
+:root[data-theme="dark"]{--bg:#141310;--sf:#1b1a18;--of:#252421;--bd:#34332f;--tx:#e2e0db;--mu:#a09e99;--pr:#59a5b0;--ph:#1e3033;--wn:#e0804f;--wh:#33231a;--ok:#7bbc52;--gd:#e8af34;--sd:0 1px 3px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.6);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 var(--fb)}
+h1,h2,h3{font-family:var(--fd);font-weight:400;line-height:1.15;margin:0}
+h4{margin:18px 0 6px;color:var(--pr);font-size:1rem}
+button,select,input,textarea{font:inherit;color:inherit}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.lg{font-family:var(--fd);font-size:1.25rem}
+.tabs{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+.tabs button,.btn{border:1px solid var(--bd);background:var(--sf);color:var(--mu);padding:7px 14px;border-radius:99px;cursor:pointer;font-size:.88rem}
+.tabs button:hover,.btn:hover{background:var(--of);color:var(--tx)}
+.tabs button.on{background:var(--ph);color:var(--pr);border-color:var(--pr);font-weight:600}
+.btn.pr{background:var(--pr);color:#fff;border-color:var(--pr)}.btn.sm{padding:4px 12px;font-size:.82rem}
+.gp{font-size:.82rem;color:var(--mu)}
+.pgb{position:absolute;left:0;bottom:-1px;height:3px;background:var(--ok);width:0;transition:width .4s}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+.hero{padding:40px 0 14px;text-align:center}
+.eb{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--pr);background:var(--ph);padding:5px 14px;border-radius:99px;margin-bottom:12px}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem)}.hero p{color:var(--mu);max-width:660px;margin:12px auto}
+.mu{color:var(--mu)}
+.view{display:none}.view.on{display:block}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:16px 0}
+.tc{display:flex;gap:10px;padding:10px 12px;background:var(--sf);border:1px solid var(--bd);border-radius:12px;text-decoration:none;color:var(--tx);font-size:.9rem}
+.tc b{color:var(--pr);font-family:var(--fd);font-size:1.4rem}.tc small{display:block;color:var(--mu);font-size:.75rem}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.bar input[type=search]{flex:1;min-width:200px;padding:8px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--sf)}
+.sec{margin:28px 0}
+.sh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--bd);padding-bottom:8px;margin-bottom:12px}
+.sn{font-family:var(--fd);font-size:2rem;color:var(--pr)}.sh h2{font-size:1.7rem}.src{font-size:.75rem;color:var(--mu);background:var(--of);padding:2px 10px;border-radius:99px}
+.xb{font-size:.7rem;background:var(--gd);color:#fff;padding:2px 8px;border-radius:99px}
+details.teo{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);margin:10px 0;box-shadow:var(--sd)}
+details>summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+.tb{padding:2px 18px 16px;font-size:.93rem}.tb p{margin:8px 0}
+.tb ul,.tb ol{padding-left:20px;margin:6px 0}.tb li{margin:4px 0}
+.tb p.n{color:var(--mu);font-size:.85rem}
+.lida{float:right;font-weight:400;font-size:.85rem;color:var(--mu)}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem;margin:8px 0}th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--ph);color:var(--pr)}
+.how,.panel{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:18px 22px;box-shadow:var(--sd);margin:16px auto;max-width:780px}
+.panel.w{max-width:none}
+.card{max-width:700px;margin:16px auto}.cf{background:var(--sf);border:1px solid var(--bd);border-radius:20px;padding:36px 30px;min-height:240px;box-shadow:var(--sd);cursor:pointer}
+.cf .lab{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--pr);margin-bottom:10px}.cf .qq{font-family:var(--fd);font-size:1.8rem}
+.ctrl,.dk{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0;align-items:center}
+select,input[type=number],input[type=text]{padding:7px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--sf)}
+.cstat{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.cstat span{font-size:.84rem;padding:4px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--sf);color:var(--mu)}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:11px 14px;margin:8px 0;border-radius:12px;border:1px solid var(--bd);background:var(--bg);cursor:pointer}
+.opt:hover{border-color:var(--pr);background:var(--ph)}
+.opt.good{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.bad{background:var(--wn);color:#fff;border-color:var(--wn)}.opt.miss{border:2px dashed var(--ok)}
+.fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--of);color:var(--mu)}
+.simq{font-family:var(--fd);font-size:1.6rem;margin:8px 0 12px}.simh{display:flex;justify-content:space-between;color:var(--mu);font-size:.86rem}
+textarea{width:100%;min-height:140px;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);resize:vertical}
+.res{font-family:var(--fd);font-size:3rem;color:var(--pr)}
+.ck label{display:block;margin:6px 0;cursor:pointer}
+.hide{display:none!important}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0}
+footer{text-align:center;color:var(--mu);font-size:.8rem;padding:24px 20px 40px;border-top:1px solid var(--bd);margin-top:36px}
+.kv{display:flex;gap:10px;padding:6px 0;border-bottom:1px dashed var(--bd)}.kv>span{flex:0 0 150px;color:var(--pr);font-weight:600;font-size:.85rem}
+.ex{border-left:4px solid var(--pr);background:var(--ph);padding:8px 14px;border-radius:0 10px 10px 0;margin:10px 0;font-size:.9rem}
+.ex b:first-child{color:var(--pr)}
+.warn{border-left:4px solid var(--wn);background:var(--wh);padding:8px 14px;border-radius:0 10px 10px 0;margin:10px 0;font-size:.9rem}
+.warn b:first-child{color:var(--wn)}
+.fm{display:inline-block;font-family:ui-monospace,Menlo,monospace;background:var(--of);border:1px solid var(--bd);border-radius:8px;padding:1px 9px;font-size:.88rem}
+.cv{width:100%;max-width:720px;display:block;margin:8px auto;background:var(--sf);border:1px solid var(--bd);border-radius:12px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}.calc label{font-size:.82rem;color:var(--mu);display:block}.calc input{width:100%}
+.out{background:var(--of);border-radius:12px;padding:10px 14px;font-size:.92rem;margin:10px 0}
+.out b{color:var(--pr)}
+@media print{nav,.bar,.toc,.lida,.hero p{display:none!important}.view{display:none!important}#v-estudar{display:block!important}body{background:#fff}}
+@media (max-width:560px){.kv{flex-direction:column;gap:0}}
+</style></head><body>
+<nav><span class="lg">📡 SCMM · Teste 1</span>
+<div class="tabs"><button data-v="estudar" class="on">Estudar</button><button data-v="cartoes">Cartões</button><button data-v="mcq">Escolha múltipla</button><button data-v="teste">Mini-teste</button><button data-v="exercicios">Exercícios</button></div>
+<span class="gp" id="gp"></span><button class="btn sm" id="prt">🖨</button><button class="btn sm" id="tt">☾</button><i class="pgb" id="pgb"></i></nav>
+<div class="wrap">
+<header class="hero"><span class="eb">Sistemas de Comunicação Multimédia · UC 42400 · Aulas 8–12</span><h1>Resumo para o Teste 1,<br><em>com explicações e treino.</em></h1>
+<p>Matéria organizada por tema, com explicações "em palavras simples", cartões, perguntas no formato do teste (várias respostas possíveis, certa +1,5 / errada −0,5), mini-teste e exercícios de cálculo com resolução passo a passo.</p></header>
+<div id="v-estudar" class="view on">
+<div class="how"><h3>O teste</h3><ul><li><b>Terça-feira, 22/12/2026</b>, das 09h00 às 10h00. Estar nas salas <b>23.1.6 + 23.3.4</b> (Complexo Pedagógico) às 08h55.</li><li>Na secretária: apenas lápis, borracha, caneta e <b>calculadora simples</b>. Telemóveis e outros dispositivos desligados junto ao quadro.</li><li>Não conversar nem fazer barulho; para dúvidas, ficar sentado e levantar o braço. O incumprimento anula o teste (nota 0).</li><li><b>10 perguntas de escolha múltipla</b> (15 valores): certa +1,5 · errada −0,5 (1/3 do valor) · branco 0.</li><li>Podes marcar <b>mais do que uma resposta</b>.</li><li><b>Respostas de desenvolvimento</b> (5 valores).</li></ul>
+<p class="mu">Os slides não explicam como se pontuam as perguntas com várias respostas. Aqui conta como certa só se marcares exatamente o conjunto correto. Em dúvida, deixa em branco: errar custa 0,5, não responder custa 0.</p>
+<p class="mu">Como usar: lê a matéria e marca "Já li" → Cartões → Escolha múltipla → Mini-teste → Exercícios.</p></div>
+<div class="sec"><div class="sh"><span class="sn">0</span><h2>Mapa geral</h2></div><div class="t" id="map"></div></div>
+<div class="toc" id="toc"></div>
+<div class="bar"><input type="search" id="q" placeholder="Pesquisar (ex.: Nyquist, FDM, limiar, quantização…)"><button class="btn sm" id="openall">Abrir tudo</button><button class="btn sm" id="closeall">Fechar</button><button class="btn sm" id="reset">Limpar progresso</button></div>
+<div id="secs"></div></div>
+<div id="v-cartoes" class="view"><div class="dk"><select id="deckSel"></select><label class="mu"><input type="checkbox" id="deckShuf" checked> Aleatório</label><span class="mu" id="cnt"></span></div><div class="cstat" id="cstat"></div><div class="card" id="cardBox"></div>
+<div class="ctrl"><button class="btn" id="prev">← Anterior</button><button class="btn" id="frev">↻ Rever (2)</button><button class="btn pr" id="fok">✔ Já sei (1)</button><button class="btn" id="next">Seguinte →</button></div><p class="mu" style="text-align:center">Clica no cartão ou espaço para virar.</p></div>
+<div id="v-mcq" class="view"><div class="dk"><select id="mqSel"></select><label class="mu"><input type="checkbox" id="mqWrong"> Só as que errei</label><button class="btn pr" id="mqStart">Começar</button></div><div class="panel hide" id="mqBox"></div></div>
+<div id="v-teste" class="view">
+<div class="panel" id="tSetup"><h3>Mini-teste</h3><p class="mu">10 perguntas de escolha múltipla (15 valores; certa +1,5, errada −0,5, branco 0) + 1 resposta de desenvolvimento autoavaliada pelos pontos-chave (5 valores). Total: 20.</p>
+<div class="row"><label>Âmbito <select id="tScope"></select></label><label>Tempo (min) <select id="tMin"><option>30</option><option selected>45</option><option>60</option></select></label></div><button class="btn pr" id="tStart">Começar</button></div>
+<div class="panel hide" id="tRun"><div class="simh"><span id="tP"></span><span id="tT"></span></div><div id="tBody"></div></div>
+<div class="panel hide" id="tRes"></div></div>
+<div id="v-exercicios" class="view">
+<div class="panel"><h3>Gerador de exercícios</h3><p class="simq" id="exq" style="font-size:1.3rem"></p>
+<div class="row"><input type="text" id="exa" placeholder="Resposta"> <span class="mu" id="exu"></span><button class="btn pr" id="exc">Verificar</button><button class="btn" id="exn">Outro</button><b id="exr"></b></div><div id="exs" class="hide"></div></div>
+<div class="panel"><h3>Calculadora: digitalização</h3><div class="calc"><div><label>Fmax (Hz)</label><input type="number" id="c1f" value="4000"></div><div><label>Bits por amostra</label><input type="number" id="c1n" value="8"></div><div><label>Duração (s, opcional)</label><input type="number" id="c1d" value="900"></div></div><div class="out" id="o1"></div></div>
+<div class="panel"><h3>Calculadora: capacidade do canal (Nyquist)</h3><div class="calc"><div><label>LB (Hz)</label><input type="number" id="c2l" value="3000"></div><div><label>Nº de símbolos (M)</label><input type="number" id="c2m" value="16"></div></div><div class="out" id="o2"></div></div>
+<div class="panel"><h3>Calculadora: níveis a partir da taxa</h3><div class="calc"><div><label>Taxa (bps)</label><input type="number" id="c3t" value="128000"></div><div><label>Fmax (Hz)</label><input type="number" id="c3f" value="4000"></div></div><div class="out" id="o3"></div></div>
+<div class="panel"><h3>Simulação: aliasing</h3><canvas id="cvA" class="cv" width="720" height="220"></canvas>
+<div class="row" style="justify-content:center"><label>Frequência do sinal: <input type="range" id="fA" min="1" max="10" value="4"> <span id="fAv"></span></label><label>Fs: <input type="range" id="fsA" min="2" max="24" value="20"> <span id="fsAv"></span></label></div><p class="mu" id="sA"></p>
+<p class="mu" style="font-size:.82rem">Escala de demonstração (1 s de sinal). Os valores representam a ideia, não frequências reais de áudio.</p></div>
+</div>
+</div><footer>Feito a partir dos slides das aulas 8–12 de SCMM (UA, 26/27). Os esquemas do áudio balanceado são imagens nos slides, por isso essa explicação é complementar; a secção 3 inclui uma nota sobre a norma V.32.</footer>
+<script>
+
+const SECTIONS=[
+{id:"an",n:1,title:"O sinal analógico",src:"Aula 8",
+teoria:`<div class="kv"><span>O que é</span>Sinal com <b>variação contínua (não discreta)</b> no tempo. Ex.: luz, som, temperatura.</div>
+<div class="kv"><span>Período (T)</span>Intervalo de tempo entre 2 ondas consecutivas. Mede-se em <b>segundos</b>.</div>
+<div class="kv"><span>Frequência (f)</span>Número de ondas por segundo. Mede-se em <b>hertz (Hz)</b>.</div>
+<div class="kv"><span>Comprimento de onda (λ)</span>Distância entre picos de ondas consecutivas. Mede-se em <b>metros</b>.</div>
+<div class="kv"><span>Fase</span>Mede-se em <b>graus</b>: diz em que ponto do ciclo a onda está.</div>
+<div class="kv"><span>f<sub>max</sub></span>Frequência mais alta do sinal. A "envolvente" da gama de frequências do sinal acaba aqui.</div>
+<h4>Fórmulas</h4>
+<p><span class="fm">f = 1 / T</span> &nbsp; <span class="fm">λ = T · V = V / f</span> &nbsp; (V = velocidade de propagação)</p>
+<div class="ex"><b>Em palavras simples:</b> o slide usa uma pedra lançada a um charco. Cada onda é um ciclo; <b>T</b> é o tempo entre ondas, <b>f</b> é quantas passam por segundo, <b>λ</b> é a distância entre elas. Se T = 0,01 s, então f = 100 Hz. Quanto maior f, menor λ (para a mesma velocidade).</div>
+<h4>Rede telefónica e largura de banda</h4>
+<ul><li>Teste no Audacity com música e com um <b>sweep</b> de 20 Hz a 20 kHz (a gama audível).</li>
+<li>Filtro <b>passa-banda 300–3400 Hz</b>: as amplitudes abaixo de 300 Hz e acima de 3400 Hz ficam atenuadas. Verifica-se o espectro no MusicScope.</li>
+<li>Resultado: o canal telefónico deixa passar uma banda de ≈ 3100 Hz (os slides arredondam para ≈ 3000 Hz).</li></ul>
+<div class="ex"><b>Em palavras simples:</b> a voz ao telefone soa "abafada" porque o canal corta os graves e os agudos. É uma limitação, mas é útil: cada chamada ocupa pouca banda, e isso permite pôr muitas chamadas no mesmo cabo (secção 2).</div>`},
+{id:"fd",n:2,title:"FDM e modulação",src:"Aula 9",
+teoria:`<div class="kv"><span>Problema</span>Como evitar espalhar <b>milhares de cabos</b> entre centrais?</div>
+<div class="kv"><span>Solução (FDM)</span><b>Multiplexagem por divisão na frequência</b>: vários canais partilham o mesmo meio, cada um numa faixa de frequências diferente.</div>
+<h4>Como funciona</h4>
+<ol><li><b>Emissor:</b> cada canal (300–3400 Hz) <b>modula</b> uma portadora diferente (f1, f2, f3…).</li>
+<li><b>Transmissão:</b> todos os canais são transmitidos <b>em simultâneo</b>.</li>
+<li><b>Recetor (desmultiplexagem):</b> cada canal é isolado por um <b>filtro passa-banda</b> e depois <b>desmodulado</b>.</li></ol>
+<table><tr><th>Domínio</th><th>Como se vê o FDM</th></tr>
+<tr><td>Tempo</td><td>Os sinais aparecem sobrepostos e misturados</td></tr>
+<tr><td>Frequência</td><td>Cada canal ocupa a sua faixa, lado a lado, sem sobreposição</td></tr></table>
+<div class="ex"><b>Em palavras simples:</b> é como uma rádio FM: várias estações ao mesmo tempo no mesmo ar, e o rádio escolhe uma frequência. Aqui, o "ar" é o cabo e cada chamada é uma estação.</div>
+<h4>Modulação</h4>
+<p><b>Modulação</b> = alterar a forma de onda de um sinal <b>portador</b> com base noutro sinal (o que se quer transmitir).</p>
+<ul><li><b>AM (analógico):</b> a amplitude da portadora varia com o sinal.</li>
+<li><b>Digital:</b> o sinal em <b>banda base</b> é uma onda quadrada (0 e 1). Modula-se a portadora de 3 formas:</li></ul>
+<table><tr><th>Tipo</th><th>Nome</th><th>O que varia na portadora</th></tr>
+<tr><td>ASK</td><td>Amplitude Shift Keying</td><td>Amplitude</td></tr>
+<tr><td>FSK</td><td>Frequency Shift Keying</td><td>Frequência</td></tr>
+<tr><td>PSK</td><td>Phase Shift Keying</td><td>Fase</td></tr></table>
+<div class="ex"><b>Em palavras simples:</b> a portadora é o "camião"; o sinal digital é a "carga". Em ASK muda-se o tamanho do camião, em FSK a velocidade, em PSK o ponto de partida do ciclo.</div>
+<p class="n">Fora dos slides: o FDM é a multiplexagem na frequência; existe também a multiplexagem no tempo (TDM), que não consta destes slides.</p>`},
+{id:"md",n:3,title:"Capacidade do canal e modems",src:"Aula 10",
+teoria:`<div class="kv"><span>Limite de Nyquist (canal)</span>Num canal de largura de banda <b>LB</b>, distinguem-se no máximo <span class="fm">2 × LB</span> símbolos por segundo.</div>
+<div class="kv"><span>Baud rate</span>Nº de <b>símbolos por segundo</b> (baud ≠ bit/s).</div>
+<h4>Exemplo da rede telefónica (PSTN)</h4>
+<ul><li>LB ≈ 3000 Hz → baud rate máx. = <b>6000</b>.</li>
+<li>Codificação com 2 níveis: arcada positiva = bit 1, arcada negativa = bit 0 → cada símbolo vale 1 bit → débito máx. = <b>6000 bps</b>.</li></ul>
+<p><b>Como passar dos 6 kbps?</b> Com <b>modulação multinível / multibit</b>: cada símbolo transporta vários bits.</p>
+<div class="ex"><b>Em palavras simples:</b> a velocidade a que podes "mudar de símbolo" tem limite (baud). Para enviar mais informação, em vez de enviar só 0 ou 1 por símbolo, envias um entre vários símbolos possíveis. Exemplo do slide: 4 discos coloridos = 4 símbolos = 2 bits por disco. Para enviar 00111001, juntas os bits 2 a 2 (00, 11, 10, 01) e envias 4 discos.</div>
+<h4>Relação entre bits e símbolos</h4>
+<table><tr><th>Bits por símbolo (n)</th><th>Nº de símbolos diferentes (M = 2<sup>n</sup>)</th></tr>
+<tr><td>1</td><td>2</td></tr><tr><td>2</td><td>4</td></tr><tr><td>3</td><td>8</td></tr><tr><td>4</td><td>16</td></tr></table>
+<p><span class="fm">M = 2<sup>n</sup></span> &nbsp; <span class="fm">n = log₂ M</span> &nbsp; <span class="fm">débito (bps) = baud × n</span></p>
+<h4>Na rede PSTN</h4>
+<p>Cada símbolo corresponde a uma <b>amplitude</b> ou a uma <b>fase</b> da portadora (ou a uma combinação).</p>
+<table><tr><th>Combinação</th><th>Símbolos</th><th>Bits/símbolo</th></tr>
+<tr><td>4 níveis de amplitude</td><td>4</td><td>2</td></tr>
+<tr><td>2 amplitudes × 4 fases</td><td>8</td><td>3</td></tr>
+<tr><td>2 amplitudes × 8 fases (norma V.32, segundo o slide)</td><td>16</td><td>4</td></tr></table>
+<div class="warn"><b>Problema:</b> quanto maior o nº de amplitudes e fases, mais difícil é distingui-las no recetor e mais suscetível o sinal fica ao <b>ruído e à distorção</b>.</div>
+<div class="warn"><b>Nota sobre o V.32:</b> segundo a norma ITU-T, o V.32 usa modulação de amplitude em quadratura (QAM) a 2400 baud, com 16 estados (4 bits por símbolo) → 4 × 2400 = 9600 bit/s. O "2 amplitudes × 8 fases" do slide é uma simplificação. No teste, usa o que está no slide.</div>`},
+{id:"dg",n:4,title:"Digitalização",src:"Aulas 10 e 11",
+teoria:`<div class="kv"><span>O que é</span>Transformar a variação <b>contínua</b> de um sinal analógico numa <b>sequência discreta de bits</b> (0 e 1).</div>
+<h4>As 3 etapas</h4>
+<ol><li><b>Amostragem:</b> medir o sinal a intervalos regulares. Frequência de amostragem <span class="fm">Fs = 2 × Fmax</span> (<b>teorema da amostragem</b>, também chamada frequência de Nyquist).</li>
+<li><b>Quantização:</b> cada amostra assume o valor do <b>patamar mais próximo</b>. Mais níveis = melhor. A diferença é o <b>erro de quantização</b>.</li>
+<li><b>Codificação:</b> cada nível é escrito em binário. 2 bits → 4 níveis, 3 bits → 8 níveis, etc.</li></ol>
+<div class="ex"><b>Em palavras simples:</b> é como fotografar uma onda. Amostragem = quantas fotos tiras por segundo. Quantização = arredondar a altura de cada foto para a "régua" mais próxima. Codificação = escrever essa altura em binário. Régua com mais marcas = menos erro, mas mais bits.</div>
+<h4>Frequência de amostragem baixa</h4>
+<p>Se Fs &lt; 2 × Fmax, a <b>reconstrução fica errada</b> (surge uma onda de frequência mais baixa que não existia, o aliasing). Há uma simulação no separador Exercícios.</p>
+<h4>Dimensão da informação digital</h4>
+<p><span class="fm">nº combinações = 2<sup>nº bits</sup></span></p>
+<p><span class="fm">Taxa (bps) = Fs × bits/amostra = 2 × Fmax × bits/amostra</span></p>
+<p><span class="fm">Tamanho (bits) = Taxa × duração (s)</span> &nbsp; <span class="fm">bytes = bits / 8</span></p>
+<h4>Tabela do slide (Fmax = 4 kHz, Fs = 8 kHz)</h4>
+<table><tr><th>Bits/amostra</th><th>Níveis</th><th>Taxa</th></tr>
+<tr><td>1</td><td>2</td><td>8 kbps</td></tr><tr><td>2</td><td>4</td><td>16 kbps</td></tr><tr><td>3</td><td>8</td><td>24 kbps</td></tr><tr><td>4</td><td>16</td><td>32 kbps</td></tr><tr><td>5</td><td>32</td><td>40 kbps</td></tr><tr><td>6</td><td>64</td><td>48 kbps</td></tr><tr><td>7</td><td>128</td><td>56 kbps</td></tr><tr><td>8</td><td>256</td><td><b>64 kbps</b></td></tr></table>
+<p class="n">O slide mostra ainda Fs = 16 kHz: 1 bit → 16 kbps, 2 bits → 32 kbps, 3 bits → 48 kbps.</p>
+<div class="ex"><b>Porque é que o canal RDIS tem 64 kbps? (TPC)</b> A voz tem Fmax ≈ 4 kHz → Fs = 8 kHz; com 256 níveis (8 bits): 8000 × 8 = 64 000 bps. (Resolução minha, a partir dos dados do slide; o professor não a mostrou nos PDFs.)</div>
+<h4>Exercícios resolvidos (aula 11)</h4>
+<table><tr><th>Exercício</th><th>Resolução</th></tr>
+<tr><td>1. Vídeo analógico, Fmax = 5,5 MHz, 9 bits/amostra. Taxa e tamanho de 1 h?</td><td>Fs = 2 × 5,5 = 11 MHz. Taxa = 11 000 000 × 9 = <b>99 Mbps</b>. Tamanho = 99 000 000 × 3600 = 356 400 000 000 bits = 44 550 000 000 bytes = <b>41,49 GiB</b> (÷1024³; ≈ 44,55 GB em unidades decimais).</td></tr>
+<tr><td>2. Fmax = 4 kHz, 256 níveis, 15 min. Tamanho?</td><td>Fs = 8 kHz; 256 níveis = 8 bits; taxa = 64 kbps. Tamanho = 64 000 × 900 = 57 600 000 bits = 7 200 000 bytes ≈ <b>7,2 MB</b> (≈ 6,87 MiB se ÷1024²).</td></tr>
+<tr><td>3. Fmax = 4 kHz, Tx = 128 kbps. Quantos níveis?</td><td>Fs = 8 kHz; bits/amostra = 128 000 / 8000 = 16; níveis = 2<sup>16</sup> = <b>65 536</b>.</td></tr></table>
+<div class="warn"><b>Unidades:</b> o professor divide por 1024 (daí os "41,49 GBytes"). Isso é tecnicamente GiB. Se a pergunta der opções, vê se estão em base 1024 ou 1000.</div>`},
+{id:"ch",n:5,title:"Canal de comunicação e limitações",src:"Aula 11 (Módulo 3)",
+teoria:`<div class="kv"><span>Redes de telecom.</span>Rede telefónica, RDIS (Rede Digital com Integração de Serviços), redes de dados, redes de televisão por cabo, redes móveis… São a <b>espinha dorsal</b> dos sistemas de comunicação multimédia.</div>
+<div class="kv"><span>Canal</span>Caminho físico por onde a informação é transmitida entre 2 ou mais terminais.</div>
+<div class="kv"><span>Limitado por</span><b>Atenuação</b>, <b>largura de banda</b>, <b>ruído</b> e <b>interferências</b>.</div>
+<h4>Atenuação</h4>
+<ul><li>Diminuição da <b>amplitude</b> do sinal com a distância percorrida.</li>
+<li>Não é constante ao longo do espectro: as <b>frequências mais altas são mais atenuadas</b>.</li>
+<li>Os slides ligam isto à <b>Lei de Joule</b>: a energia elétrica converte-se em energia térmica (aquecimento) e o diâmetro dos condutores influencia o efeito.</li></ul>
+<div class="ex"><b>Em palavras simples:</b> duas pessoas a falar ("Estás a ouvir?" — "Sim, mas baixinho"): quanto mais longe, mais baixo se ouve. Num cabo, parte da energia do sinal perde-se em calor; os agudos perdem-se mais.</div>
+<p class="n">Fora dos slides: um condutor mais grosso tem menos resistência, logo menos perdas. Confirma com o que o professor disse na aula.</p>
+<h4>Largura de banda (LB)</h4>
+<ul><li>Gama de frequências (fmin, fmax) que o canal consegue transportar, sofrendo uma atenuação máxima limitada a <b>metade da amplitude máxima</b> (definição do slide).</li>
+<li><span class="fm">LB = fmax − fmin</span></li>
+<li>Tem implicações diretas na <b>taxa de transmissão (bits/s)</b> que se consegue numa rede (ver Nyquist, secção 3).</li>
+<li>O slide avisa que os dois conceitos (largura de banda e débito) são por vezes usados indistintamente.</li></ul>
+<div class="warn"><b>Atenção à definição:</b> a convenção habitual em engenharia é −3 dB (metade da <i>potência</i>, ≈ 0,707 da amplitude). O slide diz "metade da amplitude". Para o teste, responde pela definição do slide.</div>
+<h4>Comparação de larguras de banda (aula 12)</h4>
+<table><tr><th>Sinal</th><th>Largura de banda</th><th>Equivale a (canais telefónicos)</th></tr>
+<tr><td>Áudio de alta fidelidade</td><td>20 Hz a 20 000 Hz</td><td>≈ <b>5</b> canais</td></tr>
+<tr><td>1 canal de televisão por cabo</td><td>7,5 MHz = 7 500 000 Hz</td><td>≈ <b>1875</b> canais, não comprimidos</td></tr></table>
+<p>Numa rede de CATV é possível transmitir cerca de <b>80 canais analógicos de TV</b>.</p>
+<div class="ex"><b>Como se chega aos números:</b> os slides contam cada canal telefónico como <b>4 kHz</b> (a banda útil de 300–3400 Hz mais folga entre canais). 20 000 / 4000 = 5 e 7 500 000 / 4000 = 1875.</div>`},
+{id:"rd",n:6,title:"Ruído e interferências",src:"Aula 12",
+teoria:`<div class="kv"><span>Definição</span>Ruídos e interferências são <b>sinais, de natureza aleatória ou não, indesejáveis</b> a uma comunicação. Vêm de uma fonte de ruído ou de interferência que se soma ao sinal.</div>
+<div class="kv"><span>Efeito</span>A forma de onda de <b>ambos</b> os sinais (digital e analógico) <b>degrada-se</b> com a introdução do ruído.</div>
+<h4>Como eliminar: digital vs analógico</h4>
+<table><tr><th></th><th>Sinal digital</th><th>Sinal analógico</th></tr>
+<tr><td>Regeneração</td><td><b>Pode ser regenerado</b></td><td>Não pode ser regenerado</td></tr>
+<tr><td>Amplificação</td><td>Regenera-se em vez de só amplificar</td><td>Amplificar aumenta o sinal, mas <b>também o ruído</b></td></tr></table>
+<h4>Restaurar um sinal digital</h4>
+<p>Sinal digital + ruído = sinal digital com ruído → <b>detetor de limiar</b> → sinal digital <b>regenerado</b>.</p>
+<div class="ex"><b>Em palavras simples:</b> um sinal digital só tem 2 valores possíveis (0 e 1). O detetor de limiar decide, para cada instante, se o valor está mais perto do 0 ou do 1 e reescreve o sinal limpo. Num sinal analógico qualquer valor é válido, por isso não há como saber o que era ruído; e amplificar amplifica tudo, incluindo o ruído.</div>
+<h4>Sistemas de áudio balanceados</h4>
+<p>Segundo os slides, permitem <b>eliminar o ruído que "ingressa" num canal de transmissão</b> (a fonte indicada é o site Doctor ProAudio). Os esquemas dos slides são imagens, por isso o texto abaixo é uma explicação complementar, verificada em fontes técnicas.</p>
+<table><tr><th>Pino XLR</th><th>Função</th></tr>
+<tr><td>1</td><td>Massa / blindagem (não leva sinal)</td></tr>
+<tr><td>2</td><td>Hot (+): sinal normal</td></tr>
+<tr><td>3</td><td>Cold (−): cópia <b>invertida</b> do sinal</td></tr></table>
+<ol><li>A fonte envia o sinal no fio + e o <b>sinal invertido</b> no fio −.</li>
+<li>O ruído é induzido <b>por igual nos dois fios</b> (mesma polaridade).</li>
+<li>O recetor <b>inverte o fio −</b> e soma-o ao fio +, o que equivale a hot − cold.</li>
+<li>O <b>sinal fica com o dobro da amplitude</b> (≈ +6 dB) e o <b>ruído cancela-se</b>.</li></ol>
+<p><span class="fm">hot = s + n</span> &nbsp; <span class="fm">cold = −s + n</span> &nbsp; <span class="fm">hot − cold = 2s</span></p>
+<div class="warn"><b>Erro comum:</b> o que vem invertido no fio − é o <b>sinal</b>, não o ruído. O ruído entra igual nos dois e só se anula depois de o recetor inverter o fio −.</div>
+<p class="n">Na prática o cancelamento só é perfeito se os dois fios forem equivalentes; a simulação mostra o que sobra quando não são.</p>
+<canvas id="cvX" class="cv" width="720" height="340"></canvas>
+<div class="row" style="justify-content:center"><label>Desequilíbrio entre fios: <input type="range" id="kX" min="0" max="60" value="0"> <span id="kXv">0%</span></label></div>`},
+{id:"mt",n:7,title:"Meios de transmissão (introdução)",src:"Aula 12",
+teoria:`<p>Todos os circuitos de comunicação necessitam de <b>meios de transmissão</b>, que podem ser:</p>
+<table><tr><th>Meio</th><th>O que conduz</th></tr>
+<tr><td>Redes hertzianas (satélite)</td><td rowspan="2">Sinais de <b>rádio frequência</b></td></tr>
+<tr><td>Redes hertzianas (terrestres)</td></tr>
+<tr><td>Cabos de pares de cobre</td><td rowspan="2">Sinais <b>elétricos</b></td></tr>
+<tr><td>Cabos coaxiais</td></tr>
+<tr><td>Fibra óptica</td><td>Sinais de <b>luz</b></td></tr></table>
+<div class="kv"><span>O que têm em comum?</span>Todos estes sinais são (ou geram componentes) <b>eletromagnéticos</b>.</div>
+<div class="ex"><b>Em palavras simples:</b> seja pelo ar, por um fio de cobre ou por vidro, o que viaja é sempre uma onda eletromagnética; o que muda é o meio por onde ela vai e a gama de frequências.</div>
+<p class="n">Os slides desta aula só introduzem o tema. O programa da UC lista ainda o espectro eletromagnético, as ligações por satélite e a fibra óptica, mas não há mais slides sobre eles até agora.</p>`}
+];
+
+const MAP=`<table><tr><th>Conceito</th><th>Fórmula / ideia</th><th>Para quê</th></tr>
+<tr><td>Frequência e período</td><td>f = 1/T</td><td>Caracterizar uma onda</td></tr>
+<tr><td>Comprimento de onda</td><td>λ = V/f = T·V</td><td>Distância entre picos</td></tr>
+<tr><td>FDM</td><td>1 portadora por canal; filtro passa-banda + desmodulação</td><td>Vários canais num só meio</td></tr>
+<tr><td>ASK / FSK / PSK</td><td>Varia amplitude / frequência / fase</td><td>Modular sinal digital</td></tr>
+<tr><td>Nyquist (canal)</td><td>baud máx = 2 × LB</td><td>Limite de símbolos/s</td></tr>
+<tr><td>Multinível</td><td>M = 2ⁿ; bps = baud × n</td><td>Mais bits por símbolo</td></tr>
+<tr><td>Amostragem</td><td>Fs = 2 × Fmax</td><td>Evitar aliasing</td></tr>
+<tr><td>Taxa digitalizada</td><td>Fs × bits/amostra</td><td>Débito (bps)</td></tr>
+<tr><td>Tamanho</td><td>taxa × duração ÷ 8</td><td>Bytes de um ficheiro</td></tr>
+<tr><td>Limitações do canal</td><td>Atenuação, LB, ruído, interferências</td><td>Desempenho da rede</td></tr>
+<tr><td>Regeneração digital</td><td>Detetor de limiar</td><td>Limpar ruído em sinais digitais</td></tr>
+<tr><td>Cabo balanceado</td><td>hot − cold = 2s; ruído cancela</td><td>Reduzir ruído analógico</td></tr>
+<tr><td>Comparação de bandas</td><td>nº canais = banda / 4 kHz</td><td>Hi-fi ≈ 5; CATV 7,5 MHz ≈ 1875</td></tr></table>`;
+const FLASH=[
+{s:"an",q:"O que é um sinal analógico?",a:"Um sinal com variação contínua (não discreta) no tempo. Ex.: luz, som, temperatura."},
+{s:"an",q:"Relação entre período e frequência?",a:"f = 1/T. O período (s) é o tempo entre 2 ondas consecutivas; a frequência (Hz) é o nº de ondas por segundo."},
+{s:"an",q:"Fórmula do comprimento de onda?",a:"λ = T·V = V/f, em que V é a velocidade de propagação."},
+{s:"an",q:"Qual o filtro que simula a rede telefónica?",a:"Passa-banda de 300 Hz a 3400 Hz: atenua amplitudes abaixo de 300 Hz e acima de 3400 Hz."},
+{s:"fd",q:"Que problema resolve o FDM?",a:"Evita ter de espalhar milhares de cabos entre centrais: vários canais partilham o mesmo meio."},
+{s:"fd",q:"Como funciona o FDM (emissor e recetor)?",a:"Cada canal (300–3400 Hz) modula uma portadora diferente (f1, f2, f3…) e todos são transmitidos em simultâneo. No recetor, cada canal é filtrado por um passa-banda e desmodulado."},
+{s:"fd",q:"O que é modular?",a:"Alterar a forma de onda de um sinal portador com base noutro sinal."},
+{s:"fd",q:"ASK, FSK e PSK?",a:"Modulação digital da portadora: ASK varia a amplitude, FSK a frequência, PSK a fase."},
+{s:"md",q:"Quantos símbolos por segundo se distinguem num canal de largura de banda LB?",a:"No máximo 2 × LB (limite de Nyquist para o canal)."},
+{s:"md",q:"Na PSTN (LB ≈ 3000 Hz), qual é o baud rate e o débito máximos com 2 níveis?",a:"Baud rate máx. = 6000; com 1 bit por símbolo, débito máx. = 6000 bps."},
+{s:"md",q:"Como transmitir mais de 6 kbps na PSTN?",a:"Com modulação multinível/multibit: cada símbolo (amplitude e/ou fase) codifica vários bits."},
+{s:"md",q:"Quantos símbolos diferentes são precisos para n bits por símbolo?",a:"M = 2ⁿ. 1 bit → 2, 2 bits → 4, 3 bits → 8, 4 bits → 16."},
+{s:"md",q:"Fórmula do débito com modulação multinível?",a:"Débito (bps) = baud rate × bits por símbolo (n = log₂ M)."},
+{s:"md",q:"Problema de usar muitas amplitudes e fases?",a:"É mais difícil distingui-las no recetor e o sinal fica mais suscetível ao ruído e à distorção."},
+{s:"dg",q:"Quais as 3 etapas da digitalização?",a:"1) Amostragem; 2) quantização das amostras; 3) codificação."},
+{s:"dg",q:"Teorema da amostragem?",a:"Fs = 2 × Fmax. Com Fs mais baixa, a reconstrução do sinal fica errada (aliasing)."},
+{s:"dg",q:"O que é o erro de quantização?",a:"A diferença entre o valor real da amostra e o patamar mais próximo que ela assume. Diminui com mais níveis."},
+{s:"dg",q:"Quantos níveis dão n bits?",a:"2ⁿ níveis (2 bits → 4, 3 bits → 8, 8 bits → 256)."},
+{s:"dg",q:"Fórmula da taxa de transmissão da digitalização?",a:"Taxa = Fs × bits/amostra = 2 × Fmax × bits/amostra."},
+{s:"dg",q:"Como se calcula o tamanho de um ficheiro digitalizado?",a:"Tamanho (bits) = taxa × duração (s); bytes = bits ÷ 8."},
+{s:"dg",q:"Porque é que um canal RDIS tem 64 kbps?",a:"Voz com Fmax ≈ 4 kHz → Fs = 8 kHz; 256 níveis = 8 bits → 8000 × 8 = 64 000 bps."},
+{s:"dg",q:"Ex. 1: vídeo com Fmax = 5,5 MHz e 9 bits/amostra?",a:"Fs = 11 MHz; taxa = 99 Mbps; 1 hora = 44,55 GB decimais (41,49 GiB, o '41,49 GBytes' do slide)."},
+{s:"dg",q:"Ex. 2: Fmax = 4 kHz, 256 níveis, 15 min?",a:"64 kbps × 900 s = 57,6 Mbit = 7,2 MB (≈ 6,87 MiB)."},
+{s:"dg",q:"Ex. 3: Fmax = 4 kHz, 128 kbps: nº de níveis?",a:"Fs = 8 kHz → 16 bits/amostra → 2¹⁶ = 65 536 níveis."},
+{s:"ch",q:"O que é um canal de comunicação?",a:"O caminho físico por onde se transmite informação entre 2 ou mais terminais."},
+{s:"ch",q:"O que limita o transporte de informação num canal?",a:"Atenuação, largura de banda, ruído e interferências."},
+{s:"ch",q:"O que é a atenuação?",a:"A diminuição da amplitude do sinal com a distância. Não é constante: as frequências mais altas são mais atenuadas."},
+{s:"ch",q:"Definição de largura de banda (slide)?",a:"Gama de frequências (fmin, fmax) transportáveis com atenuação máxima de metade da amplitude máxima. LB = fmax − fmin."},
+{s:"ch",q:"Quantos canais telefónicos cabem na largura de banda de um sinal de áudio hi-fi (20 Hz–20 kHz)?",a:"Aproximadamente 5 (20 000 / 4000)."},
+{s:"ch",q:"Quantos canais telefónicos cabem na largura de banda de 1 canal de TV por cabo (7,5 MHz)?",a:"Aproximadamente 1875 canais não comprimidos (7 500 000 / 4000). Numa rede CATV transmitem-se cerca de 80 canais analógicos de TV."},
+{s:"rd",q:"O que são ruídos e interferências?",a:"Sinais, de natureza aleatória ou não, indesejáveis a uma comunicação. Degradam a forma de onda tanto de sinais digitais como analógicos."},
+{s:"rd",q:"Que sinais podem ser regenerados: digitais ou analógicos?",a:"Os digitais. Nos analógicos, amplificar aumenta o sinal mas também o ruído."},
+{s:"rd",q:"Como se restaura um sinal digital com ruído?",a:"Com um detetor de limiar: decide se cada valor está mais perto de 0 ou de 1 e gera o sinal digital regenerado."},
+{s:"rd",q:"Para que servem os sistemas de áudio balanceados?",a:"Para eliminar o ruído que ingressa num canal de transmissão."},
+{s:"rd",q:"Pinos de um XLR balanceado?",a:"Pino 1: massa/blindagem (sem sinal); pino 2: hot (+); pino 3: cold (−), cópia invertida do sinal."},
+{s:"rd",q:"Como é que o cabo balanceado cancela o ruído?",a:"O ruído entra igual nos dois fios. O recetor inverte o fio − e soma: o sinal fica 2× maior (≈ +6 dB) e o ruído anula-se: (s+n) − (−s+n) = 2s."},
+{s:"mt",q:"Que meios de transmissão referem os slides?",a:"Redes hertzianas (satélite e terrestres), cabos de pares de cobre, cabos coaxiais e fibra óptica."},
+{s:"mt",q:"O que conduz cada meio de transmissão?",a:"Hertzianas: sinais de rádio frequência. Cobre e coaxial: sinais elétricos. Fibra óptica: sinais de luz."},
+{s:"mt",q:"O que têm em comum todos os meios de transmissão?",a:"Todos os sinais são (ou geram componentes) eletromagnéticos."}
+];
+const MCQ=[
+{s:"an",q:"Um sinal analógico é:",o:["Uma variação contínua, não discreta, no tempo","Uma sequência discreta de 0 e 1","Um sinal que só existe em áudio","Um conjunto de amostras quantizadas"],c:[0],e:"Variação contínua (luz, som, temperatura)."},
+{s:"an",q:"Quais destas relações são verdadeiras?",o:["f = 1/T","λ = V/f","λ = T·V","T = f"],c:[0,1,2],e:"λ = T·V = V/f e f = 1/T."},
+{s:"an",q:"O filtro que simula a rede telefónica deixa passar:",o:["300 Hz a 3400 Hz","20 Hz a 20 kHz","3400 Hz a 8000 Hz","0 a 300 Hz"],c:[0],e:"Passa-banda 300–3400 Hz."},
+{s:"an",q:"A fase de um sinal mede-se em:",o:["Graus","Hertz","Metros","Segundos"],c:[0],e:"Hz é a frequência, m o comprimento de onda, s o período."},
+{s:"fd",q:"Sobre o FDM, quais as afirmações verdadeiras?",o:["Cada canal modula uma portadora diferente","Os canais são transmitidos em simultâneo","Os canais são enviados um de cada vez, no tempo","No recetor usam-se filtros passa-banda e desmodulação"],c:[0,1,3],e:"Enviar um canal de cada vez seria multiplexagem no tempo, não FDM."},
+{s:"fd",q:"Na modulação ASK varia-se:",o:["A amplitude da portadora","A frequência da portadora","A fase da portadora","O período do sinal digital"],c:[0],e:"ASK = amplitude, FSK = frequência, PSK = fase."},
+{s:"fd",q:"Na modulação PSK varia-se:",o:["A amplitude","A frequência","A fase","A largura de banda"],c:[2],e:"Phase Shift Keying."},
+{s:"fd",q:"O FDM resolve o problema de:",o:["Espalhar milhares de cabos entre centrais","O ruído nos cabos balanceados","O erro de quantização","A atenuação com a distância"],c:[0],e:"Vários canais partilham o mesmo meio."},
+{s:"md",q:"Um canal com LB = 3000 Hz e 2 níveis permite no máximo:",o:["6000 baud","3000 baud","6000 bps","12 000 bps"],c:[0,2],e:"Baud = 2×LB = 6000; com 1 bit/símbolo, 6000 bps."},
+{s:"md",q:"Quantos bits por símbolo permitem 16 símbolos diferentes?",o:["2","3","4","8"],c:[2],e:"16 = 2⁴."},
+{s:"md",q:"2 amplitudes × 4 fases dão quantos bits por símbolo?",o:["2","3","4","8"],c:[1],e:"2×4 = 8 símbolos = 2³ → 3 bits."},
+{s:"md",q:"Quais são verdadeiras sobre baud e bps?",o:["bps = baud × bits por símbolo","Com 2 níveis, baud e bps coincidem","Baud e bps são sempre iguais","Mais níveis tornam o sistema mais robusto ao ruído"],c:[0,1],e:"Com mais níveis é mais difícil distinguir os símbolos."},
+{s:"md",q:"Aumentar o nº de amplitudes e fases tem como consequência:",o:["Maior dificuldade de distinção no recetor","Maior suscetibilidade ao ruído","Menor débito","Menor baud rate obrigatório"],c:[0,1],e:"Mais símbolos = maior débito, mas menos tolerância ao ruído e à distorção."},
+{s:"dg",q:"A ordem correta da digitalização é:",o:["Amostragem, quantização, codificação","Codificação, amostragem, quantização","Quantização, amostragem, codificação","Amostragem, codificação, quantização"],c:[0],e:"Amostrar, arredondar os valores, escrever em binário."},
+{s:"dg",q:"A frequência de amostragem mínima de um sinal com Fmax = 5 kHz é:",o:["2,5 kHz","5 kHz","10 kHz","25 kHz"],c:[2],e:"Fs = 2 × Fmax."},
+{s:"dg",q:"256 níveis de quantização correspondem a:",o:["4 bits","8 bits","16 bits","256 bits"],c:[1],e:"2⁸ = 256."},
+{s:"dg",q:"Aumentar os bits por amostra:",o:["Diminui o erro de quantização","Aumenta a taxa de transmissão","Diminui o tamanho do ficheiro","Elimina o ruído do canal"],c:[0,1],e:"Mais níveis = menor erro, mas mais bits a transmitir/armazenar."},
+{s:"dg",q:"Se Fs for inferior a 2×Fmax:",o:["A reconstrução do sinal fica errada","A reconstrução fica perfeita","O sinal torna-se digital","O erro de quantização desaparece"],c:[0],e:"Surge aliasing."},
+{s:"dg",q:"Taxa de digitalização com Fmax = 4 kHz e 256 níveis:",o:["32 kbps","64 kbps","128 kbps","8 kbps"],c:[1],e:"8000 × 8 = 64 000 bps (canal RDIS)."},
+{s:"dg",q:"Quantos níveis tem uma digitalização com 3 bits/amostra?",o:["3","6","8","9"],c:[2],e:"2³ = 8."},
+{s:"dg",q:"Vídeo com Fmax = 5,5 MHz e 9 bits/amostra: a taxa é:",o:["49,5 Mbps","99 Mbps","11 Mbps","198 Mbps"],c:[1],e:"Fs = 11 MHz; 11 × 9 = 99 Mbps."},
+{s:"dg",q:"Áudio com Fmax = 4 kHz e Tx = 128 kbps: nº de níveis?",o:["256","4096","65 536","16"],c:[2],e:"128 000/8000 = 16 bits → 2¹⁶ = 65 536."},
+{s:"dg",q:"Fmax = 4 kHz, 256 níveis, 15 min: tamanho aproximado?",o:["7,2 MB","57,6 MB","0,9 MB","64 kB"],c:[0],e:"64 kbps × 900 s = 57,6 Mbit = 7,2 MB."},
+{s:"ch",q:"Quais são verdadeiras sobre a atenuação?",o:["É a diminuição da amplitude com a distância","Não é constante ao longo do espectro","As frequências mais altas são mais atenuadas","Afeta todas as frequências por igual"],c:[0,1,2],e:"A atenuação varia com a frequência."},
+{s:"ch",q:"A largura de banda de um canal calcula-se como:",o:["fmax − fmin","fmax + fmin","fmax / fmin","2 × fmax"],c:[0],e:"LB = fmax − fmin."},
+{s:"ch",q:"Quais destes fatores limitam o transporte de informação num canal?",o:["Atenuação","Largura de banda","Ruído","Cor do cabo"],c:[0,1,2],e:"Atenuação, LB, ruído e interferências."},
+{s:"ch",q:"A Lei de Joule, nos slides, relaciona-se com:",o:["Conversão de energia elétrica em térmica","Amostragem de sinais","Modulação de fase","Quantização"],c:[0],e:"Aquecimento nos condutores."},
+{s:"ch",q:"Quantos canais telefónicos (≈ 4 kHz cada) cabem na banda de 1 canal de TV por cabo de 7,5 MHz?",o:["≈ 5","≈ 80","≈ 1875","≈ 7500"],c:[2],e:"7 500 000 / 4000 = 1875."},
+{s:"ch",q:"Quantos canais telefónicos equivalem, em banda, a um sinal hi-fi de 20 Hz a 20 kHz?",o:["≈ 5","≈ 50","≈ 1875","≈ 80"],c:[0],e:"20 000 / 4000 = 5."},
+{s:"rd",q:"Ruídos e interferências são:",o:["Sinais indesejáveis a uma comunicação, aleatórios ou não","Apenas sinais aleatórios","Sinais que só afetam sinais analógicos","Sinais que melhoram a transmissão"],c:[0],e:"Degradam a forma de onda de sinais digitais e analógicos."},
+{s:"rd",q:"Sobre a regeneração, quais são verdadeiras?",o:["Os sinais digitais podem ser regenerados","Amplificar um sinal analógico aumenta também o ruído","Os sinais analógicos podem ser regenerados sem perda","Os sinais digitais não podem ser regenerados"],c:[0,1],e:"Digital regenera-se; analógico, ao amplificar, amplifica o ruído."},
+{s:"rd",q:"Num sinal digital com ruído, o que se usa para o regenerar?",o:["Detetor de limiar","Filtro passa-banda","Conversor analógico-digital","Modulador FSK"],c:[0],e:"Decide 0 ou 1 e repõe o sinal."},
+{s:"rd",q:"Os sistemas de áudio balanceados permitem:",o:["Eliminar o ruído que ingressa num canal de transmissão","Aumentar a largura de banda do canal","Digitalizar o sinal","Aumentar a atenuação"],c:[0],e:"Ideia do slide."},
+{s:"rd",q:"Num XLR balanceado, o pino 3 (cold) transporta:",o:["A massa","O sinal normal","Uma cópia invertida do sinal","Apenas ruído"],c:[2],e:"Pino 1 massa, pino 2 hot, pino 3 cold (invertido)."},
+{s:"rd",q:"O ruído induzido num cabo balanceado e a saída do recetor:",o:["O ruído entra igual nos dois fios","O sinal fica com o dobro da amplitude","O ruído (ideal) cancela-se","O ruído fica invertido num só fio à entrada"],c:[0,1,2],e:"(s+n) − (−s+n) = 2s."},
+{s:"mt",q:"Quais destes são meios de transmissão referidos nos slides?",o:["Fibra óptica","Cabos coaxiais","Cabos de pares de cobre","Redes hertzianas (satélite)"],c:[0,1,2,3],e:"Todos constam do slide."},
+{s:"mt",q:"A fibra óptica conduz sinais de:",o:["Luz","Rádio frequência","Elétricos","Sonoros"],c:[0],e:"Hertzianas: rádio frequência; cobre/coaxial: elétricos."},
+{s:"mt",q:"Os meios de transmissão têm em comum:",o:["Todos os sinais são (ou geram componentes) eletromagnéticos","Todos conduzem sinais elétricos","Todos são cabos","Todos usam luz"],c:[0],e:"Elemento comum: natureza eletromagnética."}
+];
+const LONG=[
+{s:"dg",q:"Explique o processo de digitalização de um sinal analógico e como se calcula a taxa de transmissão resultante.",pts:["Definição: variação contínua → sequência discreta de bits","Amostragem e teorema da amostragem (Fs = 2×Fmax); aliasing se Fs for baixa","Quantização: patamar mais próximo; erro de quantização; mais níveis = menor erro","Codificação: n bits → 2ⁿ níveis","Taxa = Fs × bits/amostra; tamanho = taxa × duração","Exemplo numérico (ex.: 4 kHz, 256 níveis → 64 kbps)"]},
+{s:"md",q:"Como é possível transmitir mais de 6 kbps num canal telefónico de 3000 Hz de largura de banda?",pts:["Nyquist: máx. 2×LB símbolos/s → 6000 baud","Com 2 níveis, 1 bit por símbolo → 6000 bps","Modulação multinível/multibit: cada símbolo codifica vários bits","M = 2ⁿ; bps = baud × n","Combinações de amplitude e fase (ex.: 8 símbolos → 3 bits; 16 → 4 bits)","Limite: mais símbolos = mais difícil distinguir, mais ruído/distorção"]},
+{s:"fd",q:"Explique o FDM e o papel da modulação.",pts:["Problema: milhares de cabos entre centrais","Cada canal (300–3400 Hz) modula uma portadora diferente","Todos os canais transmitidos em simultâneo","Receção: filtro passa-banda + desmodulação","Domínio do tempo (sobrepostos) vs frequência (faixas separadas)","Modulação: AM; ASK, FSK, PSK"]},
+{s:"ch",q:"Descreva as principais limitações de um canal de comunicação.",pts:["Canal = caminho físico entre terminais","Atenuação: perda de amplitude com a distância; frequências altas mais atenuadas; Lei de Joule","Largura de banda: gama (fmin, fmax); LB = fmax − fmin; relação com o débito","Ruído","Interferências","Consequência no desempenho das redes (telefónica, RDIS, dados, CATV, móveis)"]},
+{s:"rd",q:"Compare o tratamento do ruído em sinais digitais e analógicos e explique o princípio do áudio balanceado.",pts:["Ruído/interferência: sinais indesejáveis, aleatórios ou não; degradam ambos os sinais","Digital: pode ser regenerado com detetor de limiar","Analógico: amplificar aumenta sinal e ruído","Áudio balanceado: elimina o ruído que ingressa no canal","Sinal e cópia invertida (hot/cold); ruído igual nos dois fios","Recetor inverte e soma: sinal ×2, ruído cancelado"]},
+{s:"mt",q:"Enumere os meios de transmissão e o que conduzem. O que têm em comum?",pts:["Hertzianas (satélite e terrestres): sinais de rádio frequência","Cabos de pares de cobre e coaxiais: sinais elétricos","Fibra óptica: sinais de luz","Elemento comum: sinais eletromagnéticos"]}
+];
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const LS='scmm_v1';let st={};try{st=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const tmp=document.createElement('div'),plain=h=>{tmp.innerHTML=h;return tmp.textContent.toLowerCase()};
+const nf=(x,d=2)=>Number(x).toLocaleString('pt-PT',{maximumFractionDigits:d});
+FLASH.forEach((f,i)=>f.id='f'+i);MCQ.forEach((m,i)=>m.id='m'+i);LONG.forEach((l,i)=>l.id='l'+i);
+$('#map').innerHTML=MAP;
+const secEl={};
+function build(){
+ SECTIONS.forEach(s=>{
+  s.ttxt=plain(s.teoria);
+  const sec=document.createElement('section');sec.className='sec';sec.id=s.id;
+  sec.innerHTML='<div class="sh"><span class="sn">'+s.n+'</span><h2>'+s.title+'</h2><span class="src">'+s.src+'</span>'+(s.extra?'<span class="xb">de memória, verificado</span>':'')+'</div><details class="teo" open><summary>📖 Matéria<label class="lida" onclick="event.stopPropagation()"><input type="checkbox"> Já li</label></summary><div class="tb">'+s.teoria+'</div></details>';
+  $('.lida input',sec).onchange=e=>{if(e.target.checked)st['t_'+s.id]=1;else delete st['t_'+s.id];save();paint()};
+  $('#secs').appendChild(sec);secEl[s.id]=sec;
+  const a=document.createElement('a');a.href='#'+s.id;a.className='tc';a.innerHTML='<b>'+s.n+'</b><span>'+s.title+'<small></small></span>';$('#toc').appendChild(a);s.tc=a;
+ });
+ paint();
+}
+function paint(){
+ let rd=0;const okF=FLASH.filter(f=>st[f.id]==='ok').length,okM=MCQ.filter(m=>st[m.id]==='ok').length;
+ SECTIONS.forEach(s=>{const r=!!st['t_'+s.id];if(r)rd++;$('.lida input',secEl[s.id]).checked=r;
+  const fs=FLASH.filter(f=>f.s===s.id),ms=MCQ.filter(m=>m.s===s.id);
+  $('small',s.tc).textContent=(r?'lida · ':'')+fs.filter(f=>st[f.id]==='ok').length+'/'+fs.length+' cartões · '+ms.filter(m=>st[m.id]==='ok').length+'/'+ms.length+' MCQ'});
+ $('#gp').textContent='Lidas '+rd+'/'+SECTIONS.length+' · cartões '+okF+'/'+FLASH.length+' · MCQ '+okM+'/'+MCQ.length;
+ $('#pgb').style.width=((rd/SECTIONS.length*.3+okF/FLASH.length*.35+okM/MCQ.length*.35)*100)+'%';
+}
+build();
+$('#q').oninput=e=>{const q=e.target.value.trim().toLowerCase();SECTIONS.forEach(s=>{const v=!q||s.ttxt.includes(q);secEl[s.id].classList.toggle('hide',!v);s.tc.classList.toggle('hide',!v)})};
+$('#openall').onclick=()=>$$('details').forEach(d=>d.open=true);$('#closeall').onclick=()=>$$('details').forEach(d=>d.open=false);
+$('#reset').onclick=()=>{if(confirm('Apagar todo o progresso?')){st={};save();paint()}};
+addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true));
+function show(v){$$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='cartoes')initDeck();if(v==='exercicios'){drawAlias();newEx()}scrollTo(0,0)}
+$('#prt').onclick=()=>{show('estudar');print()};
+$$('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+const R=document.documentElement;
+try{const sv=localStorage.getItem('th_scmm');if(sv)R.setAttribute('data-theme',sv)}catch(e){}
+$('#tt').onclick=()=>{const n=R.getAttribute('data-theme')==='dark'?'light':'dark';R.setAttribute('data-theme',n);try{localStorage.setItem('th_scmm',n)}catch(e){}drawAlias();drawX()};
+const scopeOpts=sel=>{sel.innerHTML='<option value="all">Tudo</option>'+SECTIONS.map(s=>'<option value="'+s.id+'">'+s.n+'. '+s.title+'</option>').join('')};
+['deckSel','mqSel','tScope'].forEach(i=>scopeOpts($('#'+i)));
+const css=n=>getComputedStyle(R).getPropertyValue(n).trim();
+// Cartões
+let deck=[],di=0,flipped=false;
+function initDeck(){const k=$('#deckSel').value;deck=FLASH.filter(f=>k==='all'||f.s===k);if($('#deckShuf').checked)shuffle(deck);di=0;flipped=false;drawCard()}
+function drawCard(){
+ const o=deck.filter(i=>st[i.id]==='ok').length,r=deck.filter(i=>st[i.id]==='rev').length;
+ $('#cstat').innerHTML='<span>✔ '+o+'</span><span>↻ '+r+'</span><span>Por responder '+(deck.length-o-r)+'</span>';
+ const c=$('#cardBox');if(!deck.length){c.innerHTML='<div class="cf">Sem cartões.</div>';return}
+ const it=deck[di];$('#cnt').textContent=(di+1)+'/'+deck.length;
+ c.innerHTML='<div class="cf"><div class="lab">'+(flipped?'Resposta':'Pergunta')+'</div><div class="'+(flipped?'':'qq')+'">'+(flipped?it.a:it.q)+'</div></div>';
+ $('.cf',c).onclick=()=>{flipped=!flipped;drawCard()};
+}
+const go=d=>{if(!deck.length)return;di=(di+d+deck.length)%deck.length;flipped=false;drawCard()};
+$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
+$('#fok').onclick=()=>{if(deck.length){st[deck[di].id]='ok';save();paint();go(1)}};$('#frev').onclick=()=>{if(deck.length){st[deck[di].id]='rev';save();paint();go(1)}};
+$('#deckSel').onchange=initDeck;$('#deckShuf').onchange=initDeck;
+addEventListener('keydown',e=>{if(!$('#v-cartoes').classList.contains('on')||/TEXTAREA|INPUT|SELECT/.test(e.target.tagName))return;
+ if(e.key===' '){e.preventDefault();flipped=!flipped;drawCard()}else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.key==='1')$('#fok').click();else if(e.key==='2')$('#frev').click()});
+// MCQ (várias respostas possíveis; certa +1,5 · errada −0,5 · branco 0)
+function renderMCQ(box,m,onDone){
+ const opts=shuffle(m.o.map((t,i)=>({t,ok:m.c.includes(i)})));
+ box.innerHTML='<div class="simq">'+m.q+'</div><p class="mu" style="margin:0 0 6px;font-size:.85rem">Podes marcar mais do que uma resposta.</p><div class="opts"></div><div class="row"><button class="btn pr" data-a="c">Confirmar</button><button class="btn" data-a="b">Deixar em branco</button></div><div class="fb hide"></div>';
+ const ob=$('.opts',box);let done=false;
+ const els=opts.map(op=>{const l=document.createElement('label');l.className='opt';l.innerHTML='<input type="checkbox"><span></span>';$('span',l).textContent=op.t;ob.appendChild(l);return l});
+ const fin=blank=>{if(done)return;done=true;
+  const sel=els.map(l=>$('input',l).checked);
+  const none=!sel.some(Boolean)||blank;
+  const right=!none&&sel.every((v,k)=>v===opts[k].ok);
+  els.forEach((l,k)=>{$('input',l).disabled=true;if(opts[k].ok&&sel[k]&&!none)l.classList.add('good');else if(opts[k].ok)l.classList.add('miss');else if(sel[k]&&!none)l.classList.add('bad')});
+  const sc=none?0:(right?1.5:-.5);
+  const f=$('.fb',box);f.classList.remove('hide');
+  f.innerHTML=(none?'⬜ Em branco (0). ':right?'✔ Certo (+1,5). ':'✖ Errado (−0,5). ')+m.e;
+  $$('.row button',box).forEach(b=>b.disabled=true);
+  onDone(sc,none?'b':right?'ok':'x')};
+ $('[data-a=c]',box).onclick=()=>fin(false);$('[data-a=b]',box).onclick=()=>fin(true);
+}
+let mq=null;
+$('#mqStart').onclick=()=>{const k=$('#mqSel').value;let p=MCQ.filter(m=>k==='all'||m.s===k);if($('#mqWrong').checked)p=p.filter(m=>st[m.id]==='x');
+ if(!p.length){alert('Sem perguntas neste filtro.');return}mq={qs:shuffle(p.slice()),i:0,ok:0,pts:0};$('#mqBox').classList.remove('hide');nextMQ()};
+function nextMQ(){
+ const box=$('#mqBox');if(mq.i>=mq.qs.length){box.innerHTML='<h3>Fim</h3><div class="res">'+mq.ok+' / '+mq.qs.length+'</div><p class="mu">Pontuação com as regras do teste: '+nf(mq.pts,1)+' (1,5 por certa, −0,5 por errada).</p><button class="btn pr" id="again">Repetir</button>';$('#again').onclick=()=>$('#mqStart').click();return}
+ const m=mq.qs[mq.i];box.innerHTML='<div class="simh"><span>Pergunta '+(mq.i+1)+' de '+mq.qs.length+'</span><span>Certas: '+mq.ok+'</span></div><div id="mqq"></div><div class="row"><button class="btn pr hide" id="mqn">Seguinte →</button></div>';
+ renderMCQ($('#mqq'),m,(sc,r)=>{st[m.id]=r;if(r==='ok')mq.ok++;mq.pts+=sc;save();paint();$('#mqn').classList.remove('hide');$('#mqn').onclick=()=>{mq.i++;nextMQ()}});
+}
+// Mini-teste: 10 MCQ (15 val.) + 1 desenvolvimento (5 val.)
+let T=null,tmr=null;
+const fmt=s=>String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+$('#tStart').onclick=()=>{const k=$('#tScope').value;const pm=MCQ.filter(m=>k==='all'||m.s===k),pl=LONG.filter(l=>k==='all'||l.s===k);
+ let M=shuffle(pm.slice()).slice(0,10);if(M.length<10)M=M.concat(shuffle(MCQ.filter(m=>!M.includes(m))).slice(0,10-M.length));
+ const L=pl.length?pl:LONG;const lg=shuffle(L.slice())[0];
+ T={items:M.map(m=>({t:'m',d:m})).concat([{t:'l',d:lg}]),i:0,g:[],end:Date.now()+(+$('#tMin').value)*60000};
+ $('#tSetup').classList.add('hide');$('#tRes').classList.add('hide');$('#tRun').classList.remove('hide');clearInterval(tmr);tmr=setInterval(()=>{const r=Math.max(0,(T.end-Date.now())/1000|0);$('#tT').textContent='⏱ '+fmt(r);if(!r)clearInterval(tmr)},1000);tStep()};
+function tStep(){
+ if(T.i>=T.items.length)return tEnd();
+ const it=T.items[T.i],b=$('#tBody');$('#tP').textContent=(it.t==='m'?'Escolha múltipla ':'Desenvolvimento ')+(T.i+1)+' de '+T.items.length;
+ if(it.t==='m'){b.innerHTML='<div id="tq"></div><div class="row"><button class="btn pr hide" id="tn">Seguinte →</button></div>';
+  renderMCQ($('#tq'),it.d,(sc,r)=>{T.g.push({t:'m',v:sc,r,d:it.d});st[it.d.id]=r;save();paint();$('#tn').classList.remove('hide');$('#tn').onclick=()=>{T.i++;tStep()}});
+ }else{
+  b.innerHTML='<div class="simq">'+it.d.q+'</div><textarea placeholder="Escreve a tua resposta, como no teste…"></textarea><div class="row"><button class="btn pr" id="ts">Ver pontos-chave</button></div><div class="hide" id="tk"><p class="mu">Marca o que incluíste na tua resposta:</p><div class="ck">'+it.d.pts.map(p=>'<label><input type="checkbox"> '+p+'</label>').join('')+'</div><button class="btn pr" id="tn2">Terminar</button></div>';
+  $('#ts').onclick=()=>{$('#tk').classList.remove('hide');$('#ts').classList.add('hide')};
+  $('#tn2').onclick=()=>{const c=$$('#tk input:checked').length;T.g.push({t:'l',v:c/it.d.pts.length,d:it.d});T.i++;tStep()};
+ }
+}
+function tEnd(){
+ clearInterval(tmr);$('#tRun').classList.add('hide');const r=$('#tRes');r.classList.remove('hide');
+ const ms=T.g.filter(x=>x.t==='m'),ls=T.g.filter(x=>x.t==='l');
+ const mp=ms.reduce((a,x)=>a+x.v,0),lp=ls.reduce((a,x)=>a+x.v,0)*5;
+ const nota=Math.max(0,mp)+lp;
+ r.innerHTML='<h3>Resultado</h3><div class="res">'+nf(nota,1)+' / 20</div><p class="mu">Escolha múltipla: '+nf(mp,1)+' / 15 (certas '+ms.filter(x=>x.r==='ok').length+', erradas '+ms.filter(x=>x.r==='x').length+', em branco '+ms.filter(x=>x.r==='b').length+') · Desenvolvimento: '+nf(lp,1)+' / 5 (autoavaliação pelos pontos-chave)</p><h3 style="font-size:1.2rem">A rever</h3><ul>'+T.g.filter(x=>x.t==='m'?x.r!=='ok':x.v<1).map(x=>'<li>'+x.d.q+'</li>').join('')+'</ul><button class="btn pr" id="tagain">Novo mini-teste</button>';
+ $('#tagain').onclick=()=>{r.classList.add('hide');$('#tSetup').classList.remove('hide')};
+}
+// Calculadora
+function fmtRate(b){return b>=1e6?nf(b/1e6,3)+' Mbps':b>=1e3?nf(b/1e3,3)+' kbps':nf(b,3)+' bps'}
+function fmtSize(bits){const B=bits/8;return nf(bits,0)+' bits = '+nf(B,0)+' bytes ≈ '+nf(B/1e6,3)+' MB (÷10⁶) ≈ '+nf(B/1048576,3)+' MiB (÷1024²) ≈ '+nf(B/1073741824,3)+' GiB (÷1024³)'}
+function calc1(){const f=+$('#c1f').value,n=+$('#c1n').value,d=+$('#c1d').value;if(!(f>0&&n>0))return;
+ const fs=2*f,tx=fs*n,bits=tx*(d||0);
+ $('#o1').innerHTML='Fs = 2 × '+nf(f)+' Hz = <b>'+nf(fs)+' Hz</b><br>Níveis = 2<sup>'+nf(n)+'</sup> = <b>'+nf(Math.pow(2,n),0)+'</b><br>Taxa = '+nf(fs)+' × '+nf(n)+' = <b>'+fmtRate(tx)+'</b>'+(d>0?'<br>Tamanho ('+nf(d)+' s) = '+fmtSize(bits):'')}
+function calc2(){const lb=+$('#c2l').value,m=+$('#c2m').value;if(!(lb>0&&m>=2))return;
+ const baud=2*lb,n=Math.log2(m);
+ $('#o2').innerHTML='Baud máx = 2 × '+nf(lb)+' = <b>'+nf(baud)+' baud</b><br>Bits/símbolo = log₂('+nf(m)+') = <b>'+nf(n,3)+'</b><br>Débito máx = '+nf(baud)+' × '+nf(n,3)+' = <b>'+fmtRate(baud*n)+'</b>'}
+function calc3(){const tx=+$('#c3t').value,f=+$('#c3f').value;if(!(tx>0&&f>0))return;
+ const fs=2*f,n=tx/fs;
+ $('#o3').innerHTML='Fs = '+nf(fs)+' Hz → bits/amostra = '+nf(tx)+' / '+nf(fs)+' = <b>'+nf(n,3)+'</b><br>Níveis = 2<sup>'+nf(n,3)+'</sup> = <b>'+nf(Math.pow(2,n),0)+'</b>'+(Number.isInteger(n)?'':' (não é inteiro: o nº de bits devia ser inteiro)')}
+['c1f','c1n','c1d'].forEach(i=>$('#'+i).oninput=calc1);['c2l','c2m'].forEach(i=>$('#'+i).oninput=calc2);['c3t','c3f'].forEach(i=>$('#'+i).oninput=calc3);
+calc1();calc2();calc3();
+// Gerador
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)];
+let EX=null;
+const GEN=[
+()=>{const f=pick([3,4,5,8,10,20])*1000,n=rnd(4,16),v=2*f*n;return{q:'Qual a taxa de transmissão (em kbps) da digitalização de um sinal com Fmax = '+nf(f/1000)+' kHz e '+n+' bits por amostra?',a:v/1000,u:'kbps',s:'Fs = 2 × '+nf(f)+' = '+nf(2*f)+' Hz<br>Taxa = '+nf(2*f)+' × '+n+' = '+nf(v)+' bps = <b>'+nf(v/1000)+' kbps</b>'}},
+()=>{const f=pick([4,5,8,10])*1000,k=pick([4,8,12,16]),m=pick([1,2,5,10,15,30]),by=f*k*15*m;return{q:'Qual o tamanho em bytes de '+m+' min de um sinal com Fmax = '+nf(f/1000)+' kHz digitalizado com '+nf(Math.pow(2,k),0)+' níveis?',a:by,u:'bytes',s:'Fs = '+nf(2*f)+' Hz; '+nf(Math.pow(2,k),0)+' níveis = '+k+' bits<br>Taxa = '+nf(2*f*k)+' bps; bits = '+nf(2*f*k)+' × '+(60*m)+' s = '+nf(2*f*k*60*m)+'<br>Bytes = bits / 8 = <b>'+nf(by)+'</b> (≈ '+nf(by/1048576,3)+' MiB)'}},
+()=>{const f=pick([3,4,5,8])*1000,n=rnd(4,16),tx=2*f*n;return{q:'Um sinal com Fmax = '+nf(f/1000)+' kHz foi digitalizado com Tx = '+nf(tx/1000)+' kbps. Com quantos níveis?',a:Math.pow(2,n),u:'níveis',s:'Fs = '+nf(2*f)+' Hz<br>Bits/amostra = '+nf(tx)+' / '+nf(2*f)+' = '+n+'<br>Níveis = 2<sup>'+n+'</sup> = <b>'+nf(Math.pow(2,n),0)+'</b>'}},
+()=>{const lb=pick([2000,3000,3100,4000]),m=pick([2,4,8,16,32]),n=Math.log2(m),v=2*lb*n;return{q:'Canal com LB = '+nf(lb)+' Hz e modulação com '+m+' símbolos diferentes. Qual o débito máximo (bps)?',a:v,u:'bps',s:'Baud máx = 2 × '+nf(lb)+' = '+nf(2*lb)+'<br>Bits/símbolo = log₂('+m+') = '+n+'<br>Débito = '+nf(2*lb)+' × '+n+' = <b>'+nf(v)+' bps</b>'}},
+()=>{const k=rnd(2,16);return{q:'Quantos bits por amostra são precisos para '+nf(Math.pow(2,k),0)+' níveis de quantização?',a:k,u:'bits',s:'2<sup>n</sup> = '+nf(Math.pow(2,k),0)+' → n = log₂ = <b>'+k+'</b>'}}
+];
+function newEx(){EX=pick(GEN)();$('#exq').textContent=EX.q;$('#exu').textContent=EX.u;$('#exa').value='';$('#exs').classList.add('hide');$('#exr').textContent=''}
+$('#exn').onclick=newEx;
+$('#exc').onclick=()=>{const v=parseFloat($('#exa').value.replace(/\s/g,'').replace(',','.'));const ok=Math.abs(v-EX.a)<=Math.abs(EX.a)*0.005;$('#exr').textContent=isNaN(v)?'Escreve um número.':ok?'✔ Certo':'✖ Errado';$('#exs').classList.remove('hide');$('#exs').innerHTML='<div class="out">'+EX.s+'</div>'};
+// Aliasing
+function drawAlias(){
+ const c=$('#cvA');if(!c)return;const g=c.getContext('2d'),W=c.width,H=c.height;
+ const f=+$('#fA').value,fs=+$('#fsA').value;$('#fAv').textContent=f+' Hz';$('#fsAv').textContent=fs+' Hz';
+ g.clearRect(0,0,W,H);g.lineWidth=2;
+ g.strokeStyle=css('--bd');g.beginPath();g.moveTo(0,H/2);g.lineTo(W,H/2);g.stroke();
+ const y=(fr,t)=>H/2-Math.cos(2*Math.PI*fr*t)*(H/2-18);
+ const fa=Math.abs(f-Math.round(f/fs)*fs),al=fs<2*f&&fa!==f;
+ if(al){g.strokeStyle=css('--wn');g.setLineDash([6,5]);g.beginPath();for(let x=0;x<=W;x++){const t=x/W;x?g.lineTo(x,y(fa,t)):g.moveTo(x,y(fa,t))}g.stroke();g.setLineDash([])}
+ g.strokeStyle=css('--pr');g.beginPath();for(let x=0;x<=W;x++){const t=x/W;x?g.lineTo(x,y(f,t)):g.moveTo(x,y(f,t))}g.stroke();
+ g.fillStyle=css('--tx');for(let n=0;n<=fs;n++){const t=n/fs;g.beginPath();g.arc(t*W,y(f,t),4,0,7);g.fill()}
+ $('#sA').innerHTML=al?'<b>Fs < 2×Fmax</b> ('+fs+' < '+2*f+'): as amostras também descrevem uma onda de <b>'+fa+' Hz</b> (tracejado). A reconstrução fica errada.':'<b>Fs ≥ 2×Fmax</b> ('+fs+' ≥ '+2*f+'): as amostras chegam para reconstruir o sinal.'}
+['fA','fsA'].forEach(i=>$('#'+i).oninput=drawAlias);
+// XLR
+function drawX(){
+ const c=$('#cvX');if(!c)return;const g=c.getContext('2d'),W=c.width,H=c.height,N=360,k=+$('#kX').value/100;$('#kXv').textContent=Math.round(k*100)+'%';
+ g.clearRect(0,0,W,H);
+ const s=t=>Math.sin(2*Math.PI*3*t),n=t=>.6*Math.sin(2*Math.PI*28*t)*Math.exp(-Math.pow((t-.55)/.08,2));
+ const rows=[['Fio hot (+): s + n',t=>s(t)+n(t)],['Fio cold (−): −s + n',t=>-s(t)+(1+k)*n(t)],['Cold invertido no recetor',t=>s(t)-(1+k)*n(t)],['Saída: hot + cold invertido = 2s'+(k?' − k·n':''),t=>2*s(t)-k*n(t)]];
+ const rh=H/4;g.font='12px DM Sans, sans-serif';
+ rows.forEach((r,i)=>{const cy=rh*i+rh/2+6,A=rh/2/2.4;
+  g.strokeStyle=css('--bd');g.lineWidth=1;g.beginPath();g.moveTo(0,cy);g.lineTo(W,cy);g.stroke();
+  g.strokeStyle=i===3?css('--ok'):css('--pr');g.lineWidth=2;g.beginPath();
+  for(let x=0;x<=N;x++){const t=x/N;const px=x/N*W,py=cy-r[1](t)*A;x?g.lineTo(px,py):g.moveTo(px,py)}g.stroke();
+  g.fillStyle=css('--mu');g.fillText(r[0],8,rh*i+14)})
+}
+$('#kX').oninput=drawX;
+drawAlias();drawX();
+
+</script></body></html>
